@@ -40,9 +40,25 @@
 <br/>
 
 <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/city-3d-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/city-3d-light.svg" />
+  <img src="profile/cards/city-3d-light.svg" alt="jaypatel342005 3D isometric contribution city" width="100%" />
+</picture>
+
+<br/>
+
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg" />
   <img src="profile/cards/streak-light.svg" alt="jaypatel342005 contribution streak" width="100%" />
+</picture>
+
+<br/>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/fish-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/fish-light.svg" />
+  <img src="profile/cards/fish-light.svg" alt="jaypatel342005 contribution tank — fish eats empty days only" width="100%" />
 </picture>
 
 <br/>

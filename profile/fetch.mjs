@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -127,8 +128,23 @@ async function fetchAllOwnedRepos(token, login) {
   return repos;
 }
 
+function resolveToken() {
+  const envToken = process.env.GITHUB_TOKEN?.trim();
+  if (envToken) return envToken;
+  try {
+    const cliToken = execFileSync("gh", ["auth", "token"], {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"]
+    }).trim();
+    if (cliToken) return cliToken;
+  } catch {
+    // gh CLI not installed or not authenticated; fall back cleanly
+  }
+  return "";
+}
+
 async function main() {
-  const token = process.env.GITHUB_TOKEN?.trim();
+  const token = resolveToken();
   if (!token) {
     console.log("GITHUB_TOKEN is not set; skipping GitHub API fetch (existing or sample data will be used).");
     process.exit(0);

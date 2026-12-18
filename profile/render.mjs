@@ -14,6 +14,7 @@ import {
   renderStatsCard,
   renderStreakCard
 } from "./lib/cards.mjs";
+import { renderCity3DCard, renderFishCard } from "./lib/cards-scene.mjs";
 import { FontSubsetter } from "./lib/font.mjs";
 import { buildPortraitMatrix } from "./lib/portrait.mjs";
 import { buildSampleData } from "./lib/sample-data.mjs";
@@ -112,7 +113,15 @@ ${pictureTag("languages", "49%", `${config.username} top languages`)}
 
 <br/>
 
+${pictureTag("city-3d", "100%", `${config.username} 3D isometric contribution city`)}
+
+<br/>
+
 ${pictureTag("streak", "100%", `${config.username} contribution streak`)}
+
+<br/>
+
+${pictureTag("fish", "100%", `${config.username} contribution tank — fish eats empty days only`)}
 
 <br/>
 
@@ -158,7 +167,9 @@ async function main() {
     await writeCard(`stack-${mode}.svg`, await renderStackCard({ config, theme, fontSubsetter }));
     await writeCard(`stats-${mode}.svg`, await renderStatsCard({ data, theme, fontSubsetter }));
     await writeCard(`languages-${mode}.svg`, await renderLanguagesCard({ data, theme, fontSubsetter }));
+    await writeCard(`city-3d-${mode}.svg`, await renderCity3DCard({ data, theme, fontSubsetter }));
     await writeCard(`streak-${mode}.svg`, await renderStreakCard({ data, theme, fontSubsetter }));
+    await writeCard(`fish-${mode}.svg`, await renderFishCard({ data, theme, fontSubsetter }));
     await writeCard(
       `projects-heading-${mode}.svg`,
       await renderProjectsHeadingCard({ config, theme, fontSubsetter })

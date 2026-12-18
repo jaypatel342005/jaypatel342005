@@ -47,7 +47,9 @@ function buildColumnHtml(mode, config) {
           <div class="pair-item"><img src="/cards/stats-${mode}.svg" alt="Stats" style="width:100%" /></div>
           <div class="pair-item"><img src="/cards/languages-${mode}.svg" alt="Languages" style="width:100%" /></div>
         </div>
+        <img src="/cards/city-3d-${mode}.svg" alt="3D Contribution City" class="full" />
         <img src="/cards/streak-${mode}.svg" alt="Streak" class="full" />
+        <img src="/cards/fish-${mode}.svg" alt="Contribution Fish Tank" class="full" />
         <img src="/cards/projects-heading-${mode}.svg" alt="Projects Heading" class="full" />
         ${projectRows.join("\n")}
         <div class="links-row">${linkItems}</div>
@@ -147,6 +149,8 @@ function buildHtml(config) {
     .link-item { width: 23%; display: block; }
     img { display: block; height: auto; }
     .hidden { display: none !important; }
+    .phone-wrap { max-width: 390px !important; }
+    .phone-wrap .gh-body { padding: 12px; gap: 8px; }
   </style>
 </head>
 <body>
@@ -155,17 +159,24 @@ function buildHtml(config) {
     <button class="btn active" onclick="setView('both', this)">Side by Side</button>
     <button class="btn" onclick="setView('light', this)">Light Only</button>
     <button class="btn" onclick="setView('dark', this)">Dark Only</button>
+    <button class="btn" id="btn-phone" onclick="togglePhone(this)">Phone (390px)</button>
   </div>
   <div class="grid">
-    <div id="col-light" style="width:100%;max-width:896px">${buildColumnHtml("light", config)}</div>
-    <div id="col-dark" style="width:100%;max-width:896px">${buildColumnHtml("dark", config)}</div>
+    <div id="col-light" class="col-wrap" style="width:100%;max-width:896px">${buildColumnHtml("light", config)}</div>
+    <div id="col-dark" class="col-wrap" style="width:100%;max-width:896px">${buildColumnHtml("dark", config)}</div>
   </div>
   <script>
     function setView(mode, btn) {
-      document.querySelectorAll('.btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.toolbar .btn').forEach(b => {
+        if (b.id !== 'btn-phone') b.classList.remove('active');
+      });
       btn.classList.add('active');
       document.getElementById('col-light').classList.toggle('hidden', mode === 'dark');
       document.getElementById('col-dark').classList.toggle('hidden', mode === 'light');
+    }
+    function togglePhone(btn) {
+      const active = btn.classList.toggle('active');
+      document.querySelectorAll('.col-wrap').forEach(el => el.classList.toggle('phone-wrap', active));
     }
   </script>
 </body>
