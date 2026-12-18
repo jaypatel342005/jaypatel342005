@@ -331,11 +331,13 @@ export async function renderStackCard({ config, theme, fontSubsetter }) {
       const cornerColor = theme.squares[(i % 3) + 2];
 
       return `
-        <g class="sq tile-flip" style="animation-delay:${delay}s" transform="translate(${tx}, ${ty})">
-          <rect x="0" y="0" width="${tileSize}" height="${tileSize}" rx="12" fill="${theme.tileBg}" stroke="${theme.border}" stroke-width="1.4"/>
-          <rect x="${tileSize - 16}" y="10" width="6" height="6" rx="1.5" fill="${cornerColor}"/>
-          ${renderIconSvg(tool, { x: (tileSize - 40) / 2, y: 26, size: 40, color: iconColor })}
-          <text x="${tileSize / 2}" y="98" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="${theme.text}">${escXml(label)}</text>
+        <g transform="translate(${tx}, ${ty})">
+          <g class="sq tile-flip" style="animation-delay:${delay}s">
+            <rect x="0" y="0" width="${tileSize}" height="${tileSize}" rx="12" fill="${theme.tileBg}" stroke="${theme.border}" stroke-width="1.4"/>
+            <rect x="${tileSize - 16}" y="10" width="6" height="6" rx="1.5" fill="${cornerColor}"/>
+            ${renderIconSvg(tool, { x: (tileSize - 40) / 2, y: 26, size: 40, color: iconColor })}
+            <text x="${tileSize / 2}" y="98" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="${theme.text}">${escXml(label)}</text>
+          </g>
         </g>
       `;
     })
@@ -343,12 +345,12 @@ export async function renderStackCard({ config, theme, fontSubsetter }) {
 
   const extraCss = `
     @keyframes tileFlip {
-      0% { opacity: 0; transform: perspective(500px) rotateY(88deg) scale(0.86); }
-      6% { opacity: 1; transform: perspective(500px) rotateY(-6deg) scale(1.02); }
-      9% { opacity: 1; transform: perspective(500px) rotateY(0deg) scale(1); }
-      83% { opacity: 1; transform: perspective(500px) rotateY(0deg) scale(1); }
-      89% { opacity: 0; transform: perspective(500px) rotateY(-88deg) scale(0.86); }
-      100% { opacity: 0; transform: perspective(500px) rotateY(-88deg) scale(0.86); }
+      0% { opacity: 0; transform: scaleX(0) scaleY(0.92); }
+      5% { opacity: 1; transform: scaleX(1.05) scaleY(1.02); }
+      8% { opacity: 1; transform: scaleX(1) scaleY(1); }
+      83% { opacity: 1; transform: scaleX(1) scaleY(1); }
+      89% { opacity: 0; transform: scaleX(0) scaleY(0.92); }
+      100% { opacity: 0; transform: scaleX(0) scaleY(0.92); }
     }
     .tile-flip { animation: tileFlip ${CYCLE} infinite both; }
   `;
