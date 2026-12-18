@@ -106,9 +106,10 @@ export async function renderHeroCard({ config, fontSubsetter }) {
 
   const fullName = config.name || "Jay Patel";
   const parts = fullName.trim().split(/\s+/);
-  const firstName = tracker.trackSpace(parts[0] ? `${parts[0]} ` : "");
+  const firstName = tracker.trackSpace(parts[0] || "Jay");
   const lastInitial = tracker.trackSpace(parts[1]?.[0] || "");
   const lastRest = tracker.trackSpace(parts[1]?.slice(1) || "");
+  tracker.trackSpace(" ");
 
   const promptPrefix = tracker.track("~ $", 700);
   const roles = config.roles || [config.role || "Developer"];
@@ -196,9 +197,7 @@ export async function renderHeroCard({ config, fontSubsetter }) {
     <rect class="cursor" x="108" y="53" width="12" height="24" rx="2" fill="${ACCENT}"/>
 
     <g class="hero-in">
-      <text x="58" y="170" class="sp" font-size="76" font-weight="700" letter-spacing="-1.5">
-        <tspan fill="#F8FAFC">${escXml(firstName)}</tspan><tspan fill="url(#hero-lime-cyan)">${escXml(lastInitial)}</tspan><tspan fill="#F8FAFC">${escXml(lastRest)}</tspan>
-      </text>
+      <text x="58" y="170" class="sp" font-size="76" font-weight="700" letter-spacing="-1.5" xml:space="preserve"><tspan fill="#F8FAFC">${escXml(firstName)} </tspan><tspan fill="url(#hero-lime-cyan)">${escXml(lastInitial)}</tspan><tspan fill="#F8FAFC">${escXml(lastRest)}</tspan></text>
       <text x="58" y="224" class="ui" font-size="23" font-weight="400">${roleSegments.join("")}</text>
 
       <g transform="translate(58, 272)">
@@ -235,8 +234,9 @@ export async function renderAboutCard({ config, fontSubsetter }) {
   const tracker = createCharTracker();
 
   const headerTag = tracker.track("~/about", 700);
-  const lines = (config.aboutSummary || []).map((l) => tracker.trackInter(l));
-  const rightNowPrefix = tracker.trackInter("Right now: ");
+  const rawLines = (config.aboutSummary || []).flatMap((p) => wrapText(p, 82, 2));
+  const lines = rawLines.slice(0, 3).map((l) => tracker.trackInter(l));
+  const rightNowPrefix = tracker.trackInter("Right now:");
   const rightNowBody = config.rightNow || "";
   const highlights = config.rightNowHighlights || [];
   tracker.trackInter(rightNowBody);
@@ -252,11 +252,10 @@ export async function renderAboutCard({ config, fontSubsetter }) {
   }
 
   const linesSvg = lines
-    .slice(0, 3)
     .map((line, i) => {
-      const y = 160 + i * 33;
+      const y = 158 + i * 32;
       const delay = (0.1 + i * 0.1).toFixed(2);
-      return `<text class="ab-line" style="animation-delay:${delay}s" x="48" y="${y}" class="ui" font-size="20" font-weight="400" fill="#CBD5E1">${escXml(line)}</text>`;
+      return `<text class="ui ab-line" style="animation-delay:${delay}s" x="48" y="${y}" font-size="19" font-weight="400" fill="#CBD5E1">${escXml(line)}</text>`;
     })
     .join("\n");
 
@@ -270,9 +269,7 @@ export async function renderAboutCard({ config, fontSubsetter }) {
     ${linesSvg}
     <g class="ab-line" style="animation-delay:0.42s">
       <circle cx="55" cy="259" r="5" fill="#22C55E"/>
-      <text x="72" y="265" class="ui" font-size="19.5">
-        <tspan font-weight="700" fill="#F8FAFC">${escXml(rightNowPrefix)}</tspan><tspan fill="#CBD5E1">${rightNowMarkup}</tspan>
-      </text>
+      <text x="72" y="265" class="ui" font-size="19"><tspan font-weight="700" fill="#F8FAFC">${escXml(rightNowPrefix)}</tspan><tspan dx="6" fill="#CBD5E1">${rightNowMarkup}</tspan></text>
     </g>
   `;
 
@@ -302,8 +299,9 @@ export async function renderLinkCard({ link, index, fontSubsetter }) {
   const accent = link.accent || ACCENT;
   const label = tracker.trackInter(link.label);
   const rawHandle = String(link.handle || "");
-  const shortHandle = rawHandle.length > 20 ? `${rawHandle.slice(0, 17)}...` : rawHandle;
+  const shortHandle = rawHandle.length > 16 ? `${rawHandle.slice(0, 14)}..` : rawHandle;
   const handle = tracker.trackSpace(shortHandle);
+  const handleFontSize = shortHandle.length > 13 ? 15 : 18;
   const arrow = tracker.track("->", 700);
   const delay = (index * 0.12).toFixed(2);
 
@@ -316,8 +314,8 @@ export async function renderLinkCard({ link, index, fontSubsetter }) {
       <circle cx="48" cy="52" r="24" fill="${accent}" fill-opacity="0.14"/>
       ${renderIconSvg(link.icon || link.label, { x: 34, y: 38, size: 28, color: accent })}
       <text x="86" y="42" class="ui" font-size="13.5" font-weight="400" fill="#94A3B8">${escXml(label)}</text>
-      <text x="86" y="67" class="sp" font-size="18.5" font-weight="700" fill="#F8FAFC">${escXml(handle)}</text>
-      <text x="${width - 24}" y="58" text-anchor="end" class="mono" font-size="16" font-weight="700" fill="${accent}">${escXml(arrow)}</text>
+      <text x="86" y="67" class="sp" font-size="${handleFontSize}" font-weight="700" fill="#F8FAFC">${escXml(handle)}</text>
+      <text x="${width - 22}" y="58" text-anchor="end" class="mono" font-size="16" font-weight="700" fill="${accent}">${escXml(arrow)}</text>
     </g>
   `;
 
@@ -632,7 +630,7 @@ export async function renderCity3DCard({ data, fontSubsetter }) {
     })
     .join("\n");
 
-  const langs = computeLanguageGrid(data.languages, 4);
+  const langs = computeLanguageGrid(data.languages, 4).slice(0, 3);
   const langsSummary = tracker.track(
     langs.map((l) => `${l.name} ${l.percent}%`).join("  ·  "),
     400
@@ -665,7 +663,7 @@ export async function renderCity3DCard({ data, fontSubsetter }) {
     ${starsSvg}
     ${buildings.join("")}
     ${statsHud}
-    <text x="944" y="458" class="mono" font-size="11" font-weight="400" fill="#94A3B8">${escXml(langsSummary)}</text>
+    <text x="1089" y="458" text-anchor="middle" class="mono" font-size="10.5" font-weight="400" fill="#94A3B8">${escXml(langsSummary)}</text>
     <text x="48" y="${height - 26}" class="mono" font-size="12" font-weight="400" fill="#64748B">${escXml(footerTxt)}</text>
   `;
 
@@ -694,7 +692,7 @@ export async function renderFishCard({ data, fontSubsetter }) {
 
   const titleTxt = tracker.track("~/fish-tank", 700);
   const subTxt = tracker.track("the fish only eats empty days. the commits stay.", 400);
-  const samplePill = data.isSample ? renderSamplePill(width - 144, 18, tracker) : "";
+  const samplePill = data.isSample ? renderSamplePill(width - 144, 24, tracker) : "";
 
   const calendar = data.contributionCalendar;
   const weeks = (calendar?.weeks ?? []).slice(-53);
@@ -817,7 +815,7 @@ export async function renderFishCard({ data, fontSubsetter }) {
     <polygon points="940,0 1070,0 1160,300 1000,300" fill="#38BDF8" fill-opacity="0.04"/>
 
     <text x="48" y="46" class="mono" font-size="16" font-weight="700" fill="${ACCENT}">${escXml(titleTxt)}</text>
-    <text x="${data.isSample ? width - 160 : width - 48}" y="46" text-anchor="end" class="mono" font-size="13.5" font-weight="400" fill="#94A3B8">${escXml(subTxt)}</text>
+    <text x="${data.isSample ? width - 166 : width - 48}" y="42" text-anchor="end" class="mono" font-size="13" font-weight="400" fill="#94A3B8">${escXml(subTxt)}</text>
     ${samplePill}
 
     ${cells.join("\n    ")}

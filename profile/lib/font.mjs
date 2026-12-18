@@ -51,7 +51,7 @@ export class FontSubsetter {
     const interB64 = await this.subset("Inter.ttf", inter);
     if (interB64) {
       blocks.push(
-        `@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 700; src: url('data:font/woff2;base64,${interB64}') format('woff2'); }`
+        `@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; src: url('data:font/woff2;base64,${interB64}') format('woff2'); }`
       );
     }
 
