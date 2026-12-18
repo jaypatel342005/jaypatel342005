@@ -7,6 +7,7 @@ const ICON_ALIASES = {
   nextjs: "nextdotjs",
   "node.js": "nodedotjs",
   nodejs: "nodedotjs",
+  css3: "css",
   "c++": "cplusplus",
   "c#": "csharp",
   "asp.net": "dotnet",
@@ -14,9 +15,6 @@ const ICON_ALIASES = {
   tailwind: "tailwindcss",
   "tailwind css": "tailwindcss",
   postgres: "postgresql",
-  vs: "visualstudiocode",
-  vscode: "visualstudiocode",
-  "vs code": "visualstudiocode",
   js: "javascript",
   ts: "typescript"
 };
@@ -32,6 +30,15 @@ for (const [exportKey, icon] of Object.entries(simpleIcons)) {
 }
 
 const LINE_ICONS = {
+  globe: {
+    hex: "D7FF3C",
+    inner: `
+      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <ellipse cx="12" cy="12" rx="4" ry="9" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <line x1="3.5" y1="9" x2="20.5" y2="9" stroke="currentColor" stroke-width="1.5"/>
+      <line x1="3.5" y1="15" x2="20.5" y2="15" stroke="currentColor" stroke-width="1.5"/>
+    `
+  },
   linkedin: {
     hex: "0A66C2",
     inner: `
@@ -48,20 +55,28 @@ const LINE_ICONS = {
       <path d="M4 6.5l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
     `
   },
-  mail: {
-    hex: "A78BFA",
-    inner: `
-      <rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
-      <path d="M4 6.5l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-    `
-  },
   java: {
-    hex: "EA8C2A",
+    hex: "F59E0B",
     inner: `
       <path d="M5 11h10v4a5 5 0 0 1-10 0v-4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
       <path d="M15 12h1.8a2.2 2.2 0 0 1 0 4.4H15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
       <path d="M8 7.5c0-1.3 1.5-1.5 1.5-2.8M11.5 7.5c0-1.3 1.5-1.5 1.5-2.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
       <line x1="4.5" y1="20.5" x2="16.5" y2="20.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    `
+  },
+  sql: {
+    hex: "38BDF8",
+    inner: `
+      <ellipse cx="12" cy="6.5" rx="7" ry="2.8" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M5 6.5v11c0 1.55 3.13 2.8 7 2.8s7-1.25 7-2.8v-11" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M5 12c0 1.55 3.13 2.8 7 2.8s7-1.25 7-2.8" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    `
+  },
+  vscode: {
+    hex: "007ACC",
+    inner: `
+      <path d="M16.5 3.5L20 5.2v13.6l-3.5 1.7-8.5-7.8-3.8 3-1.7-1.3 3.3-2.9-3.3-2.9 1.7-1.3 3.8 3 8.5-7.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <line x1="16.5" y1="4.5" x2="16.5" y2="19.5" stroke="currentColor" stroke-width="1.6"/>
     `
   },
   fallback: {
@@ -87,9 +102,25 @@ export function getIconInfo(name) {
 
   const siIcon = SIMPLE_ICONS_BY_NORM.get(norm);
   if (siIcon) {
-    // Brighten pure-black or very dark brand icons (Next.js, Flask, GitHub) for dark squircle tiles
-    const darkLogos = new Set(["000000", "181717", "010101", "111111"]);
-    const hex = darkLogos.has(siIcon.hex.toUpperCase()) ? "#F8FAFC" : `#${siIcon.hex}`;
+    let r = parseInt(siIcon.hex.slice(0, 2), 16);
+    let g = parseInt(siIcon.hex.slice(2, 4), 16);
+    let b = parseInt(siIcon.hex.slice(4, 6), 16);
+    const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+    const sat = Math.max(r, g, b) - Math.min(r, g, b);
+
+    let hex = `#${siIcon.hex}`;
+    if (lum < 90) {
+      if (sat < 20) {
+        hex = "#F8FAFC";
+      } else {
+        // Lift dark colored brand marks (e.g. Pandas, NumPy, CSS3) so they pop cleanly on dark tiles
+        const boost = 140 / Math.max(20, lum);
+        r = Math.min(255, Math.round(r * boost + 45));
+        g = Math.min(255, Math.round(g * boost + 45));
+        b = Math.min(255, Math.round(b * boost + 55));
+        hex = `#${r.toString(16).padStart(2, "0")}${g.toString(16).padStart(2, "0")}${b.toString(16).padStart(2, "0")}`;
+      }
+    }
     return { hex, isLine: false, path: siIcon.path };
   }
 

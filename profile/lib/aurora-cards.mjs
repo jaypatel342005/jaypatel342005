@@ -1,13 +1,13 @@
 import { createCharTracker } from "./font.mjs";
 import { getIconInfo, renderIconSvg } from "./icons.mjs";
 import { computeLanguageGrid, computeStreaks } from "./sample-data.mjs";
-import { REDUCED_MOTION_CSS, escXml, formatNum, formatShortDate, wrapText } from "./svg-utils.mjs";
+import { REDUCED_MOTION_CSS, escXml, formatNum, wrapText } from "./svg-utils.mjs";
 
 const CYCLE = "12s";
 const ACCENT = "#D7FF3C";
 
 /**
- * Shared midnight-navy aurora canvas with radial ambient glows, subtle dot matrix, and subsetted fonts.
+ * Shared midnight-navy aurora canvas with radial ambient glows, subtle dot matrix, and subsetted static fonts.
  */
 async function wrapAuroraCard({
   width,
@@ -89,7 +89,7 @@ function renderSamplePill(x, y, tracker) {
   const txt = tracker.track("Sample data", 700);
   return `
     <g transform="translate(${x}, ${y})">
-      <rect width="104" height="24" rx="12" fill="#0F172A" stroke="#D7FF3C" stroke-opacity="0.35" stroke-width="1"/>
+      <rect width="106" height="24" rx="12" fill="#0F172A" stroke="#D7FF3C" stroke-opacity="0.35" stroke-width="1"/>
       <circle cx="13" cy="12" r="3.5" fill="${ACCENT}"/>
       <text x="23" y="16" class="mono" font-size="11" font-weight="700" fill="#CBD5E1">${escXml(txt)}</text>
     </g>
@@ -97,7 +97,7 @@ function renderSamplePill(x, y, tracker) {
 }
 
 /**
- * 1. Hero Card (1280 x 400) — midnight aurora, bold split-accent name, roles, status pills & orbital radar
+ * 1. Hero Card (1280 x 400) — midnight aurora, static Space Grotesk name, roles, status pills & orbital radar
  */
 export async function renderHeroCard({ config, fontSubsetter }) {
   const width = 1280;
@@ -114,11 +114,12 @@ export async function renderHeroCard({ config, fontSubsetter }) {
   const promptPrefix = tracker.track("~ $", 700);
   const roles = config.roles || [config.role || "Developer"];
   const handle = tracker.track(`@${config.username}`, 700);
-  const statusTxt = tracker.trackInter(config.status || "shipping in public");
+  const statusTxt = tracker.trackInter(config.status || "open to AI/ML & Full-Stack roles");
+  const locTxt = tracker.trackInter(config.location || "Morbi, Gujarat, India");
 
-  // Render roles with lime `/` separators
-  const roleJoined = roles.join("  /  ");
-  tracker.trackInter(roleJoined);
+  roles.forEach((r) => tracker.trackInter(r));
+  tracker.trackInter(" / ");
+
   const roleSegments = [];
   roles.forEach((r, idx) => {
     roleSegments.push(`<tspan fill="#CBD5E1">${escXml(r)}</tspan>`);
@@ -127,14 +128,11 @@ export async function renderHeroCard({ config, fontSubsetter }) {
     }
   });
 
-  // Measure name offset cleanly (Space Grotesk 76px bold)
-  const firstW = Math.round(firstName.length * 41);
-  const initW = Math.round(lastInitial.length * 48);
+  const handleW = Math.max(156, handle.length * 10 + 40);
+  const statusW = Math.max(190, statusTxt.length * 9.2 + 56);
+  const locW = Math.max(156, locTxt.length * 8.8 + 42);
 
-  const handleW = Math.max(150, handle.length * 9.8 + 38);
-  const statusW = Math.max(170, statusTxt.length * 8.6 + 48);
-
-  const cx = 1030;
+  const cx = 1040;
   const cy = 202;
 
   const extraCss = `
@@ -150,10 +148,10 @@ export async function renderHeroCard({ config, fontSubsetter }) {
     .radar-ring { transform-box: fill-box; transform-origin: center; animation: pulseRing 5s infinite ease-in-out; }
     @keyframes orbitDot {
       0% { transform: translateX(0px) scale(1); opacity: 0.9; }
-      50% { transform: translateX(10px) scale(1.2); opacity: 1; }
+      50% { transform: translateX(8px) scale(1.2); opacity: 1; }
       100% { transform: translateX(0px) scale(1); opacity: 0.9; }
     }
-    .orb-dot { animation: orbitDot 3.6s infinite ease-in-out; }
+    .orb-dot { transform-box: fill-box; transform-origin: center; animation: orbitDot 3.6s infinite ease-in-out; }
     @keyframes pulseStatus {
       0%, 100% { opacity: 1; transform: scale(1); }
       50% { opacity: 0.45; transform: scale(0.8); }
@@ -174,41 +172,44 @@ export async function renderHeroCard({ config, fontSubsetter }) {
     <defs>
       <linearGradient id="hero-lime-cyan" x1="0%" y1="0%" x2="100%" y2="100%">
         <stop offset="0%" stop-color="#D7FF3C"/>
-        <stop offset="100%" stop-color="#A7F3D0"/>
+        <stop offset="100%" stop-color="#38BDF8"/>
       </linearGradient>
     </defs>
 
-    <!-- Orbital radar artwork -->
     <g>
-      <circle class="radar-ring" cx="${cx}" cy="${cy}" r="172" stroke="#94A3B8" stroke-opacity="0.16" stroke-dasharray="4 6" stroke-width="1.2"/>
-      <circle class="radar-ring" style="animation-delay:0.6s" cx="${cx}" cy="${cy}" r="130" stroke="#94A3B8" stroke-opacity="0.2" stroke-width="1.2"/>
-      <circle class="radar-ring" style="animation-delay:1.2s" cx="${cx}" cy="${cy}" r="92" stroke="#94A3B8" stroke-opacity="0.18" stroke-dasharray="3 5" stroke-width="1.2"/>
-      <circle cx="${cx}" cy="${cy}" r="56" stroke="#38BDF8" stroke-opacity="0.32" stroke-width="1.2"/>
+      <circle class="radar-ring" cx="${cx}" cy="${cy}" r="168" stroke="#94A3B8" stroke-opacity="0.16" stroke-dasharray="4 6" stroke-width="1.2"/>
+      <circle class="radar-ring" style="animation-delay:0.6s" cx="${cx}" cy="${cy}" r="128" stroke="#94A3B8" stroke-opacity="0.2" stroke-width="1.2"/>
+      <circle class="radar-ring" style="animation-delay:1.2s" cx="${cx}" cy="${cy}" r="90" stroke="#94A3B8" stroke-opacity="0.18" stroke-dasharray="3 5" stroke-width="1.2"/>
+      <circle cx="${cx}" cy="${cy}" r="54" stroke="#38BDF8" stroke-opacity="0.32" stroke-width="1.2"/>
       <circle cx="${cx}" cy="${cy}" r="28" fill="${ACCENT}"/>
       <text x="${cx}" y="${cy + 6}" text-anchor="middle" class="mono" font-size="16" font-weight="700" fill="#080C1A">${escXml(codeIconTxt)}</text>
-      <circle class="orb-dot" cx="${cx + 56}" cy="${cy}" r="6.5" fill="#D7FF3C"/>
-      <circle class="orb-dot" style="animation-delay:0.5s" cx="${cx + 96}" cy="${cy}" r="5.5" fill="#38BDF8"/>
-      <circle class="orb-dot" style="animation-delay:1.0s" cx="${cx + 132}" cy="${cy}" r="4.5" fill="#818CF8"/>
-      <circle class="orb-dot" style="animation-delay:1.5s" cx="${cx + 172}" cy="${cy}" r="4" fill="#FB7185"/>
+      <circle class="orb-dot" cx="${cx + 54}" cy="${cy}" r="6.5" fill="#D7FF3C"/>
+      <circle class="orb-dot" style="animation-delay:0.5s" cx="${cx + 94}" cy="${cy}" r="5.5" fill="#38BDF8"/>
+      <circle class="orb-dot" style="animation-delay:1.0s" cx="${cx + 128}" cy="${cy}" r="4.5" fill="#818CF8"/>
+      <circle class="orb-dot" style="animation-delay:1.5s" cx="${cx + 168}" cy="${cy}" r="4" fill="#FB7185"/>
     </g>
 
-    <!-- Left terminal prompt + display name + roles + pills -->
     <text x="58" y="72" class="mono" font-size="20" font-weight="700" fill="${ACCENT}">${escXml(promptPrefix)}</text>
     <rect class="cursor" x="108" y="53" width="12" height="24" rx="2" fill="${ACCENT}"/>
 
     <g class="hero-in">
-      <text x="58" y="170" class="sp" font-size="76" font-weight="700" letter-spacing="-1.5" xml:space="preserve"><tspan fill="#F8FAFC">${escXml(firstName)} </tspan><tspan fill="url(#hero-lime-cyan)">${escXml(lastInitial)}</tspan><tspan fill="#F8FAFC">${escXml(lastRest)}</tspan></text>
-      <text x="58" y="224" class="ui" font-size="23" font-weight="400">${roleSegments.join("")}</text>
+      <text x="58" y="168" class="sp" font-size="74" font-weight="700" letter-spacing="-1.5" xml:space="preserve"><tspan fill="#F8FAFC">${escXml(firstName)} </tspan><tspan fill="url(#hero-lime-cyan)">${escXml(lastInitial)}</tspan><tspan fill="#F8FAFC">${escXml(lastRest)}</tspan></text>
+      <text x="58" y="220" class="ui" font-size="20.5" font-weight="400">${roleSegments.join("")}</text>
 
       <g transform="translate(58, 272)">
-        <rect width="${handleW}" height="44" rx="22" fill="${ACCENT}"/>
-        <text x="${handleW / 2}" y="27" text-anchor="middle" class="mono" font-size="14.5" font-weight="700" fill="#080C1A">${escXml(handle)}</text>
+        <rect width="${handleW}" height="42" rx="21" fill="${ACCENT}"/>
+        <text x="${handleW / 2}" y="26" text-anchor="middle" class="mono" font-size="14" font-weight="700" fill="#080C1A">${escXml(handle)}</text>
       </g>
 
-      <g transform="translate(${58 + handleW + 16}, 272)">
-        <rect width="${statusW}" height="44" rx="22" fill="#0F172A" fill-opacity="0.7" stroke="#94A3B8" stroke-opacity="0.28" stroke-width="1.2"/>
-        <circle class="status-dot" cx="22" cy="22" r="5" fill="#22C55E"/>
-        <text x="38" y="27" class="ui" font-size="14.5" font-weight="400" fill="#E2E8F0">${escXml(statusTxt)}</text>
+      <g transform="translate(${58 + handleW + 14}, 272)">
+        <rect width="${statusW}" height="42" rx="21" fill="#0F172A" fill-opacity="0.72" stroke="#94A3B8" stroke-opacity="0.28" stroke-width="1.2"/>
+        <circle class="status-dot" cx="20" cy="21" r="4.8" fill="#22C55E"/>
+        <text x="35" y="26" class="ui" font-size="14" font-weight="400" fill="#E2E8F0">${escXml(statusTxt)}</text>
+      </g>
+
+      <g transform="translate(${58 + handleW + 14 + statusW + 14}, 272)">
+        <rect width="${locW}" height="42" rx="21" fill="#0F172A" fill-opacity="0.45" stroke="#94A3B8" stroke-opacity="0.18" stroke-width="1.1"/>
+        <text x="${locW / 2}" y="26" text-anchor="middle" class="ui" font-size="13.5" font-weight="400" fill="#94A3B8">${escXml(locTxt)}</text>
       </g>
     </g>
   `;
@@ -226,50 +227,46 @@ export async function renderHeroCard({ config, fontSubsetter }) {
 }
 
 /**
- * 2. About Card (1280 x 312) — ~/about with glowing accent bar and clean engineering bio
+ * 2. About Card (1280 x 332) — ~/about with glowing accent bar and wrapped engineering bio
  */
 export async function renderAboutCard({ config, fontSubsetter }) {
   const width = 1280;
-  const height = 312;
+  const height = 332;
   const tracker = createCharTracker();
 
   const headerTag = tracker.track("~/about", 700);
-  const rawLines = (config.aboutSummary || []).flatMap((p) => wrapText(p, 82, 2));
-  const lines = rawLines.slice(0, 3).map((l) => tracker.trackInter(l));
-  const rightNowPrefix = tracker.trackInter("Right now:");
+  const uniTag = tracker.track(config.university || "", 400);
+  const rawLines = (config.aboutSummary || []).flatMap((p) => wrapText(p, 96, 2));
+  const lines = rawLines.slice(0, 4).map((l) => tracker.trackInter(l));
+  const rightNowPrefix = tracker.trackInter("Right now:", 700);
   const rightNowBody = config.rightNow || "";
   const highlights = config.rightNowHighlights || [];
   tracker.trackInter(rightNowBody);
 
-  // Highlight matching keywords in lime #D7FF3C inside the "Right now:" line
   let rightNowMarkup = escXml(rightNowBody);
   for (const kw of highlights) {
     const escapedKw = escXml(kw);
-    rightNowMarkup = rightNowMarkup.replace(
-      escapedKw,
-      `<tspan fill="${ACCENT}">${escapedKw}</tspan>`
-    );
+    rightNowMarkup = rightNowMarkup.replace(escapedKw, `<tspan fill="${ACCENT}">${escapedKw}</tspan>`);
   }
 
   const linesSvg = lines
     .map((line, i) => {
-      const y = 158 + i * 32;
-      const delay = (0.1 + i * 0.1).toFixed(2);
-      return `<text class="ui ab-line" style="animation-delay:${delay}s" x="48" y="${y}" font-size="19" font-weight="400" fill="#CBD5E1">${escXml(line)}</text>`;
+      const y = 148 + i * 30;
+      const delay = (0.08 + i * 0.08).toFixed(2);
+      return `<text class="ui ab-line" style="animation-delay:${delay}s" x="48" y="${y}" font-size="18.5" font-weight="400" fill="#CBD5E1">${escXml(line)}</text>`;
     })
     .join("\n");
 
-  const extraCss = `
-    .ab-line { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; animation: fadeSlide ${CYCLE} infinite both; }
-  `;
+  const extraCss = `.ab-line { animation: fadeSlide ${CYCLE} infinite both; }`;
 
   const body = `
     <text x="48" y="46" class="mono" font-size="15.5" font-weight="700" fill="${ACCENT}">${escXml(headerTag)}</text>
-    <rect x="48" y="114" width="64" height="4" rx="2" fill="${ACCENT}"/>
+    ${uniTag ? `<text x="${width - 48}" y="46" text-anchor="end" class="mono" font-size="13" font-weight="400" fill="#94A3B8">${escXml(uniTag)}</text>` : ""}
+    <rect x="48" y="102" width="64" height="4" rx="2" fill="${ACCENT}"/>
     ${linesSvg}
     <g class="ab-line" style="animation-delay:0.42s">
-      <circle cx="55" cy="259" r="5" fill="#22C55E"/>
-      <text x="72" y="265" class="ui" font-size="19"><tspan font-weight="700" fill="#F8FAFC">${escXml(rightNowPrefix)}</tspan><tspan dx="6" fill="#CBD5E1">${rightNowMarkup}</tspan></text>
+      <circle cx="55" cy="284" r="5" fill="#22C55E"/>
+      <text x="72" y="290" class="ui" font-size="18.5"><tspan font-weight="700" fill="#F8FAFC">${escXml(rightNowPrefix)}</tspan><tspan dx="7" fill="#CBD5E1">${rightNowMarkup}</tspan></text>
     </g>
   `;
 
@@ -289,33 +286,30 @@ export async function renderAboutCard({ config, fontSubsetter }) {
 }
 
 /**
- * 3. Link Button Card (300 x 104) — tinted circle icon + label + bold handle + arrow
+ * 3. Link Button Card (300 x 108) — full handle auto-fitted so zero truncation occurs
  */
 export async function renderLinkCard({ link, index, fontSubsetter }) {
   const width = 300;
-  const height = 104;
+  const height = 108;
   const tracker = createCharTracker();
 
   const accent = link.accent || ACCENT;
   const label = tracker.trackInter(link.label);
   const rawHandle = String(link.handle || "");
-  const shortHandle = rawHandle.length > 16 ? `${rawHandle.slice(0, 14)}..` : rawHandle;
-  const handle = tracker.trackSpace(shortHandle);
-  const handleFontSize = shortHandle.length > 13 ? 15 : 18;
+  const handle = tracker.trackSpace(rawHandle);
+  const handleFontSize = rawHandle.length > 20 ? 12.2 : rawHandle.length > 15 ? 14 : 17.5;
   const arrow = tracker.track("->", 700);
   const delay = (index * 0.12).toFixed(2);
 
-  const extraCss = `
-    .lnk-in { animation: fadeSlide ${CYCLE} infinite both; }
-  `;
+  const extraCss = `.lnk-in { animation: fadeSlide ${CYCLE} infinite both; }`;
 
   const body = `
     <g class="lnk-in" style="animation-delay:${delay}s">
-      <circle cx="48" cy="52" r="24" fill="${accent}" fill-opacity="0.14"/>
-      ${renderIconSvg(link.icon || link.label, { x: 34, y: 38, size: 28, color: accent })}
-      <text x="86" y="42" class="ui" font-size="13.5" font-weight="400" fill="#94A3B8">${escXml(label)}</text>
-      <text x="86" y="67" class="sp" font-size="${handleFontSize}" font-weight="700" fill="#F8FAFC">${escXml(handle)}</text>
-      <text x="${width - 22}" y="58" text-anchor="end" class="mono" font-size="16" font-weight="700" fill="${accent}">${escXml(arrow)}</text>
+      <circle cx="44" cy="54" r="22" fill="${accent}" fill-opacity="0.14"/>
+      ${renderIconSvg(link.icon || link.label, { x: 31, y: 41, size: 26, color: accent })}
+      <text x="78" y="42" class="ui" font-size="13" font-weight="400" fill="#94A3B8">${escXml(label)}</text>
+      <text x="78" y="67" class="sp" font-size="${handleFontSize}" font-weight="700" fill="#F8FAFC">${escXml(handle)}</text>
+      <text x="${width - 20}" y="58" text-anchor="end" class="mono" font-size="14.5" font-weight="700" fill="${accent}">${escXml(arrow)}</text>
     </g>
   `;
 
@@ -332,7 +326,7 @@ export async function renderLinkCard({ link, index, fontSubsetter }) {
 }
 
 /**
- * 4. Featured Work Heading Card (1280 x 80) — ~/featured-work + glowing bottom accent rule
+ * 4. Featured Work Heading Card (1280 x 80)
  */
 export async function renderWorkHeadingCard({ fontSubsetter }) {
   const width = 1280;
@@ -373,12 +367,13 @@ const LANG_COLORS = {
   Python: "#3572A5",
   TypeScript: "#3178C6",
   JavaScript: "#F1E05A",
+  "C#": "#178600",
   "Jupyter Notebook": "#DA5B0B",
   Java: "#B07219"
 };
 
 /**
- * 5. Project Card (630 x 220) — midnight aurora + corner orb glow + open repo ->
+ * 5. Project Card (630 x 220)
  */
 export async function renderProjectCard({ project, index, fontSubsetter }) {
   const width = 630;
@@ -386,15 +381,16 @@ export async function renderProjectCard({ project, index, fontSubsetter }) {
   const tracker = createCharTracker();
 
   const name = tracker.trackSpace(project.name);
-  const descLines = wrapText(project.description, 52, 2).map((l) => tracker.trackInter(l));
+  const titleFontSize = project.name.length > 26 ? 23 : 27;
+  const descLines = wrapText(project.description, 56, 2).map((l) => tracker.trackInter(l));
   const lang = tracker.trackInter(project.language || "Code");
   const cta = tracker.track("open repo ->", 700);
   const langColor = LANG_COLORS[project.language] || ACCENT;
-  const cornerGlowColor = ["#22C55E", "#38BDF8", "#A78BFA", "#3178C6"][index % 4];
+  const cornerGlowColor = ["#22C55E", "#38BDF8", "#A78BFA", "#F59E0B"][index % 4];
   const delay = (index * 0.12).toFixed(2);
 
   const descSvg = descLines
-    .map((line, lIdx) => `<text x="34" y="${108 + lIdx * 28}" class="ui" font-size="18.5" font-weight="400" fill="#94A3B8">${escXml(line)}</text>`)
+    .map((line, lIdx) => `<text x="34" y="${104 + lIdx * 26}" class="ui" font-size="16.5" font-weight="400" fill="#94A3B8">${escXml(line)}</text>`)
     .join("\n");
 
   const extraCss = `.proj-in { animation: fadeSlide ${CYCLE} infinite both; }`;
@@ -403,11 +399,11 @@ export async function renderProjectCard({ project, index, fontSubsetter }) {
     <circle cx="${width - 28}" cy="12" r="118" fill="${cornerGlowColor}" fill-opacity="0.09"/>
     <rect x="24" y="0" width="120" height="3" rx="1.5" fill="${ACCENT}" opacity="0.85"/>
     <g class="proj-in" style="animation-delay:${delay}s">
-      <text x="34" y="58" class="sp" font-size="28" font-weight="700" fill="#F8FAFC">${escXml(name)}</text>
+      <text x="34" y="56" class="sp" font-size="${titleFontSize}" font-weight="700" fill="#F8FAFC">${escXml(name)}</text>
       ${descSvg}
       <circle cx="42" cy="${height - 34}" r="6.5" fill="${langColor}"/>
-      <text x="58" y="${height - 28}" class="ui" font-size="16" font-weight="400" fill="#94A3B8">${escXml(lang)}</text>
-      <text x="${width - 34}" y="${height - 28}" text-anchor="end" class="mono" font-size="15.5" font-weight="700" fill="${ACCENT}">${escXml(cta)}</text>
+      <text x="58" y="${height - 28}" class="ui" font-size="15.5" font-weight="400" fill="#94A3B8">${escXml(lang)}</text>
+      <text x="${width - 34}" y="${height - 28}" text-anchor="end" class="mono" font-size="15" font-weight="700" fill="${ACCENT}">${escXml(cta)}</text>
     </g>
   `;
 
@@ -424,43 +420,92 @@ export async function renderProjectCard({ project, index, fontSubsetter }) {
 }
 
 /**
- * 6. Tools Card (1280 x 216) — ~/tools + centered colorful squircle app icons
+ * 6. Tools Card (1280 x 436) — 2x2 categorized tech stack with official icons + focus domain tags
  */
 export async function renderToolsCard({ config, fontSubsetter }) {
   const width = 1280;
-  const height = 216;
+  const height = 436;
   const tracker = createCharTracker();
 
   const title = tracker.track("~/tools", 700);
-  const sub = tracker.trackInter("what I build with");
+  const sub = tracker.trackInter("ML · Deep Learning · Computer Vision · GenAI · Full-Stack");
 
-  const tools = (config.stack || []).slice(0, 12);
-  const tileSize = 68;
-  const gap = 18;
-  const totalW = tools.length * tileSize + Math.max(0, tools.length - 1) * gap;
-  const startX = (width - totalW) / 2;
-  const tileY = 82;
+  const categories = config.toolCategories || [
+    { label: "Core Stack", color: ACCENT, tools: (config.stack || []).slice(0, 12) }
+  ];
 
-  const tilesSvg = tools
-    .map((tool, i) => {
-      const x = startX + i * (tileSize + gap);
-      const info = getIconInfo(tool);
-      const delay = (i * 0.08).toFixed(2);
-      const label = tracker.track(tool, 400);
+  const cardW = 588;
+  const cardH = 156;
+  const gapX = 24;
+  const gapY = 20;
+  const startX = (width - (2 * cardW + gapX)) / 2;
+  const startY = 76;
 
-      // Some signature tools look awesome with solid brand squircles, others on dark #161C33 squircle
-      const solidBrand = new Set(["typescript", "docker", "mongodb", "pytorch"]);
-      const isSolid = solidBrand.has(tool.toLowerCase());
-      const bg = isSolid ? info.hex : "#151B30";
-      const iconFill = isSolid ? "#FFFFFF" : info.hex;
+  let tileIdx = 0;
+  const catSvg = categories
+    .slice(0, 4)
+    .map((cat, idx) => {
+      const col = idx % 2;
+      const row = Math.floor(idx / 2);
+      const cx = startX + col * (cardW + gapX);
+      const cy = startY + row * (cardH + gapY);
+      const catLabel = tracker.track(cat.label, 700);
+
+      const tools = cat.tools || [];
+      const tileSize = tools.length >= 9 ? 46 : 50;
+      const tileGap = tools.length >= 9 ? 14 : 16;
+      const totalRowW = tools.length * tileSize + Math.max(0, tools.length - 1) * tileGap;
+      const rowStartX = (cardW - totalRowW) / 2;
+
+      const itemsSvg = tools
+        .map((tool, tIdx) => {
+          const tx = rowStartX + tIdx * (tileSize + tileGap);
+          const ty = 52;
+          const info = getIconInfo(tool);
+          const delay = (tileIdx++ * 0.045).toFixed(3);
+          const shortName =
+            tool === "Scikit-learn"
+              ? "Sklearn"
+              : tool === "Tailwind CSS"
+                ? "Tailwind"
+                : tool === "Google Colab"
+                  ? "Colab"
+                  : tool === "JavaScript"
+                    ? "JS"
+                    : tool === "TypeScript"
+                      ? "TS"
+                      : tool;
+          const lbl = tracker.track(shortName, 400);
+
+          const solidBrand = new Set(["typescript", "docker", "mongodb", "pytorch"]);
+          const isSolid = solidBrand.has(tool.toLowerCase());
+          const bg = isSolid ? info.hex : "#141B31";
+          const iconFill = isSolid ? "#FFFFFF" : info.hex;
+          const iconSz = Math.round(tileSize * 0.56);
+
+          return `
+            <g transform="translate(${tx.toFixed(1)}, ${ty})">
+              <g class="sq tool-pop" style="animation-delay:${delay}s">
+                <rect width="${tileSize}" height="${tileSize}" rx="12" fill="${bg}" stroke="#94A3B8" stroke-opacity="0.18" stroke-width="1"/>
+                ${renderIconSvg(tool, {
+                  x: (tileSize - iconSz) / 2,
+                  y: (tileSize - iconSz) / 2,
+                  size: iconSz,
+                  color: iconFill
+                })}
+              </g>
+              <text x="${tileSize / 2}" y="${tileSize + 21}" text-anchor="middle" class="mono" font-size="10.5" font-weight="400" fill="#94A3B8">${escXml(lbl)}</text>
+            </g>
+          `;
+        })
+        .join("\n");
 
       return `
-        <g transform="translate(${x.toFixed(1)}, ${tileY})">
-          <g class="sq tool-pop" style="animation-delay:${delay}s">
-            <rect width="${tileSize}" height="${tileSize}" rx="15" fill="${bg}" stroke="#94A3B8" stroke-opacity="0.18" stroke-width="1"/>
-            ${renderIconSvg(tool, { x: (tileSize - 38) / 2, y: (tileSize - 38) / 2, size: 38, color: iconFill })}
-          </g>
-          <text x="${tileSize / 2}" y="${tileSize + 24}" text-anchor="middle" class="mono" font-size="11" font-weight="400" fill="#94A3B8">${escXml(label)}</text>
+        <g transform="translate(${cx}, ${cy})">
+          <rect width="${cardW}" height="${cardH}" rx="14" fill="#0D142B" fill-opacity="0.72" stroke="#94A3B8" stroke-opacity="0.14"/>
+          <circle cx="22" cy="24" r="4.5" fill="${cat.color}"/>
+          <text x="35" y="28" class="mono" font-size="12.5" font-weight="700" fill="#E2E8F0">${escXml(catLabel)}</text>
+          ${itemsSvg}
         </g>
       `;
     })
@@ -470,8 +515,8 @@ export async function renderToolsCard({ config, fontSubsetter }) {
 
   const body = `
     <text x="48" y="46" class="mono" font-size="15.5" font-weight="700" fill="${ACCENT}">${escXml(title)}</text>
-    <text x="${width - 44}" y="46" text-anchor="end" class="ui" font-size="16" font-weight="400" fill="#94A3B8">${escXml(sub)}</text>
-    ${tilesSvg}
+    <text x="${width - 44}" y="46" text-anchor="end" class="ui" font-size="14.5" font-weight="400" fill="#94A3B8">${escXml(sub)}</text>
+    ${catSvg}
   `;
 
   return wrapAuroraCard({
@@ -481,17 +526,14 @@ export async function renderToolsCard({ config, fontSubsetter }) {
     tracker,
     idPrefix: "tools",
     glows: [
-      { cx: "25%", cy: "65%", r: "40%", color: "#4F46E5", opacity: 0.2 },
-      { cx: "78%", cy: "60%", r: "40%", color: "#06B6D4", opacity: 0.16 }
+      { cx: "25%", cy: "55%", r: "45%", color: "#4F46E5", opacity: 0.2 },
+      { cx: "78%", cy: "60%", r: "42%", color: "#06B6D4", opacity: 0.16 }
     ],
     extraCss,
     body
   });
 }
 
-/**
- * Convert HSL (h: 0..360, s: 0..100, l: 0..100) to hex for the rainbow 3D city spectrum.
- */
 function hslToHex(h, s, l) {
   const sNorm = s / 100;
   const lNorm = l / 100;
@@ -507,7 +549,7 @@ function hslToHex(h, s, l) {
 }
 
 /**
- * 7. 3D Isometric Contribution City (1280 x 560) — starry midnight sky + rainbow spectrum 3D skyline + stats
+ * 7. 3D Isometric Contribution City (1280 x 560) — starry midnight sky + rainbow 3D skyline + stats + language bars
  */
 export async function renderCity3DCard({ data, fontSubsetter }) {
   const width = 1280;
@@ -527,7 +569,6 @@ export async function renderCity3DCard({ data, fontSubsetter }) {
     if ((d.contributionCount || 0) > maxCount) maxCount = d.contributionCount;
   }
 
-  // Subtle constellation star dots in the upper sky
   const starClusters = [
     [300, 60], [595, 80], [905, 95], [1145, 118],
     [195, 118], [520, 148], [760, 170], [1025, 185],
@@ -546,7 +587,6 @@ export async function renderCity3DCard({ data, fontSubsetter }) {
     })
     .join("");
 
-  // Isometric ribbon sweeping diagonally across left-center
   const dx = 13.6;
   const dy = 6.2;
   const wx = Number((dx * 0.9).toFixed(2));
@@ -563,7 +603,6 @@ export async function renderCity3DCard({ data, fontSubsetter }) {
       daysByRow.set(d.weekday ?? 0, d);
     }
 
-    // Spectrum hue sweeps from lime-green (90) -> gold (45) -> orange (18) -> magenta (330) -> violet (275) -> cyan (200)
     const t = col / totalCols;
     const hue = (92 - t * 252 + 360) % 360;
 
@@ -604,7 +643,6 @@ export async function renderCity3DCard({ data, fontSubsetter }) {
     }
   });
 
-  // Right-side clean stats + top languages HUD (in the open area x=930..1234)
   const stats = data.stats || {};
   const statPairs = [
     { label: "Total Contribs", val: formatNum(streaks.total), color: "#D7FF3C" },
@@ -616,25 +654,36 @@ export async function renderCity3DCard({ data, fontSubsetter }) {
 
   const statsHud = statPairs
     .map((sp, i) => {
-      const sy = 152 + i * 56;
+      const sy = 126 + i * 52;
       const lbl = tracker.track(sp.label, 400);
       const val = tracker.trackSpace(sp.val);
       return `
-        <g class="hud-in" style="animation-delay:${(0.25 + i * 0.1).toFixed(2)}s" transform="translate(944, ${sy})">
-          <rect width="290" height="46" rx="10" fill="#0F172A" fill-opacity="0.72" stroke="#94A3B8" stroke-opacity="0.16"/>
-          <circle cx="18" cy="23" r="4.5" fill="${sp.color}"/>
-          <text x="32" y="27" class="mono" font-size="11.5" font-weight="400" fill="#94A3B8">${escXml(lbl)}</text>
-          <text x="274" y="28" text-anchor="end" class="sp" font-size="16" font-weight="700" fill="#F8FAFC">${escXml(val)}</text>
+        <g class="hud-in" style="animation-delay:${(0.2 + i * 0.08).toFixed(2)}s" transform="translate(944, ${sy})">
+          <rect width="290" height="44" rx="10" fill="#0F172A" fill-opacity="0.74" stroke="#94A3B8" stroke-opacity="0.16"/>
+          <circle cx="18" cy="22" r="4.5" fill="${sp.color}"/>
+          <text x="32" y="26" class="mono" font-size="11.5" font-weight="400" fill="#94A3B8">${escXml(lbl)}</text>
+          <text x="274" y="27" text-anchor="end" class="sp" font-size="15.5" font-weight="700" fill="#F8FAFC">${escXml(val)}</text>
         </g>
       `;
     })
     .join("\n");
 
   const langs = computeLanguageGrid(data.languages, 4).slice(0, 3);
-  const langsSummary = tracker.track(
-    langs.map((l) => `${l.name} ${l.percent}%`).join("  ·  "),
-    400
-  );
+  const langBarColors = ["#D7FF3C", "#38BDF8", "#A78BFA"];
+  const langRows = langs
+    .map((l, i) => {
+      const ly = 26 + i * 24;
+      const nameTxt = tracker.track(l.name.length > 14 ? `${l.name.slice(0, 12)}..` : l.name, 400);
+      const pctTxt = tracker.track(`${l.percent}%`, 700);
+      const barW = Math.max(8, Math.round((l.percent / 100) * 116));
+      return `
+        <text x="14" y="${ly}" class="mono" font-size="10.5" font-weight="400" fill="#CBD5E1">${escXml(nameTxt)}</text>
+        <rect x="118" y="${ly - 8}" width="116" height="7" rx="3.5" fill="#1E293B"/>
+        <rect x="118" y="${ly - 8}" width="${barW}" height="7" rx="3.5" fill="${langBarColors[i]}"/>
+        <text x="276" y="${ly}" text-anchor="end" class="mono" font-size="10.5" font-weight="700" fill="#F8FAFC">${escXml(pctTxt)}</text>
+      `;
+    })
+    .join("");
 
   const footerTxt = tracker.track(
     "one building per day  ·  taller = more contributions  ·  updated daily",
@@ -642,7 +691,7 @@ export async function renderCity3DCard({ data, fontSubsetter }) {
   );
 
   const extraCss = `
-    .bldg { transform-box: fill-box; transform-origin: center bottom; animation: riseBldg ${CYCLE} infinite both; }
+    .bldg { transform-box: fill-box; transform-origin: 50% 100%; animation: riseBldg ${CYCLE} infinite both; }
     @keyframes riseBldg {
       0% { opacity: 0; transform: scaleY(0.06); }
       5% { opacity: 1; transform: scaleY(1.06); }
@@ -663,7 +712,10 @@ export async function renderCity3DCard({ data, fontSubsetter }) {
     ${starsSvg}
     ${buildings.join("")}
     ${statsHud}
-    <text x="1089" y="458" text-anchor="middle" class="mono" font-size="10.5" font-weight="400" fill="#94A3B8">${escXml(langsSummary)}</text>
+    <g class="hud-in" style="animation-delay:0.65s" transform="translate(944, 392)">
+      <rect width="290" height="88" rx="10" fill="#0F172A" fill-opacity="0.74" stroke="#94A3B8" stroke-opacity="0.16"/>
+      ${langRows}
+    </g>
     <text x="48" y="${height - 26}" class="mono" font-size="12" font-weight="400" fill="#64748B">${escXml(footerTxt)}</text>
   `;
 
@@ -683,7 +735,7 @@ export async function renderCity3DCard({ data, fontSubsetter }) {
 }
 
 /**
- * 8. Empty-Day Fish Tank (1280 x 300) — underwater sunbeams, lime commits, cyan pellets eaten ONLY on empty days
+ * 8. Empty-Day Fish Tank (1280 x 300) — clean off-screen wrap so fish never swims backwards over commits
  */
 export async function renderFishCard({ data, fontSubsetter }) {
   const width = 1280;
@@ -742,8 +794,8 @@ export async function renderFishCard({ data, fontSubsetter }) {
         const cy = (y + cell / 2).toFixed(1);
 
         cells.push(
-          `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${cell}" height="${cell}" rx="3.4" fill="#0F172A" fill-opacity="0.7" stroke="#334155" stroke-opacity="0.35" stroke-width="0.8"/>`,
-          `<circle class="sq p-eat-${bucket}" cx="${cx}" cy="${cy}" r="2.7" fill="#7DD3FC" opacity="0.16"/>`
+          `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${cell}" height="${cell}" rx="3.4" fill="#0F172A" fill-opacity="0.7" stroke="#334155" stroke-opacity="0.28" stroke-width="0.8"/>`,
+          `<circle class="sq p-eat-${bucket}" cx="${cx}" cy="${cy}" r="2.7" fill="#7DD3FC" opacity="0"/>`
         );
       }
     }
@@ -755,14 +807,15 @@ export async function renderFishCard({ data, fontSubsetter }) {
   );
   const rightStats = tracker.track("refilled daily", 400);
 
-  // Serpentine path visiting every row
   const leftEdgeX = gridX - 20;
   const rightEdgeX = gridX + gridW + 20;
   const rowCy = (r) => Number((gridY + r * pitch + cell / 2).toFixed(1));
   const parkX = Number((rightEdgeX - 2).toFixed(1));
   const parkY = rowCy(6);
 
-  const stops = [`0% { transform: translate(${leftEdgeX.toFixed(1)}px, ${rowCy(0)}px) scaleX(1); }`];
+  const stops = [
+    `0% { opacity: 1; transform: translate(${leftEdgeX.toFixed(1)}px, ${rowCy(0)}px) scaleX(1); }`
+  ];
   for (let r = 0; r < 7; r++) {
     const startPct = 1 + (r / 7) * 20;
     const endPct = 1 + ((r + 0.86) / 7) * 20;
@@ -770,15 +823,16 @@ export async function renderFishCard({ data, fontSubsetter }) {
     const sx = even ? leftEdgeX.toFixed(1) : rightEdgeX.toFixed(1);
     const ex = even ? rightEdgeX.toFixed(1) : leftEdgeX.toFixed(1);
     const dir = even ? 1 : -1;
-    stops.push(`${startPct.toFixed(1)}% { transform: translate(${sx}px, ${rowCy(r)}px) scaleX(${dir}); }`);
-    stops.push(`${endPct.toFixed(1)}% { transform: translate(${ex}px, ${rowCy(r)}px) scaleX(${dir}); }`);
+    stops.push(`${startPct.toFixed(1)}% { opacity: 1; transform: translate(${sx}px, ${rowCy(r)}px) scaleX(${dir}); }`);
+    stops.push(`${endPct.toFixed(1)}% { opacity: 1; transform: translate(${ex}px, ${rowCy(r)}px) scaleX(${dir}); }`);
   }
   stops.push(
-    `23% { transform: translate(${parkX}px, ${parkY}px) scaleX(1); }`,
-    `52% { transform: translate(${parkX}px, ${(parkY - 5).toFixed(1)}px) scaleX(1); }`,
-    `84% { transform: translate(${parkX}px, ${parkY}px) scaleX(1); }`,
-    `92% { transform: translate(${leftEdgeX.toFixed(1)}px, ${rowCy(0)}px) scaleX(-1); }`,
-    `100% { transform: translate(${leftEdgeX.toFixed(1)}px, ${rowCy(0)}px) scaleX(1); }`
+    `23% { opacity: 1; transform: translate(${parkX}px, ${parkY}px) scaleX(1); }`,
+    `52% { opacity: 1; transform: translate(${parkX}px, ${(parkY - 5).toFixed(1)}px) scaleX(1); }`,
+    `84% { opacity: 1; transform: translate(${parkX}px, ${parkY}px) scaleX(1); }`,
+    `87% { opacity: 0; transform: translate(${(width + 30).toFixed(1)}px, ${parkY}px) scaleX(1); }`,
+    `95% { opacity: 0; transform: translate(${(leftEdgeX - 30).toFixed(1)}px, ${rowCy(0)}px) scaleX(1); }`,
+    `100% { opacity: 1; transform: translate(${leftEdgeX.toFixed(1)}px, ${rowCy(0)}px) scaleX(1); }`
   );
 
   const pelletKeyframes = Array.from({ length: 24 }, (_, b) => {
@@ -787,7 +841,7 @@ export async function renderFishCard({ data, fontSubsetter }) {
     return `
     @keyframes pEat${b} {
       0%, ${eatAt}% { opacity: 1; transform: scale(1); }
-      ${goneAt}%, 85% { opacity: 0.16; transform: scale(0.35); }
+      ${goneAt}%, 85% { opacity: 0; transform: scale(0.2); }
       91%, 100% { opacity: 1; transform: scale(1); }
     }
     .p-eat-${b} { animation: pEat${b} ${CYCLE} infinite both; }`;
@@ -809,18 +863,16 @@ export async function renderFishCard({ data, fontSubsetter }) {
   `;
 
   const body = `
-    <!-- Underwater sunbeam shafts -->
     <polygon points="160,0 290,0 380,300 220,300" fill="#38BDF8" fill-opacity="0.045"/>
     <polygon points="560,0 710,0 820,300 630,300" fill="#38BDF8" fill-opacity="0.055"/>
     <polygon points="940,0 1070,0 1160,300 1000,300" fill="#38BDF8" fill-opacity="0.04"/>
 
-    <text x="48" y="46" class="mono" font-size="16" font-weight="700" fill="${ACCENT}">${escXml(titleTxt)}</text>
+    <text x="48" y="42" class="mono" font-size="16" font-weight="700" fill="${ACCENT}">${escXml(titleTxt)}</text>
     <text x="${data.isSample ? width - 166 : width - 48}" y="42" text-anchor="end" class="mono" font-size="13" font-weight="400" fill="#94A3B8">${escXml(subTxt)}</text>
     ${samplePill}
 
     ${cells.join("\n    ")}
 
-    <!-- Sleek glowing fish -->
     <g class="fish-mover">
       <path d="M -15 -6 L -7 0 L -15 6 Z" fill="#38BDF8"/>
       <ellipse cx="0" cy="0" rx="10" ry="6.5" fill="${ACCENT}"/>

@@ -17,7 +17,7 @@ export class FontSubsetter {
   }
 
   /**
-   * Subset a font file to only the unique characters used in a single SVG card.
+   * Subset a static font file to only the unique characters used in a single SVG card.
    */
   async subset(fileName, text) {
     const uniqueChars = [...new Set([...String(text || "")])].sort().join("");
@@ -36,22 +36,29 @@ export class FontSubsetter {
   }
 
   /**
-   * Build @font-face CSS declarations for Space Grotesk, Inter, and JetBrains Mono subsets.
+   * Build @font-face CSS declarations for static Space Grotesk, Inter, and JetBrains Mono subsets.
    */
-  async buildFontFaceCss({ space = "", inter = "", mono400 = "", mono700 = "" }) {
+  async buildFontFaceCss({ space = "", inter400 = "", inter600 = "", mono400 = "", mono700 = "" }) {
     const blocks = [];
 
-    const spaceB64 = await this.subset("SpaceGrotesk.ttf", space);
+    const spaceB64 = await this.subset("SpaceGrotesk-Bold.ttf", space);
     if (spaceB64) {
       blocks.push(
         `@font-face { font-family: 'Space Grotesk'; font-style: normal; font-weight: 700; src: url('data:font/woff2;base64,${spaceB64}') format('woff2'); }`
       );
     }
 
-    const interB64 = await this.subset("Inter.ttf", inter);
-    if (interB64) {
+    const interRegB64 = await this.subset("Inter-Regular.woff2", inter400);
+    if (interRegB64) {
       blocks.push(
-        `@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; src: url('data:font/woff2;base64,${interB64}') format('woff2'); }`
+        `@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; src: url('data:font/woff2;base64,${interRegB64}') format('woff2'); }`
+      );
+    }
+
+    const interSemiB64 = await this.subset("Inter-SemiBold.woff2", inter600);
+    if (interSemiB64) {
+      blocks.push(
+        `@font-face { font-family: 'Inter'; font-style: normal; font-weight: 700; src: url('data:font/woff2;base64,${interSemiB64}') format('woff2'); }`
       );
     }
 
@@ -77,16 +84,17 @@ export class FontSubsetter {
  * Track exact characters rendered per font family and weight inside an SVG card.
  */
 export function createCharTracker() {
-  const buckets = { space: "", inter: "", mono400: "", mono700: "" };
+  const buckets = { space: "", inter400: "", inter600: "", mono400: "", mono700: "" };
   return {
     trackSpace(text) {
       const s = String(text ?? "");
       buckets.space += s;
       return s;
     },
-    trackInter(text) {
+    trackInter(text, weight = 400) {
       const s = String(text ?? "");
-      buckets.inter += s;
+      if (weight >= 600) buckets.inter600 += s;
+      else buckets.inter400 += s;
       return s;
     },
     track(text, weight = 400) {

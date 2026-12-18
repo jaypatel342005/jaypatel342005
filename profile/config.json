@@ -2,82 +2,89 @@
   "username": "jaypatel342005",
   "name": "Jay Patel",
   "shortName": "JAYPATEL",
-  "roles": ["AI/ML Engineer", "Data Scientist", "MERN Developer"],
-  "role": "AI/ML Engineer / Data Scientist / MERN Developer",
-  "location": "Morbi, India",
-  "status": "shipping in public",
+  "roles": ["AI/ML Engineer", "Full-Stack Developer", "GenAI & Computer Vision"],
+  "role": "AI/ML Engineer / Full-Stack Developer / GenAI & Computer Vision",
+  "location": "Morbi, Gujarat, India",
+  "university": "Darshan University · B.Tech CSE (8.8 CPI)",
+  "status": "open to AI/ML & Full-Stack roles",
   "accent": "#D7FF3C",
   "photo": "profile/avatar.png",
   "aboutSummary": [
-    "I build AI-driven applications that turn raw data into intelligent products.",
-    "I'm a B.Tech CSE developer focused on deep learning, computer vision, RAG systems, and full-stack MERN + TypeScript engineering.",
-    "I explore PyTorch, Scikit-learn, and modern web architecture while sharing projects on GitHub."
+    "Aspiring AI/ML Engineer and Full-Stack Developer with hands-on experience across Machine Learning, Deep Learning, Computer Vision, and Generative AI.",
+    "Proficient in Python, MERN Stack, Next.js, and RESTful APIs — building scalable AI-powered apps from model training to cloud deployment.",
+    "B.Tech CSE at Darshan University, Rajkot (8.8 CPI) — passionate about solving real-world problems through clean code."
   ],
-  "rightNow": "building agentic RAG workflows and Brain-Tumors-CNN (~98% MRI accuracy).",
+  "rightNow": "building agentic RAG systems & Brain-Tumors-CNN (~98% MRI accuracy).",
   "rightNowHighlights": ["agentic RAG", "Brain-Tumors-CNN"],
-  "about": [
-    {
-      "message": "feat: building agentic RAG & GenAI workflows",
-      "date": "today"
-    },
-    {
-      "message": "learn: exploring distributed ML & system design",
-      "date": "this week"
-    },
-    {
-      "message": "ship: Brain-Tumors-CNN MRI classifier (~98% acc)",
-      "date": "last month"
-    },
-    {
-      "message": "init: started B.Tech CSE & coding journey",
-      "date": "2024"
-    }
-  ],
   "stack": [
-    "Python",
-    "PyTorch",
-    "TensorFlow",
-    "Scikit-learn",
-    "React",
-    "Next.js",
-    "Node.js",
-    "TypeScript",
-    "MongoDB",
-    "Docker",
-    "Flask",
-    "Java"
+    "Python", "PyTorch", "TensorFlow", "Scikit-learn", "Pandas", "NumPy", "LangChain", "Jupyter",
+    "React", "Next.js", "Node.js", "Express", "Django", "HTML5", "CSS3", "Tailwind CSS",
+    "Java", "JavaScript", "C", "SQL", "MySQL", "MongoDB", "Bootstrap", "Git",
+    "VS Code", "Kaggle", "Google Colab", "Postman", "Vercel", "Render"
+  ],
+  "toolCategories": [
+    {
+      "label": "AI / ML & Data",
+      "color": "#D7FF3C",
+      "tools": ["Python", "PyTorch", "TensorFlow", "Scikit-learn", "Pandas", "NumPy", "LangChain", "Jupyter"]
+    },
+    {
+      "label": "Full-Stack Web",
+      "color": "#38BDF8",
+      "tools": ["React", "Next.js", "Node.js", "Express", "Django", "HTML5", "CSS3", "Tailwind CSS", "Bootstrap"]
+    },
+    {
+      "label": "Languages & DB",
+      "color": "#A78BFA",
+      "tools": ["Java", "JavaScript", "C", "SQL", "MySQL", "MongoDB"]
+    },
+    {
+      "label": "Tools & Cloud",
+      "color": "#FB7185",
+      "tools": ["Git", "VS Code", "Kaggle", "Google Colab", "Postman", "Vercel", "Render"]
+    }
   ],
   "projects": [
     {
       "name": "Brain-Tumors-CNN",
       "url": "https://github.com/jaypatel342005/Brain-Tumors-CNN",
-      "description": "Deep learning pipeline to detect & classify brain tumors from MRI scans with ~98% accuracy.",
-      "language": "Python",
-      "tags": ["PyTorch", "ResNet18", "Healthcare AI"]
+      "description": "NeuralScan.AI — Deep learning MRI classifier across 7,000+ scans with ~98% accuracy using EfficientNet-V2-S.",
+      "language": "Python"
     },
     {
       "name": "Cardiovascular-Disease-Predictor",
       "url": "https://github.com/jaypatel342005/Cardiovascular-Disease-Predictor",
-      "description": "End-to-end ML pipeline combining predictive analytics with a web interface for risk assessment.",
-      "language": "Python",
-      "tags": ["Scikit-learn", "ML Pipeline", "Web App"]
-    },
-    {
-      "name": "RAG-Project",
-      "url": "https://github.com/jaypatel342005/RAG-Project",
-      "description": "Retrieval-Augmented Generation system for grounded document Q&A and semantic search.",
-      "language": "Python",
-      "tags": ["GenAI", "RAG", "LLM"]
+      "description": "CardioAI — End-to-end ML pipeline predicting heart disease risk across 68.6k records with Flask + Next.js.",
+      "language": "Python"
     },
     {
       "name": "Expense-Manager",
       "url": "https://github.com/jaypatel342005/Expense-Manager",
-      "description": "Full-stack expense tracking app with structured transaction management and analytics.",
-      "language": "TypeScript",
-      "tags": ["TypeScript", "Full Stack", "Finance"]
+      "description": "ExpenXO — Full-stack TypeScript React & Node.js expense tracker with categorization and finance analytics.",
+      "language": "TypeScript"
+    },
+    {
+      "name": "Hospital-Management-System",
+      "url": "https://github.com/jaypatel342005/Hospital-Management-System",
+      "description": "MediSoft — ASP.NET MVC healthcare portal with patient/doctor scheduling, billing, and Azure deployment.",
+      "language": "C#"
     }
   ],
   "links": [
+    {
+      "label": "Portfolio",
+      "handle": "jaypatel345.vercel.app",
+      "url": "https://jaypatel345.vercel.app/",
+      "icon": "globe",
+      "accent": "#D7FF3C"
+    },
+    {
+      "label": "LinkedIn",
+      "handle": "in/jaypatel345",
+      "url": "https://linkedin.com/in/jaypatel345",
+      "icon": "linkedin",
+      "accent": "#38BDF8"
+    },
     {
       "label": "Instagram",
       "handle": "@ll_jay.patel.345_ll",
@@ -86,23 +93,9 @@
       "accent": "#FB7185"
     },
     {
-      "label": "GitHub",
-      "handle": "jaypatel342005",
-      "url": "https://github.com/jaypatel342005",
-      "icon": "github",
-      "accent": "#D7FF3C"
-    },
-    {
-      "label": "LinkedIn",
-      "handle": "jay-patel",
-      "url": "https://www.linkedin.com/in/jay-patel-a25aa42b4/",
-      "icon": "linkedin",
-      "accent": "#38BDF8"
-    },
-    {
       "label": "Email",
-      "handle": "pateljay98796@gmail.com",
-      "url": "mailto:pateljay98796@gmail.com",
+      "handle": "pateljay97378@gmail.com",
+      "url": "mailto:pateljay97378@gmail.com",
       "icon": "email",
       "accent": "#A78BFA"
     }

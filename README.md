@@ -1,16 +1,16 @@
 <p align="center">
-  <img src="profile/cards/hero.svg" width="100%" alt="Jay Patel — AI/ML Engineer / Data Scientist / MERN Developer">
+  <img src="profile/cards/hero.svg" width="100%" alt="Jay Patel — AI/ML Engineer / Full-Stack Developer / GenAI & Computer Vision">
 </p>
 
 <p align="center">
-  <img src="profile/cards/about.svg" width="100%" alt="I build AI-driven applications that turn raw data into intelligent products. I'm a B.Tech CSE developer focused on deep learning, computer vision, RAG systems, and full-stack MERN + TypeScript engineering. I explore PyTorch, Scikit-learn, and modern web architecture while sharing projects on GitHub.">
+  <img src="profile/cards/about.svg" width="100%" alt="Aspiring AI/ML Engineer and Full-Stack Developer with hands-on experience across Machine Learning, Deep Learning, Computer Vision, and Generative AI. Proficient in Python, MERN Stack, Next.js, and RESTful APIs — building scalable AI-powered apps from model training to cloud deployment. B.Tech CSE at Darshan University, Rajkot (8.8 CPI) — passionate about solving real-world problems through clean code.">
 </p>
 
 <p align="center">
-  <a href="https://www.instagram.com/ll_jay.patel.345_ll/"><img src="profile/cards/link-1.svg" width="23%" alt="Instagram @ll_jay.patel.345_ll"></a>
-  <a href="https://github.com/jaypatel342005"><img src="profile/cards/link-2.svg" width="23%" alt="GitHub jaypatel342005"></a>
-  <a href="https://www.linkedin.com/in/jay-patel-a25aa42b4/"><img src="profile/cards/link-3.svg" width="23%" alt="LinkedIn jay-patel"></a>
-  <a href="mailto:pateljay98796@gmail.com"><img src="profile/cards/link-4.svg" width="23%" alt="Email pateljay98796@gmail.com"></a>
+  <a href="https://jaypatel345.vercel.app/"><img src="profile/cards/link-1.svg" width="23%" alt="Portfolio jaypatel345.vercel.app"></a>
+  <a href="https://linkedin.com/in/jaypatel345"><img src="profile/cards/link-2.svg" width="23%" alt="LinkedIn in/jaypatel345"></a>
+  <a href="https://www.instagram.com/ll_jay.patel.345_ll/"><img src="profile/cards/link-3.svg" width="23%" alt="Instagram @ll_jay.patel.345_ll"></a>
+  <a href="mailto:pateljay97378@gmail.com"><img src="profile/cards/link-4.svg" width="23%" alt="Email pateljay97378@gmail.com"></a>
 </p>
 
 <p align="center">
@@ -18,14 +18,14 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/jaypatel342005/Brain-Tumors-CNN"><img src="profile/cards/project-1.svg" width="49%" alt="Brain-Tumors-CNN: Deep learning pipeline to detect & classify brain tumors from MRI scans with ~98% accuracy."></a>
-  <a href="https://github.com/jaypatel342005/Cardiovascular-Disease-Predictor"><img src="profile/cards/project-2.svg" width="49%" alt="Cardiovascular-Disease-Predictor: End-to-end ML pipeline combining predictive analytics with a web interface for risk assessment."></a>
-  <a href="https://github.com/jaypatel342005/RAG-Project"><img src="profile/cards/project-3.svg" width="49%" alt="RAG-Project: Retrieval-Augmented Generation system for grounded document Q&A and semantic search."></a>
-  <a href="https://github.com/jaypatel342005/Expense-Manager"><img src="profile/cards/project-4.svg" width="49%" alt="Expense-Manager: Full-stack expense tracking app with structured transaction management and analytics."></a>
+  <a href="https://github.com/jaypatel342005/Brain-Tumors-CNN"><img src="profile/cards/project-1.svg" width="49%" alt="Brain-Tumors-CNN: NeuralScan.AI — Deep learning MRI classifier across 7,000+ scans with ~98% accuracy using EfficientNet-V2-S."></a>
+  <a href="https://github.com/jaypatel342005/Cardiovascular-Disease-Predictor"><img src="profile/cards/project-2.svg" width="49%" alt="Cardiovascular-Disease-Predictor: CardioAI — End-to-end ML pipeline predicting heart disease risk across 68.6k records with Flask + Next.js."></a>
+  <a href="https://github.com/jaypatel342005/Expense-Manager"><img src="profile/cards/project-3.svg" width="49%" alt="Expense-Manager: ExpenXO — Full-stack TypeScript React & Node.js expense tracker with categorization and finance analytics."></a>
+  <a href="https://github.com/jaypatel342005/Hospital-Management-System"><img src="profile/cards/project-4.svg" width="49%" alt="Hospital-Management-System: MediSoft — ASP.NET MVC healthcare portal with patient/doctor scheduling, billing, and Azure deployment."></a>
 </p>
 
 <p align="center">
-  <img src="profile/cards/tools.svg" width="100%" alt="Tools I use: Python, PyTorch, TensorFlow, Scikit-learn, React, Next.js, Node.js, TypeScript, MongoDB, Docker, Flask, Java">
+  <img src="profile/cards/tools.svg" width="100%" alt="Tools I use: Python, PyTorch, TensorFlow, Scikit-learn, Pandas, NumPy, LangChain, Jupyter, React, Next.js, Node.js, Express, Django, HTML5, CSS3, Tailwind CSS, Java, JavaScript, C, SQL, MySQL, MongoDB, Bootstrap, Git, VS Code, Kaggle, Google Colab, Postman, Vercel, Render">
 </p>
 
 <p align="center">
