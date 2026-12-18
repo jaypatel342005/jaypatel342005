@@ -1,0 +1,121 @@
+{
+  "username": "jaypatel342005",
+  "shortName": "JAYPATEL",
+  "role": "AI/ML Engineer · Data Scientist · MERN Developer",
+  "location": "Morbi, India",
+  "photo": "profile/avatar.png",
+  "photoCrop": {
+    "left": 0.25,
+    "top": 0.14,
+    "width": 0.56,
+    "height": 0.56
+  },
+  "about": [
+    {
+      "message": "feat: building agentic RAG & GenAI workflows",
+      "date": "today"
+    },
+    {
+      "message": "learn: exploring distributed ML & system design",
+      "date": "this week"
+    },
+    {
+      "message": "ship: Brain-Tumors-CNN MRI classifier (~98% acc)",
+      "date": "last month"
+    },
+    {
+      "message": "init: started B.Tech CSE & coding journey",
+      "date": "2024"
+    }
+  ],
+  "stack": [
+    "Python",
+    "PyTorch",
+    "TensorFlow",
+    "Scikit-learn",
+    "Pandas",
+    "NumPy",
+    "OpenCV",
+    "React",
+    "Next.js",
+    "Node.js",
+    "TypeScript",
+    "MongoDB",
+    "Docker",
+    "Git",
+    "Flask",
+    "Java"
+  ],
+  "projects": [
+    {
+      "name": "Brain-Tumors-CNN",
+      "url": "https://github.com/jaypatel342005/Brain-Tumors-CNN",
+      "description": "Deep learning pipeline to detect & classify brain tumors from MRI scans with ~98% accuracy.",
+      "language": "Python",
+      "tags": ["PyTorch", "ResNet18", "Healthcare AI"]
+    },
+    {
+      "name": "Cardiovascular-Disease-Predictor",
+      "url": "https://github.com/jaypatel342005/Cardiovascular-Disease-Predictor",
+      "description": "End-to-end ML pipeline combining predictive analytics with a web interface for risk assessment.",
+      "language": "Python",
+      "tags": ["Scikit-learn", "ML Pipeline", "Web App"]
+    },
+    {
+      "name": "RAG-Project",
+      "url": "https://github.com/jaypatel342005/RAG-Project",
+      "description": "Retrieval-Augmented Generation system for grounded document Q&A and semantic search.",
+      "language": "Python",
+      "tags": ["GenAI", "RAG", "LLM"]
+    },
+    {
+      "name": "Expense-Manager",
+      "url": "https://github.com/jaypatel342005/Expense-Manager",
+      "description": "Full-stack expense tracking app with structured transaction management and analytics.",
+      "language": "TypeScript",
+      "tags": ["TypeScript", "Full Stack", "Finance"]
+    }
+  ],
+  "links": [
+    {
+      "label": "Instagram",
+      "handle": "@ll_jay.patel.345_ll",
+      "url": "https://www.instagram.com/ll_jay.patel.345_ll/",
+      "icon": "instagram"
+    },
+    {
+      "label": "GitHub",
+      "handle": "jaypatel342005",
+      "url": "https://github.com/jaypatel342005",
+      "icon": "github"
+    },
+    {
+      "label": "LinkedIn",
+      "handle": "jay-patel",
+      "url": "https://www.linkedin.com/in/jay-patel-a25aa42b4/",
+      "icon": "linkedin"
+    },
+    {
+      "label": "Email",
+      "handle": "pateljay98796@gmail.com",
+      "url": "mailto:pateljay98796@gmail.com",
+      "icon": "email"
+    }
+  ],
+  "theme": {
+    "light": {
+      "card": "#FBF3EC",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "secondaryText": "#7A5E5A",
+      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+    },
+    "dark": {
+      "card": "#140A0B",
+      "border": "#2E1A1C",
+      "text": "#FBF3EC",
+      "secondaryText": "#A98F8B",
+      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+    }
+  }
+}
