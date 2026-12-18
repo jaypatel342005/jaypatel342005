@@ -1,15 +1,20 @@
 {
   "username": "jaypatel342005",
+  "name": "Jay Patel",
   "shortName": "JAYPATEL",
-  "role": "AI/ML Engineer · Data Scientist · MERN Developer",
+  "roles": ["AI/ML Engineer", "Data Scientist", "MERN Developer"],
+  "role": "AI/ML Engineer / Data Scientist / MERN Developer",
   "location": "Morbi, India",
+  "status": "shipping in public",
+  "accent": "#D7FF3C",
   "photo": "profile/avatar.png",
-  "photoCrop": {
-    "left": 0.25,
-    "top": 0.14,
-    "width": 0.56,
-    "height": 0.56
-  },
+  "aboutSummary": [
+    "I build AI-driven applications that turn raw data into intelligent products.",
+    "I'm a B.Tech CSE developer focused on deep learning, computer vision, RAG systems, and full-stack MERN + TypeScript engineering.",
+    "I explore PyTorch, Scikit-learn, and modern web architecture while sharing projects on GitHub."
+  ],
+  "rightNow": "building agentic RAG workflows and Brain-Tumors-CNN (~98% MRI accuracy).",
+  "rightNowHighlights": ["agentic RAG", "Brain-Tumors-CNN"],
   "about": [
     {
       "message": "feat: building agentic RAG & GenAI workflows",
@@ -33,16 +38,12 @@
     "PyTorch",
     "TensorFlow",
     "Scikit-learn",
-    "Pandas",
-    "NumPy",
-    "OpenCV",
     "React",
     "Next.js",
     "Node.js",
     "TypeScript",
     "MongoDB",
     "Docker",
-    "Git",
     "Flask",
     "Java"
   ],
@@ -81,41 +82,29 @@
       "label": "Instagram",
       "handle": "@ll_jay.patel.345_ll",
       "url": "https://www.instagram.com/ll_jay.patel.345_ll/",
-      "icon": "instagram"
+      "icon": "instagram",
+      "accent": "#FB7185"
     },
     {
       "label": "GitHub",
       "handle": "jaypatel342005",
       "url": "https://github.com/jaypatel342005",
-      "icon": "github"
+      "icon": "github",
+      "accent": "#D7FF3C"
     },
     {
       "label": "LinkedIn",
       "handle": "jay-patel",
       "url": "https://www.linkedin.com/in/jay-patel-a25aa42b4/",
-      "icon": "linkedin"
+      "icon": "linkedin",
+      "accent": "#38BDF8"
     },
     {
       "label": "Email",
       "handle": "pateljay98796@gmail.com",
       "url": "mailto:pateljay98796@gmail.com",
-      "icon": "email"
+      "icon": "email",
+      "accent": "#A78BFA"
     }
-  ],
-  "theme": {
-    "light": {
-      "card": "#FBF3EC",
-      "border": "#EAD3CC",
-      "text": "#1E0B0C",
-      "secondaryText": "#7A5E5A",
-      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
-    },
-    "dark": {
-      "card": "#140A0B",
-      "border": "#2E1A1C",
-      "text": "#FBF3EC",
-      "secondaryText": "#A98F8B",
-      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
-    }
-  }
+  ]
 }

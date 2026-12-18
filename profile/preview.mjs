@@ -4,32 +4,26 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const ROOT_DIR = path.resolve(__dirname, "..");
 const CARDS_DIR = path.join(__dirname, "cards");
 const CONFIG_PATH = path.join(__dirname, "config.json");
 const PORT = Number(process.env.PORT || 4321);
 
-function buildColumnHtml(mode, config) {
+function buildColumnHtml(bgMode, config) {
   const projects = (config.projects || []).slice(0, 4);
   const links = (config.links || []).slice(0, 4);
-  const isDark = mode === "dark";
-
-  const projectRows = [];
-  for (let i = 0; i < projects.length; i += 2) {
-    const pair = projects
-      .slice(i, i + 2)
-      .map(
-        (p, off) =>
-          `<a href="${p.url}" target="_blank" rel="noreferrer" class="pair-item"><img src="/cards/project-${i + off + 1}-${mode}.svg" alt="${p.name}" style="width:100%" /></a>`
-      )
-      .join("");
-    projectRows.push(`<div class="pair-row">${pair}</div>`);
-  }
+  const isDark = bgMode === "dark";
 
   const linkItems = links
     .map(
       (l, i) =>
-        `<a href="${l.url}" target="_blank" rel="noreferrer" class="link-item"><img src="/cards/link-${i + 1}-${mode}.svg" alt="${l.label}" style="width:100%" /></a>`
+        `<a href="${l.url}" target="_blank" rel="noreferrer" class="link-item"><img src="/cards/link-${i + 1}.svg" alt="${l.label}" style="width:100%" /></a>`
+    )
+    .join("");
+
+  const projectItems = projects
+    .map(
+      (p, i) =>
+        `<a href="${p.url}" target="_blank" rel="noreferrer" class="pair-item"><img src="/cards/project-${i + 1}.svg" alt="${p.name}" style="width:100%" /></a>`
     )
     .join("");
 
@@ -37,23 +31,17 @@ function buildColumnHtml(mode, config) {
     <section class="gh-frame ${isDark ? "gh-dark" : "gh-light"}">
       <div class="gh-topbar">
         <span>${config.username} / README.md</span>
-        <span class="badge">${mode.toUpperCase()} MODE · 896px GitHub README width</span>
+        <span class="badge">GitHub ${bgMode.toUpperCase()} · 896px</span>
       </div>
       <div class="gh-body">
-        <img src="/cards/header-${mode}.svg" alt="Header" class="full" />
-        <img src="/cards/about-${mode}.svg" alt="About" class="full" />
-        <img src="/cards/stack-${mode}.svg" alt="Stack" class="full" />
-        <div class="pair-row">
-          <div class="pair-item"><img src="/cards/stats-${mode}.svg" alt="Stats" style="width:100%" /></div>
-          <div class="pair-item"><img src="/cards/languages-${mode}.svg" alt="Languages" style="width:100%" /></div>
-        </div>
-        <img src="/cards/city-3d-${mode}.svg" alt="3D Contribution City" class="full" />
-        <img src="/cards/streak-${mode}.svg" alt="Streak" class="full" />
-        <img src="/cards/fish-${mode}.svg" alt="Contribution Fish Tank" class="full" />
-        <img src="/cards/projects-heading-${mode}.svg" alt="Projects Heading" class="full" />
-        ${projectRows.join("\n")}
+        <img src="/cards/hero.svg" alt="Hero" class="full" />
+        <img src="/cards/about.svg" alt="About" class="full" />
         <div class="links-row">${linkItems}</div>
-        <img src="/cards/footer-${mode}.svg" alt="Footer" class="full" />
+        <img src="/cards/header-work.svg" alt="Featured Work" class="full" />
+        <div class="pair-grid">${projectItems}</div>
+        <img src="/cards/tools.svg" alt="Tools" class="full" />
+        <img src="/cards/city-3d.svg" alt="3D Contribution City" class="full" />
+        <img src="/cards/fish.svg" alt="Contribution Fish Tank" class="full" />
       </div>
     </section>
   `;
@@ -65,15 +53,15 @@ function buildHtml(config) {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>${config.username} — Profile Cards Preview</title>
+  <title>${config.username} — Profile README Preview</title>
   <style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
       padding: 24px;
       font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: #1c1917;
-      color: #f5f5f4;
+      background: #060913;
+      color: #f8fafc;
     }
     .toolbar {
       max-width: 1840px;
@@ -83,25 +71,18 @@ function buildHtml(config) {
       align-items: center;
       flex-wrap: wrap;
     }
-    .toolbar h1 {
-      font-size: 16px;
-      margin: 0 auto 0 0;
-      font-weight: 600;
-    }
+    .toolbar h1 { font-size: 16px; margin: 0 auto 0 0; font-weight: 600; }
     .btn {
-      border: 1px solid #44403c;
-      background: #292524;
-      color: #f5f5f4;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #e2e8f0;
       padding: 8px 14px;
       border-radius: 8px;
       cursor: pointer;
       font-size: 13px;
       font-weight: 600;
     }
-    .btn.active {
-      background: #e1141a;
-      border-color: #e1141a;
-    }
+    .btn.active { background: #d7ff3c; border-color: #d7ff3c; color: #080c1a; }
     .grid {
       display: flex;
       gap: 28px;
@@ -114,7 +95,7 @@ function buildHtml(config) {
       max-width: 896px;
       border-radius: 12px;
       overflow: hidden;
-      border: 1px solid #d0d7de;
+      border: 1px solid #30363d;
     }
     .gh-light { background: #ffffff; color: #1f2328; border-color: #d0d7de; }
     .gh-dark { background: #0d1117; color: #e6edf3; border-color: #30363d; }
@@ -128,24 +109,11 @@ function buildHtml(config) {
       border-bottom: 1px solid rgba(127,127,127,0.22);
     }
     .badge { opacity: 0.75; }
-    .gh-body {
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
+    .gh-body { padding: 24px; display: flex; flex-direction: column; gap: 14px; }
     .full { width: 100%; display: block; }
-    .pair-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 2%;
-    }
+    .pair-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 2%; }
     .pair-item { width: 49%; display: block; }
-    .links-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 2.66%;
-    }
+    .links-row { display: flex; justify-content: space-between; gap: 2.66%; }
     .link-item { width: 23%; display: block; }
     img { display: block; height: auto; }
     .hidden { display: none !important; }
@@ -156,14 +124,14 @@ function buildHtml(config) {
 <body>
   <div class="toolbar">
     <h1>GitHub Profile README Preview (${config.username})</h1>
-    <button class="btn active" onclick="setView('both', this)">Side by Side</button>
-    <button class="btn" onclick="setView('light', this)">Light Only</button>
-    <button class="btn" onclick="setView('dark', this)">Dark Only</button>
+    <button class="btn active" onclick="setView('dark', this)">GitHub Dark</button>
+    <button class="btn" onclick="setView('light', this)">GitHub Light</button>
+    <button class="btn" onclick="setView('both', this)">Side by Side</button>
     <button class="btn" id="btn-phone" onclick="togglePhone(this)">Phone (390px)</button>
   </div>
   <div class="grid">
-    <div id="col-light" class="col-wrap" style="width:100%;max-width:896px">${buildColumnHtml("light", config)}</div>
     <div id="col-dark" class="col-wrap" style="width:100%;max-width:896px">${buildColumnHtml("dark", config)}</div>
+    <div id="col-light" class="col-wrap hidden" style="width:100%;max-width:896px">${buildColumnHtml("light", config)}</div>
   </div>
   <script>
     function setView(mode, btn) {
@@ -195,8 +163,7 @@ const server = http.createServer(async (req, res) => {
 
     if (urlPath.startsWith("/cards/") && urlPath.endsWith(".svg")) {
       const fileName = path.basename(urlPath);
-      const svgPath = path.join(CARDS_DIR, fileName);
-      const svg = await fs.readFile(svgPath);
+      const svg = await fs.readFile(path.join(CARDS_DIR, fileName));
       res.writeHead(200, { "Content-Type": "image/svg+xml; charset=utf-8", "Cache-Control": "no-store" });
       res.end(svg);
       return;

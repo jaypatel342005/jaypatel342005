@@ -5,34 +5,30 @@ import subsetFont from "subset-font";
 export class FontSubsetter {
   constructor(fontsDir) {
     this.fontsDir = fontsDir;
-    this.regularBuffer = null;
-    this.boldBuffer = null;
+    this.buffers = new Map();
     this.cache = new Map();
   }
 
-  async init() {
-    if (!this.regularBuffer) {
-      this.regularBuffer = await fs.readFile(path.join(this.fontsDir, "JetBrainsMono-Regular.ttf"));
+  async loadFont(fileName) {
+    if (!this.buffers.has(fileName)) {
+      this.buffers.set(fileName, await fs.readFile(path.join(this.fontsDir, fileName)));
     }
-    if (!this.boldBuffer) {
-      this.boldBuffer = await fs.readFile(path.join(this.fontsDir, "JetBrainsMono-Bold.ttf"));
-    }
+    return this.buffers.get(fileName);
   }
 
   /**
-   * Subset a font weight to only the unique characters used in a single SVG card.
+   * Subset a font file to only the unique characters used in a single SVG card.
    */
-  async subsetWeight(weight, text) {
-    await this.init();
-    const uniqueChars = [...new Set([...text])].sort().join("");
+  async subset(fileName, text) {
+    const uniqueChars = [...new Set([...String(text || "")])].sort().join("");
     if (!uniqueChars) return null;
 
-    const cacheKey = `${weight}:${uniqueChars}`;
+    const cacheKey = `${fileName}:${uniqueChars}`;
     if (this.cache.has(cacheKey)) {
       return this.cache.get(cacheKey);
     }
 
-    const srcBuffer = weight === 700 ? this.boldBuffer : this.regularBuffer;
+    const srcBuffer = await this.loadFont(fileName);
     const subsetBuf = await subsetFont(srcBuffer, uniqueChars, { targetFormat: "woff2" });
     const base64 = subsetBuf.toString("base64");
     this.cache.set(cacheKey, base64);
@@ -40,22 +36,36 @@ export class FontSubsetter {
   }
 
   /**
-   * Build @font-face CSS declarations for the characters actually rendered on a card.
+   * Build @font-face CSS declarations for Space Grotesk, Inter, and JetBrains Mono subsets.
    */
-  async buildFontFaceCss({ regular = "", bold = "" }) {
+  async buildFontFaceCss({ space = "", inter = "", mono400 = "", mono700 = "" }) {
     const blocks = [];
 
-    const regBase64 = await this.subsetWeight(400, regular);
-    if (regBase64) {
+    const spaceB64 = await this.subset("SpaceGrotesk.ttf", space);
+    if (spaceB64) {
       blocks.push(
-        `@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400; src: url('data:font/woff2;base64,${regBase64}') format('woff2'); }`
+        `@font-face { font-family: 'Space Grotesk'; font-style: normal; font-weight: 700; src: url('data:font/woff2;base64,${spaceB64}') format('woff2'); }`
       );
     }
 
-    const boldBase64 = await this.subsetWeight(700, bold);
-    if (boldBase64) {
+    const interB64 = await this.subset("Inter.ttf", inter);
+    if (interB64) {
       blocks.push(
-        `@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 700; src: url('data:font/woff2;base64,${boldBase64}') format('woff2'); }`
+        `@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 700; src: url('data:font/woff2;base64,${interB64}') format('woff2'); }`
+      );
+    }
+
+    const monoRegB64 = await this.subset("JetBrainsMono-Regular.ttf", mono400);
+    if (monoRegB64) {
+      blocks.push(
+        `@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400; src: url('data:font/woff2;base64,${monoRegB64}') format('woff2'); }`
+      );
+    }
+
+    const monoBoldB64 = await this.subset("JetBrainsMono-Bold.ttf", mono700);
+    if (monoBoldB64) {
+      blocks.push(
+        `@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 700; src: url('data:font/woff2;base64,${monoBoldB64}') format('woff2'); }`
       );
     }
 
@@ -64,19 +74,26 @@ export class FontSubsetter {
 }
 
 /**
- * Helper to track exact Regular and Bold characters used while assembling an SVG card.
+ * Track exact characters rendered per font family and weight inside an SVG card.
  */
 export function createCharTracker() {
-  const buckets = { regular: "", bold: "" };
+  const buckets = { space: "", inter: "", mono400: "", mono700: "" };
   return {
+    trackSpace(text) {
+      const s = String(text ?? "");
+      buckets.space += s;
+      return s;
+    },
+    trackInter(text) {
+      const s = String(text ?? "");
+      buckets.inter += s;
+      return s;
+    },
     track(text, weight = 400) {
-      const str = String(text ?? "");
-      if (weight >= 600) {
-        buckets.bold += str;
-      } else {
-        buckets.regular += str;
-      }
-      return str;
+      const s = String(text ?? "");
+      if (weight >= 600) buckets.mono700 += s;
+      else buckets.mono400 += s;
+      return s;
     },
     getChars() {
       return buckets;

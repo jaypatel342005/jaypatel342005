@@ -1,0 +1,852 @@
+import { createCharTracker } from "./font.mjs";
+import { getIconInfo, renderIconSvg } from "./icons.mjs";
+import { computeLanguageGrid, computeStreaks } from "./sample-data.mjs";
+import { REDUCED_MOTION_CSS, escXml, formatNum, formatShortDate, wrapText } from "./svg-utils.mjs";
+
+const CYCLE = "12s";
+const ACCENT = "#D7FF3C";
+
+/**
+ * Shared midnight-navy aurora canvas with radial ambient glows, subtle dot matrix, and subsetted fonts.
+ */
+async function wrapAuroraCard({
+  width,
+  height,
+  fontSubsetter,
+  tracker,
+  idPrefix,
+  glows = [],
+  extraCss = "",
+  body
+}) {
+  const fontCss = await fontSubsetter.buildFontFaceCss(tracker.getChars());
+
+  const defaultGlows =
+    glows.length > 0
+      ? glows
+      : [
+          { cx: "16%", cy: "18%", r: "44%", color: "#4F46E5", opacity: 0.24 },
+          { cx: "86%", cy: "82%", r: "42%", color: "#06B6D4", opacity: 0.18 }
+        ];
+
+  const glowDefs = defaultGlows
+    .map(
+      (g, i) => `
+      <radialGradient id="${idPrefix}-glow-${i}" cx="${g.cx}" cy="${g.cy}" r="${g.r}">
+        <stop offset="0%" stop-color="${g.color}" stop-opacity="${g.opacity}"/>
+        <stop offset="100%" stop-color="${g.color}" stop-opacity="0"/>
+      </radialGradient>`
+    )
+    .join("");
+
+  const glowRects = defaultGlows
+    .map((_, i) => `<rect width="${width}" height="${height}" rx="18" fill="url(#${idPrefix}-glow-${i})"/>`)
+    .join("\n  ");
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" fill="none" role="img">
+  <defs>
+    <linearGradient id="${idPrefix}-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1128"/>
+      <stop offset="55%" stop-color="#080D20"/>
+      <stop offset="100%" stop-color="#060916"/>
+    </linearGradient>
+    <pattern id="${idPrefix}-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1" fill="#94A3B8" fill-opacity="0.13"/>
+    </pattern>
+    ${glowDefs}
+  </defs>
+  <style>
+    ${fontCss}
+    .sp { font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif; }
+    .ui { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .sq { transform-box: fill-box; transform-origin: center; }
+    @keyframes fadeSlide {
+      0% { opacity: 0; transform: translateY(6px); }
+      6%, 84% { opacity: 1; transform: translateY(0); }
+      91%, 100% { opacity: 0; transform: translateY(4px); }
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.5); }
+      6% { opacity: 1; transform: scale(1.06); }
+      9%, 84% { opacity: 1; transform: scale(1); }
+      91%, 100% { opacity: 0; transform: scale(0.5); }
+    }
+    ${extraCss}
+    ${REDUCED_MOTION_CSS}
+  </style>
+  <rect width="${width}" height="${height}" rx="18" fill="url(#${idPrefix}-bg)"/>
+  ${glowRects}
+  <rect width="${width}" height="${height}" rx="18" fill="url(#${idPrefix}-dots)"/>
+  <rect x="0.75" y="0.75" width="${width - 1.5}" height="${height - 1.5}" rx="18" stroke="#94A3B8" stroke-opacity="0.18" stroke-width="1.5"/>
+  ${body}
+</svg>
+`;
+}
+
+function renderSamplePill(x, y, tracker) {
+  const txt = tracker.track("Sample data", 700);
+  return `
+    <g transform="translate(${x}, ${y})">
+      <rect width="104" height="24" rx="12" fill="#0F172A" stroke="#D7FF3C" stroke-opacity="0.35" stroke-width="1"/>
+      <circle cx="13" cy="12" r="3.5" fill="${ACCENT}"/>
+      <text x="23" y="16" class="mono" font-size="11" font-weight="700" fill="#CBD5E1">${escXml(txt)}</text>
+    </g>
+  `;
+}
+
+/**
+ * 1. Hero Card (1280 x 400) — midnight aurora, bold split-accent name, roles, status pills & orbital radar
+ */
+export async function renderHeroCard({ config, fontSubsetter }) {
+  const width = 1280;
+  const height = 400;
+  const tracker = createCharTracker();
+
+  const fullName = config.name || "Jay Patel";
+  const parts = fullName.trim().split(/\s+/);
+  const firstName = tracker.trackSpace(parts[0] ? `${parts[0]} ` : "");
+  const lastInitial = tracker.trackSpace(parts[1]?.[0] || "");
+  const lastRest = tracker.trackSpace(parts[1]?.slice(1) || "");
+
+  const promptPrefix = tracker.track("~ $", 700);
+  const roles = config.roles || [config.role || "Developer"];
+  const handle = tracker.track(`@${config.username}`, 700);
+  const statusTxt = tracker.trackInter(config.status || "shipping in public");
+
+  // Render roles with lime `/` separators
+  const roleJoined = roles.join("  /  ");
+  tracker.trackInter(roleJoined);
+  const roleSegments = [];
+  roles.forEach((r, idx) => {
+    roleSegments.push(`<tspan fill="#CBD5E1">${escXml(r)}</tspan>`);
+    if (idx < roles.length - 1) {
+      roleSegments.push(`<tspan fill="${ACCENT}"> / </tspan>`);
+    }
+  });
+
+  // Measure name offset cleanly (Space Grotesk 76px bold)
+  const firstW = Math.round(firstName.length * 41);
+  const initW = Math.round(lastInitial.length * 48);
+
+  const handleW = Math.max(150, handle.length * 9.8 + 38);
+  const statusW = Math.max(170, statusTxt.length * 8.6 + 48);
+
+  const cx = 1030;
+  const cy = 202;
+
+  const extraCss = `
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0.15; }
+    }
+    .cursor { animation: blink 1.1s infinite; }
+    @keyframes pulseRing {
+      0%, 100% { opacity: 0.28; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(1.03); }
+    }
+    .radar-ring { transform-box: fill-box; transform-origin: center; animation: pulseRing 5s infinite ease-in-out; }
+    @keyframes orbitDot {
+      0% { transform: translateX(0px) scale(1); opacity: 0.9; }
+      50% { transform: translateX(10px) scale(1.2); opacity: 1; }
+      100% { transform: translateX(0px) scale(1); opacity: 0.9; }
+    }
+    .orb-dot { animation: orbitDot 3.6s infinite ease-in-out; }
+    @keyframes pulseStatus {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+    .status-dot { transform-box: fill-box; transform-origin: center; animation: pulseStatus 2.2s infinite ease-in-out; }
+    .hero-in { animation: fadeSlide ${CYCLE} infinite both; }
+  `;
+
+  const glowConfig = [
+    { cx: "16%", cy: "22%", r: "42%", color: "#4F46E5", opacity: 0.34 },
+    { cx: "52%", cy: "88%", r: "34%", color: "#84CC16", opacity: 0.14 },
+    { cx: "82%", cy: "60%", r: "40%", color: "#0891B2", opacity: 0.28 }
+  ];
+
+  const codeIconTxt = tracker.track("</>", 700);
+
+  const body = `
+    <defs>
+      <linearGradient id="hero-lime-cyan" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#D7FF3C"/>
+        <stop offset="100%" stop-color="#A7F3D0"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Orbital radar artwork -->
+    <g>
+      <circle class="radar-ring" cx="${cx}" cy="${cy}" r="172" stroke="#94A3B8" stroke-opacity="0.16" stroke-dasharray="4 6" stroke-width="1.2"/>
+      <circle class="radar-ring" style="animation-delay:0.6s" cx="${cx}" cy="${cy}" r="130" stroke="#94A3B8" stroke-opacity="0.2" stroke-width="1.2"/>
+      <circle class="radar-ring" style="animation-delay:1.2s" cx="${cx}" cy="${cy}" r="92" stroke="#94A3B8" stroke-opacity="0.18" stroke-dasharray="3 5" stroke-width="1.2"/>
+      <circle cx="${cx}" cy="${cy}" r="56" stroke="#38BDF8" stroke-opacity="0.32" stroke-width="1.2"/>
+      <circle cx="${cx}" cy="${cy}" r="28" fill="${ACCENT}"/>
+      <text x="${cx}" y="${cy + 6}" text-anchor="middle" class="mono" font-size="16" font-weight="700" fill="#080C1A">${escXml(codeIconTxt)}</text>
+      <circle class="orb-dot" cx="${cx + 56}" cy="${cy}" r="6.5" fill="#D7FF3C"/>
+      <circle class="orb-dot" style="animation-delay:0.5s" cx="${cx + 96}" cy="${cy}" r="5.5" fill="#38BDF8"/>
+      <circle class="orb-dot" style="animation-delay:1.0s" cx="${cx + 132}" cy="${cy}" r="4.5" fill="#818CF8"/>
+      <circle class="orb-dot" style="animation-delay:1.5s" cx="${cx + 172}" cy="${cy}" r="4" fill="#FB7185"/>
+    </g>
+
+    <!-- Left terminal prompt + display name + roles + pills -->
+    <text x="58" y="72" class="mono" font-size="20" font-weight="700" fill="${ACCENT}">${escXml(promptPrefix)}</text>
+    <rect class="cursor" x="108" y="53" width="12" height="24" rx="2" fill="${ACCENT}"/>
+
+    <g class="hero-in">
+      <text x="58" y="170" class="sp" font-size="76" font-weight="700" letter-spacing="-1.5">
+        <tspan fill="#F8FAFC">${escXml(firstName)}</tspan><tspan fill="url(#hero-lime-cyan)">${escXml(lastInitial)}</tspan><tspan fill="#F8FAFC">${escXml(lastRest)}</tspan>
+      </text>
+      <text x="58" y="224" class="ui" font-size="23" font-weight="400">${roleSegments.join("")}</text>
+
+      <g transform="translate(58, 272)">
+        <rect width="${handleW}" height="44" rx="22" fill="${ACCENT}"/>
+        <text x="${handleW / 2}" y="27" text-anchor="middle" class="mono" font-size="14.5" font-weight="700" fill="#080C1A">${escXml(handle)}</text>
+      </g>
+
+      <g transform="translate(${58 + handleW + 16}, 272)">
+        <rect width="${statusW}" height="44" rx="22" fill="#0F172A" fill-opacity="0.7" stroke="#94A3B8" stroke-opacity="0.28" stroke-width="1.2"/>
+        <circle class="status-dot" cx="22" cy="22" r="5" fill="#22C55E"/>
+        <text x="38" y="27" class="ui" font-size="14.5" font-weight="400" fill="#E2E8F0">${escXml(statusTxt)}</text>
+      </g>
+    </g>
+  `;
+
+  return wrapAuroraCard({
+    width,
+    height,
+    fontSubsetter,
+    tracker,
+    idPrefix: "hero",
+    glows: glowConfig,
+    extraCss,
+    body
+  });
+}
+
+/**
+ * 2. About Card (1280 x 312) — ~/about with glowing accent bar and clean engineering bio
+ */
+export async function renderAboutCard({ config, fontSubsetter }) {
+  const width = 1280;
+  const height = 312;
+  const tracker = createCharTracker();
+
+  const headerTag = tracker.track("~/about", 700);
+  const lines = (config.aboutSummary || []).map((l) => tracker.trackInter(l));
+  const rightNowPrefix = tracker.trackInter("Right now: ");
+  const rightNowBody = config.rightNow || "";
+  const highlights = config.rightNowHighlights || [];
+  tracker.trackInter(rightNowBody);
+
+  // Highlight matching keywords in lime #D7FF3C inside the "Right now:" line
+  let rightNowMarkup = escXml(rightNowBody);
+  for (const kw of highlights) {
+    const escapedKw = escXml(kw);
+    rightNowMarkup = rightNowMarkup.replace(
+      escapedKw,
+      `<tspan fill="${ACCENT}">${escapedKw}</tspan>`
+    );
+  }
+
+  const linesSvg = lines
+    .slice(0, 3)
+    .map((line, i) => {
+      const y = 160 + i * 33;
+      const delay = (0.1 + i * 0.1).toFixed(2);
+      return `<text class="ab-line" style="animation-delay:${delay}s" x="48" y="${y}" class="ui" font-size="20" font-weight="400" fill="#CBD5E1">${escXml(line)}</text>`;
+    })
+    .join("\n");
+
+  const extraCss = `
+    .ab-line { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; animation: fadeSlide ${CYCLE} infinite both; }
+  `;
+
+  const body = `
+    <text x="48" y="46" class="mono" font-size="15.5" font-weight="700" fill="${ACCENT}">${escXml(headerTag)}</text>
+    <rect x="48" y="114" width="64" height="4" rx="2" fill="${ACCENT}"/>
+    ${linesSvg}
+    <g class="ab-line" style="animation-delay:0.42s">
+      <circle cx="55" cy="259" r="5" fill="#22C55E"/>
+      <text x="72" y="265" class="ui" font-size="19.5">
+        <tspan font-weight="700" fill="#F8FAFC">${escXml(rightNowPrefix)}</tspan><tspan fill="#CBD5E1">${rightNowMarkup}</tspan>
+      </text>
+    </g>
+  `;
+
+  return wrapAuroraCard({
+    width,
+    height,
+    fontSubsetter,
+    tracker,
+    idPrefix: "about",
+    glows: [
+      { cx: "88%", cy: "28%", r: "38%", color: "#4F46E5", opacity: 0.28 },
+      { cx: "90%", cy: "82%", r: "32%", color: "#06B6D4", opacity: 0.2 }
+    ],
+    extraCss,
+    body
+  });
+}
+
+/**
+ * 3. Link Button Card (300 x 104) — tinted circle icon + label + bold handle + arrow
+ */
+export async function renderLinkCard({ link, index, fontSubsetter }) {
+  const width = 300;
+  const height = 104;
+  const tracker = createCharTracker();
+
+  const accent = link.accent || ACCENT;
+  const label = tracker.trackInter(link.label);
+  const rawHandle = String(link.handle || "");
+  const shortHandle = rawHandle.length > 20 ? `${rawHandle.slice(0, 17)}...` : rawHandle;
+  const handle = tracker.trackSpace(shortHandle);
+  const arrow = tracker.track("->", 700);
+  const delay = (index * 0.12).toFixed(2);
+
+  const extraCss = `
+    .lnk-in { animation: fadeSlide ${CYCLE} infinite both; }
+  `;
+
+  const body = `
+    <g class="lnk-in" style="animation-delay:${delay}s">
+      <circle cx="48" cy="52" r="24" fill="${accent}" fill-opacity="0.14"/>
+      ${renderIconSvg(link.icon || link.label, { x: 34, y: 38, size: 28, color: accent })}
+      <text x="86" y="42" class="ui" font-size="13.5" font-weight="400" fill="#94A3B8">${escXml(label)}</text>
+      <text x="86" y="67" class="sp" font-size="18.5" font-weight="700" fill="#F8FAFC">${escXml(handle)}</text>
+      <text x="${width - 24}" y="58" text-anchor="end" class="mono" font-size="16" font-weight="700" fill="${accent}">${escXml(arrow)}</text>
+    </g>
+  `;
+
+  return wrapAuroraCard({
+    width,
+    height,
+    fontSubsetter,
+    tracker,
+    idPrefix: `link-${index + 1}`,
+    glows: [{ cx: "16%", cy: "50%", r: "45%", color: accent, opacity: 0.16 }],
+    extraCss,
+    body
+  });
+}
+
+/**
+ * 4. Featured Work Heading Card (1280 x 80) — ~/featured-work + glowing bottom accent rule
+ */
+export async function renderWorkHeadingCard({ fontSubsetter }) {
+  const width = 1280;
+  const height = 80;
+  const tracker = createCharTracker();
+
+  const title = tracker.track("~/featured-work", 700);
+  const sub = tracker.trackInter("things I built and ship");
+
+  const extraCss = `
+    @keyframes barGrow {
+      0% { transform: scaleX(0.12); opacity: 0.4; }
+      14%, 84% { transform: scaleX(1); opacity: 1; }
+      92%, 100% { transform: scaleX(0.12); opacity: 0.4; }
+    }
+    .hdr-bar { transform-box: fill-box; transform-origin: left center; animation: barGrow ${CYCLE} infinite ease-out; }
+  `;
+
+  const body = `
+    <text x="48" y="47" class="mono" font-size="16.5" font-weight="700" fill="${ACCENT}">${escXml(title)}</text>
+    <text x="${width - 44}" y="47" text-anchor="end" class="ui" font-size="16" font-weight="400" fill="#94A3B8">${escXml(sub)}</text>
+    <rect class="hdr-bar" x="14" y="${height - 4}" width="460" height="4" rx="2" fill="${ACCENT}"/>
+  `;
+
+  return wrapAuroraCard({
+    width,
+    height,
+    fontSubsetter,
+    tracker,
+    idPrefix: "hdr-work",
+    glows: [{ cx: "15%", cy: "50%", r: "40%", color: "#4F46E5", opacity: 0.22 }],
+    extraCss,
+    body
+  });
+}
+
+const LANG_COLORS = {
+  Python: "#3572A5",
+  TypeScript: "#3178C6",
+  JavaScript: "#F1E05A",
+  "Jupyter Notebook": "#DA5B0B",
+  Java: "#B07219"
+};
+
+/**
+ * 5. Project Card (630 x 220) — midnight aurora + corner orb glow + open repo ->
+ */
+export async function renderProjectCard({ project, index, fontSubsetter }) {
+  const width = 630;
+  const height = 220;
+  const tracker = createCharTracker();
+
+  const name = tracker.trackSpace(project.name);
+  const descLines = wrapText(project.description, 52, 2).map((l) => tracker.trackInter(l));
+  const lang = tracker.trackInter(project.language || "Code");
+  const cta = tracker.track("open repo ->", 700);
+  const langColor = LANG_COLORS[project.language] || ACCENT;
+  const cornerGlowColor = ["#22C55E", "#38BDF8", "#A78BFA", "#3178C6"][index % 4];
+  const delay = (index * 0.12).toFixed(2);
+
+  const descSvg = descLines
+    .map((line, lIdx) => `<text x="34" y="${108 + lIdx * 28}" class="ui" font-size="18.5" font-weight="400" fill="#94A3B8">${escXml(line)}</text>`)
+    .join("\n");
+
+  const extraCss = `.proj-in { animation: fadeSlide ${CYCLE} infinite both; }`;
+
+  const body = `
+    <circle cx="${width - 28}" cy="12" r="118" fill="${cornerGlowColor}" fill-opacity="0.09"/>
+    <rect x="24" y="0" width="120" height="3" rx="1.5" fill="${ACCENT}" opacity="0.85"/>
+    <g class="proj-in" style="animation-delay:${delay}s">
+      <text x="34" y="58" class="sp" font-size="28" font-weight="700" fill="#F8FAFC">${escXml(name)}</text>
+      ${descSvg}
+      <circle cx="42" cy="${height - 34}" r="6.5" fill="${langColor}"/>
+      <text x="58" y="${height - 28}" class="ui" font-size="16" font-weight="400" fill="#94A3B8">${escXml(lang)}</text>
+      <text x="${width - 34}" y="${height - 28}" text-anchor="end" class="mono" font-size="15.5" font-weight="700" fill="${ACCENT}">${escXml(cta)}</text>
+    </g>
+  `;
+
+  return wrapAuroraCard({
+    width,
+    height,
+    fontSubsetter,
+    tracker,
+    idPrefix: `proj-${index + 1}`,
+    glows: [{ cx: "85%", cy: "18%", r: "48%", color: cornerGlowColor, opacity: 0.16 }],
+    extraCss,
+    body
+  });
+}
+
+/**
+ * 6. Tools Card (1280 x 216) — ~/tools + centered colorful squircle app icons
+ */
+export async function renderToolsCard({ config, fontSubsetter }) {
+  const width = 1280;
+  const height = 216;
+  const tracker = createCharTracker();
+
+  const title = tracker.track("~/tools", 700);
+  const sub = tracker.trackInter("what I build with");
+
+  const tools = (config.stack || []).slice(0, 12);
+  const tileSize = 68;
+  const gap = 18;
+  const totalW = tools.length * tileSize + Math.max(0, tools.length - 1) * gap;
+  const startX = (width - totalW) / 2;
+  const tileY = 82;
+
+  const tilesSvg = tools
+    .map((tool, i) => {
+      const x = startX + i * (tileSize + gap);
+      const info = getIconInfo(tool);
+      const delay = (i * 0.08).toFixed(2);
+      const label = tracker.track(tool, 400);
+
+      // Some signature tools look awesome with solid brand squircles, others on dark #161C33 squircle
+      const solidBrand = new Set(["typescript", "docker", "mongodb", "pytorch"]);
+      const isSolid = solidBrand.has(tool.toLowerCase());
+      const bg = isSolid ? info.hex : "#151B30";
+      const iconFill = isSolid ? "#FFFFFF" : info.hex;
+
+      return `
+        <g transform="translate(${x.toFixed(1)}, ${tileY})">
+          <g class="sq tool-pop" style="animation-delay:${delay}s">
+            <rect width="${tileSize}" height="${tileSize}" rx="15" fill="${bg}" stroke="#94A3B8" stroke-opacity="0.18" stroke-width="1"/>
+            ${renderIconSvg(tool, { x: (tileSize - 38) / 2, y: (tileSize - 38) / 2, size: 38, color: iconFill })}
+          </g>
+          <text x="${tileSize / 2}" y="${tileSize + 24}" text-anchor="middle" class="mono" font-size="11" font-weight="400" fill="#94A3B8">${escXml(label)}</text>
+        </g>
+      `;
+    })
+    .join("\n");
+
+  const extraCss = `.tool-pop { animation: popIn ${CYCLE} infinite both; }`;
+
+  const body = `
+    <text x="48" y="46" class="mono" font-size="15.5" font-weight="700" fill="${ACCENT}">${escXml(title)}</text>
+    <text x="${width - 44}" y="46" text-anchor="end" class="ui" font-size="16" font-weight="400" fill="#94A3B8">${escXml(sub)}</text>
+    ${tilesSvg}
+  `;
+
+  return wrapAuroraCard({
+    width,
+    height,
+    fontSubsetter,
+    tracker,
+    idPrefix: "tools",
+    glows: [
+      { cx: "25%", cy: "65%", r: "40%", color: "#4F46E5", opacity: 0.2 },
+      { cx: "78%", cy: "60%", r: "40%", color: "#06B6D4", opacity: 0.16 }
+    ],
+    extraCss,
+    body
+  });
+}
+
+/**
+ * Convert HSL (h: 0..360, s: 0..100, l: 0..100) to hex for the rainbow 3D city spectrum.
+ */
+function hslToHex(h, s, l) {
+  const sNorm = s / 100;
+  const lNorm = l / 100;
+  const a = sNorm * Math.min(lNorm, 1 - lNorm);
+  const f = (n) => {
+    const k = (n + h / 30) % 12;
+    const color = lNorm - a * Math.max(Math.min(k - 3, 9 - k, 1), -1);
+    return Math.round(255 * color)
+      .toString(16)
+      .padStart(2, "0");
+  };
+  return `#${f(0)}${f(8)}${f(4)}`;
+}
+
+/**
+ * 7. 3D Isometric Contribution City (1280 x 560) — starry midnight sky + rainbow spectrum 3D skyline + stats
+ */
+export async function renderCity3DCard({ data, fontSubsetter }) {
+  const width = 1280;
+  const height = 560;
+  const tracker = createCharTracker();
+
+  const headerTag = tracker.track("~/year-in-code", 700);
+  const samplePill = data.isSample ? renderSamplePill(width - 144, 24, tracker) : "";
+
+  const calendar = data.contributionCalendar;
+  const streaks = computeStreaks(calendar);
+  const weeks = (calendar?.weeks ?? []).slice(-53);
+  const allDays = weeks.flatMap((w) => w.contributionDays ?? []);
+
+  let maxCount = 1;
+  for (const d of allDays) {
+    if ((d.contributionCount || 0) > maxCount) maxCount = d.contributionCount;
+  }
+
+  // Subtle constellation star dots in the upper sky
+  const starClusters = [
+    [300, 60], [595, 80], [905, 95], [1145, 118],
+    [195, 118], [520, 148], [760, 170], [1025, 185],
+    [130, 195], [375, 225], [685, 248], [955, 260]
+  ];
+  const starsSvg = starClusters
+    .map(([sx, sy], i) => {
+      const d = (i * 0.35).toFixed(2);
+      return `
+        <g class="star" style="animation-delay:${d}s" fill="#CBD5E1">
+          <circle cx="${sx}" cy="${sy}" r="1.2" opacity="0.45"/>
+          <circle cx="${sx + 10}" cy="${sy + 2}" r="1.7" opacity="0.7"/>
+          <circle cx="${sx + 20}" cy="${sy + 4}" r="1.1" opacity="0.4"/>
+        </g>
+      `;
+    })
+    .join("");
+
+  // Isometric ribbon sweeping diagonally across left-center
+  const dx = 13.6;
+  const dy = 6.2;
+  const wx = Number((dx * 0.9).toFixed(2));
+  const wy = Number((dy * 0.9).toFixed(2));
+  const originX = 164;
+  const originY = 178;
+
+  const buildings = [];
+  const totalCols = Math.max(1, weeks.length - 1);
+
+  weeks.forEach((week, col) => {
+    const daysByRow = new Map();
+    for (const d of week.contributionDays ?? []) {
+      daysByRow.set(d.weekday ?? 0, d);
+    }
+
+    // Spectrum hue sweeps from lime-green (90) -> gold (45) -> orange (18) -> magenta (330) -> violet (275) -> cyan (200)
+    const t = col / totalCols;
+    const hue = (92 - t * 252 + 360) % 360;
+
+    for (let row = 0; row < 7; row++) {
+      const day = daysByRow.get(row);
+      if (!day) continue;
+
+      const count = day.contributionCount || 0;
+      const intensity = count === 0 ? 0 : Math.sqrt(count / maxCount);
+      const h = count === 0 ? 3 : Math.round(14 + intensity * 68);
+
+      const topL = count === 0 ? 14 : Math.round(44 + intensity * 20);
+      const leftL = count === 0 ? 11 : Math.round(30 + intensity * 16);
+      const rightL = count === 0 ? 8 : Math.round(20 + intensity * 12);
+      const sat = count === 0 ? 32 : 84;
+
+      const topCol = hslToHex(hue, sat, topL);
+      const leftCol = hslToHex(hue, sat, leftL);
+      const rightCol = hslToHex(hue, sat, rightL);
+
+      const bx = (originX + (col - row) * dx).toFixed(1);
+      const by = (originY + (col + row) * dy).toFixed(1);
+      const delay = (col * 0.022 + row * 0.015).toFixed(3);
+
+      const topPath = `M 0 ${-h - wy} L ${wx} ${-h} L 0 ${-h + wy} L ${-wx} ${-h} Z`;
+      const leftPath = `M ${-wx} ${-h} L 0 ${-h + wy} L 0 ${wy} L ${-wx} 0 Z`;
+      const rightPath = `M 0 ${-h + wy} L ${wx} ${-h} L ${wx} 0 L 0 ${wy} Z`;
+
+      buildings.push(`
+        <g transform="translate(${bx}, ${by})">
+          <g class="bldg" style="animation-delay:${delay}s">
+            <path d="${leftPath}" fill="${leftCol}"/>
+            <path d="${rightPath}" fill="${rightCol}"/>
+            <path d="${topPath}" fill="${topCol}"/>
+          </g>
+        </g>
+      `);
+    }
+  });
+
+  // Right-side clean stats + top languages HUD (in the open area x=930..1234)
+  const stats = data.stats || {};
+  const statPairs = [
+    { label: "Total Contribs", val: formatNum(streaks.total), color: "#D7FF3C" },
+    { label: "Commits", val: formatNum(stats.commits ?? 0), color: "#38BDF8" },
+    { label: "Pull Requests", val: formatNum(stats.pullRequests ?? 0), color: "#A78BFA" },
+    { label: "Stars · Repos", val: `${formatNum(stats.stars ?? 0)} · ${formatNum(stats.repos ?? 0)}`, color: "#FB7185" },
+    { label: "Best Streak", val: `${streaks.longest.length} days`, color: "#22C55E" }
+  ];
+
+  const statsHud = statPairs
+    .map((sp, i) => {
+      const sy = 152 + i * 56;
+      const lbl = tracker.track(sp.label, 400);
+      const val = tracker.trackSpace(sp.val);
+      return `
+        <g class="hud-in" style="animation-delay:${(0.25 + i * 0.1).toFixed(2)}s" transform="translate(944, ${sy})">
+          <rect width="290" height="46" rx="10" fill="#0F172A" fill-opacity="0.72" stroke="#94A3B8" stroke-opacity="0.16"/>
+          <circle cx="18" cy="23" r="4.5" fill="${sp.color}"/>
+          <text x="32" y="27" class="mono" font-size="11.5" font-weight="400" fill="#94A3B8">${escXml(lbl)}</text>
+          <text x="274" y="28" text-anchor="end" class="sp" font-size="16" font-weight="700" fill="#F8FAFC">${escXml(val)}</text>
+        </g>
+      `;
+    })
+    .join("\n");
+
+  const langs = computeLanguageGrid(data.languages, 4);
+  const langsSummary = tracker.track(
+    langs.map((l) => `${l.name} ${l.percent}%`).join("  ·  "),
+    400
+  );
+
+  const footerTxt = tracker.track(
+    "one building per day  ·  taller = more contributions  ·  updated daily",
+    400
+  );
+
+  const extraCss = `
+    .bldg { transform-box: fill-box; transform-origin: center bottom; animation: riseBldg ${CYCLE} infinite both; }
+    @keyframes riseBldg {
+      0% { opacity: 0; transform: scaleY(0.06); }
+      5% { opacity: 1; transform: scaleY(1.06); }
+      8%, 83% { opacity: 1; transform: scaleY(1); }
+      90%, 100% { opacity: 0; transform: scaleY(0.06); }
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+    .star { animation: twinkle 4.2s infinite ease-in-out; }
+    .hud-in { animation: fadeSlide ${CYCLE} infinite both; }
+  `;
+
+  const body = `
+    <text x="48" y="46" class="mono" font-size="15.5" font-weight="700" fill="${ACCENT}">${escXml(headerTag)}</text>
+    ${samplePill}
+    ${starsSvg}
+    ${buildings.join("")}
+    ${statsHud}
+    <text x="944" y="458" class="mono" font-size="11" font-weight="400" fill="#94A3B8">${escXml(langsSummary)}</text>
+    <text x="48" y="${height - 26}" class="mono" font-size="12" font-weight="400" fill="#64748B">${escXml(footerTxt)}</text>
+  `;
+
+  return wrapAuroraCard({
+    width,
+    height,
+    fontSubsetter,
+    tracker,
+    idPrefix: "city3d",
+    glows: [
+      { cx: "36%", cy: "54%", r: "52%", color: "#312E81", opacity: 0.28 },
+      { cx: "82%", cy: "50%", r: "42%", color: "#0891B2", opacity: 0.16 }
+    ],
+    extraCss,
+    body
+  });
+}
+
+/**
+ * 8. Empty-Day Fish Tank (1280 x 300) — underwater sunbeams, lime commits, cyan pellets eaten ONLY on empty days
+ */
+export async function renderFishCard({ data, fontSubsetter }) {
+  const width = 1280;
+  const height = 300;
+  const tracker = createCharTracker();
+
+  const titleTxt = tracker.track("~/fish-tank", 700);
+  const subTxt = tracker.track("the fish only eats empty days. the commits stay.", 400);
+  const samplePill = data.isSample ? renderSamplePill(width - 144, 18, tracker) : "";
+
+  const calendar = data.contributionCalendar;
+  const weeks = (calendar?.weeks ?? []).slice(-53);
+
+  const cell = 15.5;
+  const gap = 6.0;
+  const pitch = cell + gap;
+  const gridW = Math.max(1, weeks.length) * pitch - gap;
+  const gridX = (width - gridW) / 2;
+  const gridY = 82;
+
+  const commitShades = ["#1F4718", "#3B7A21", "#6EC425", "#D7FF3C"];
+  const levelMap = {
+    NONE: 0,
+    FIRST_QUARTILE: 0,
+    SECOND_QUARTILE: 1,
+    THIRD_QUARTILE: 2,
+    FOURTH_QUARTILE: 3
+  };
+
+  let emptyCount = 0;
+  let activeCount = 0;
+  let totalContribs = 0;
+  const totalSteps = Math.max(1, weeks.length * 7);
+  const cells = [];
+
+  weeks.forEach((week, col) => {
+    for (const day of week.contributionDays ?? []) {
+      const row = day.weekday ?? 0;
+      const x = gridX + col * pitch;
+      const y = gridY + row * pitch;
+      const count = day.contributionCount || 0;
+
+      if (count > 0) {
+        activeCount++;
+        totalContribs += count;
+        const idx = levelMap[day.contributionLevel] ?? 1;
+        cells.push(
+          `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${cell}" height="${cell}" rx="3.4" fill="${commitShades[idx]}"/>`
+        );
+      } else {
+        emptyCount++;
+        const snakeIdx =
+          row % 2 === 0 ? row * weeks.length + col : row * weeks.length + (weeks.length - 1 - col);
+        const bucket = Math.min(23, Math.floor((snakeIdx / totalSteps) * 24));
+        const cx = (x + cell / 2).toFixed(1);
+        const cy = (y + cell / 2).toFixed(1);
+
+        cells.push(
+          `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${cell}" height="${cell}" rx="3.4" fill="#0F172A" fill-opacity="0.7" stroke="#334155" stroke-opacity="0.35" stroke-width="0.8"/>`,
+          `<circle class="sq p-eat-${bucket}" cx="${cx}" cy="${cy}" r="2.7" fill="#7DD3FC" opacity="0.16"/>`
+        );
+      }
+    }
+  });
+
+  const leftStats = tracker.track(
+    `${activeCount} active days  ·  ${formatNum(totalContribs)} contributions  ·  ${emptyCount} empty days of fish food`,
+    400
+  );
+  const rightStats = tracker.track("refilled daily", 400);
+
+  // Serpentine path visiting every row
+  const leftEdgeX = gridX - 20;
+  const rightEdgeX = gridX + gridW + 20;
+  const rowCy = (r) => Number((gridY + r * pitch + cell / 2).toFixed(1));
+  const parkX = Number((rightEdgeX - 2).toFixed(1));
+  const parkY = rowCy(6);
+
+  const stops = [`0% { transform: translate(${leftEdgeX.toFixed(1)}px, ${rowCy(0)}px) scaleX(1); }`];
+  for (let r = 0; r < 7; r++) {
+    const startPct = 1 + (r / 7) * 20;
+    const endPct = 1 + ((r + 0.86) / 7) * 20;
+    const even = r % 2 === 0;
+    const sx = even ? leftEdgeX.toFixed(1) : rightEdgeX.toFixed(1);
+    const ex = even ? rightEdgeX.toFixed(1) : leftEdgeX.toFixed(1);
+    const dir = even ? 1 : -1;
+    stops.push(`${startPct.toFixed(1)}% { transform: translate(${sx}px, ${rowCy(r)}px) scaleX(${dir}); }`);
+    stops.push(`${endPct.toFixed(1)}% { transform: translate(${ex}px, ${rowCy(r)}px) scaleX(${dir}); }`);
+  }
+  stops.push(
+    `23% { transform: translate(${parkX}px, ${parkY}px) scaleX(1); }`,
+    `52% { transform: translate(${parkX}px, ${(parkY - 5).toFixed(1)}px) scaleX(1); }`,
+    `84% { transform: translate(${parkX}px, ${parkY}px) scaleX(1); }`,
+    `92% { transform: translate(${leftEdgeX.toFixed(1)}px, ${rowCy(0)}px) scaleX(-1); }`,
+    `100% { transform: translate(${leftEdgeX.toFixed(1)}px, ${rowCy(0)}px) scaleX(1); }`
+  );
+
+  const pelletKeyframes = Array.from({ length: 24 }, (_, b) => {
+    const eatAt = (1.2 + (b / 23) * 19.6).toFixed(1);
+    const goneAt = (Number(eatAt) + 0.8).toFixed(1);
+    return `
+    @keyframes pEat${b} {
+      0%, ${eatAt}% { opacity: 1; transform: scale(1); }
+      ${goneAt}%, 85% { opacity: 0.16; transform: scale(0.35); }
+      91%, 100% { opacity: 1; transform: scale(1); }
+    }
+    .p-eat-${b} { animation: pEat${b} ${CYCLE} infinite both; }`;
+  }).join("");
+
+  const extraCss = `
+    ${pelletKeyframes}
+    @keyframes fishSwim { ${stops.join("\n      ")} }
+    .fish-mover {
+      transform: translate(${parkX}px, ${parkY}px) scaleX(1);
+      animation: fishSwim ${CYCLE} infinite linear;
+    }
+    @keyframes bubbleUp {
+      0%, 15% { opacity: 0; transform: translateY(4px) scale(0.6); }
+      40% { opacity: 0.85; transform: translateY(-10px) scale(1); }
+      84%, 100% { opacity: 0; transform: translateY(-28px) scale(0.7); }
+    }
+    .bubble { animation: bubbleUp 4s infinite ease-out; }
+  `;
+
+  const body = `
+    <!-- Underwater sunbeam shafts -->
+    <polygon points="160,0 290,0 380,300 220,300" fill="#38BDF8" fill-opacity="0.045"/>
+    <polygon points="560,0 710,0 820,300 630,300" fill="#38BDF8" fill-opacity="0.055"/>
+    <polygon points="940,0 1070,0 1160,300 1000,300" fill="#38BDF8" fill-opacity="0.04"/>
+
+    <text x="48" y="46" class="mono" font-size="16" font-weight="700" fill="${ACCENT}">${escXml(titleTxt)}</text>
+    <text x="${data.isSample ? width - 160 : width - 48}" y="46" text-anchor="end" class="mono" font-size="13.5" font-weight="400" fill="#94A3B8">${escXml(subTxt)}</text>
+    ${samplePill}
+
+    ${cells.join("\n    ")}
+
+    <!-- Sleek glowing fish -->
+    <g class="fish-mover">
+      <path d="M -15 -6 L -7 0 L -15 6 Z" fill="#38BDF8"/>
+      <ellipse cx="0" cy="0" rx="10" ry="6.5" fill="${ACCENT}"/>
+      <path d="M -3 -6 Q 1 -11 5 -6 Z" fill="#38BDF8"/>
+      <circle cx="5.5" cy="-1.5" r="1.8" fill="#080C1A"/>
+    </g>
+    <circle class="sq bubble" style="animation-delay:0.4s" cx="${parkX - 4}" cy="${parkY - 16}" r="2.6" fill="#7DD3FC"/>
+    <circle class="sq bubble" style="animation-delay:1.8s" cx="${parkX + 5}" cy="${parkY - 24}" r="2" fill="#38BDF8"/>
+
+    <text x="48" y="${height - 22}" class="mono" font-size="12.5" font-weight="400" fill="#94A3B8">${escXml(leftStats)}</text>
+    <text x="${width - 48}" y="${height - 22}" text-anchor="end" class="mono" font-size="12.5" font-weight="400" fill="#64748B">${escXml(rightStats)}</text>
+  `;
+
+  return wrapAuroraCard({
+    width,
+    height,
+    fontSubsetter,
+    tracker,
+    idPrefix: "fish",
+    glows: [
+      { cx: "50%", cy: "5%", r: "55%", color: "#0284C7", opacity: 0.2 },
+      { cx: "80%", cy: "90%", r: "40%", color: "#4F46E5", opacity: 0.16 }
+    ],
+    extraCss,
+    body
+  });
+}
