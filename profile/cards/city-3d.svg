@@ -146,17 +146,17 @@
     
         <g transform="translate(164.0, 178.0)">
           <g class="bldg" style="animation-delay:0.000s">
-            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#1b2513"/>
-            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#141b0e"/>
-            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#232f18"/>
+            <path d="M -12.24 -37 L 0 -31.42 L 0 5.58 L -12.24 0 Z" fill="#54a40e"/>
+            <path d="M 0 -31.42 L 12.24 -37 L 12.24 0 L 0 5.58 Z" fill="#3a710a"/>
+            <path d="M 0 -42.58 L 12.24 -37 L 0 -31.42 L -12.24 -37 Z" fill="#7beb19"/>
           </g>
         </g>
       
         <g transform="translate(150.4, 184.2)">
           <g class="bldg" style="animation-delay:0.015s">
-            <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#4f9b0d"/>
-            <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#356709"/>
-            <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#74e114"/>
+            <path d="M -12.24 -37 L 0 -31.42 L 0 5.58 L -12.24 0 Z" fill="#54a40e"/>
+            <path d="M 0 -31.42 L 12.24 -37 L 12.24 0 L 0 5.58 Z" fill="#3a710a"/>
+            <path d="M 0 -42.58 L 12.24 -37 L 0 -31.42 L -12.24 -37 Z" fill="#7beb19"/>
           </g>
         </g>
       
@@ -170,9 +170,9 @@
       
         <g transform="translate(123.2, 196.6)">
           <g class="bldg" style="animation-delay:0.045s">
-            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#1b2513"/>
-            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#141b0e"/>
-            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#232f18"/>
+            <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#4f9b0d"/>
+            <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#356709"/>
+            <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#74e114"/>
           </g>
         </g>
       
@@ -210,25 +210,25 @@
       
         <g transform="translate(164.0, 190.4)">
           <g class="bldg" style="animation-delay:0.037s">
-            <path d="M -12.24 -37 L 0 -31.42 L 0 5.58 L -12.24 0 Z" fill="#60a40e"/>
-            <path d="M 0 -31.42 L 12.24 -37 L 12.24 0 L 0 5.58 Z" fill="#42710a"/>
-            <path d="M 0 -42.58 L 12.24 -37 L 0 -31.42 L -12.24 -37 Z" fill="#8ceb19"/>
+            <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#5b9b0d"/>
+            <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#3d6709"/>
+            <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#84e114"/>
           </g>
         </g>
       
         <g transform="translate(150.4, 196.6)">
           <g class="bldg" style="animation-delay:0.052s">
-            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#1d2513"/>
-            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#151b0e"/>
-            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#252f18"/>
+            <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#5b9b0d"/>
+            <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#3d6709"/>
+            <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#84e114"/>
           </g>
         </g>
       
         <g transform="translate(136.8, 202.8)">
           <g class="bldg" style="animation-delay:0.067s">
-            <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#5b9b0d"/>
-            <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#3d6709"/>
-            <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#84e114"/>
+            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#1d2513"/>
+            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#151b0e"/>
+            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#252f18"/>
           </g>
         </g>
       
@@ -242,81 +242,81 @@
       
         <g transform="translate(109.6, 215.2)">
           <g class="bldg" style="animation-delay:0.097s">
-            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#1d2513"/>
-            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#151b0e"/>
-            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#252f18"/>
+            <path d="M -12.24 -65 L 0 -59.42 L 0 5.58 L -12.24 0 Z" fill="#74c511"/>
+            <path d="M 0 -59.42 L 12.24 -65 L 12.24 0 L 0 5.58 Z" fill="#50880c"/>
+            <path d="M 0 -70.58 L 12.24 -65 L 0 -59.42 L -12.24 -65 Z" fill="#9fee3f"/>
           </g>
         </g>
       
         <g transform="translate(96.0, 221.4)">
           <g class="bldg" style="animation-delay:0.112s">
-            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#1d2513"/>
-            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#151b0e"/>
-            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#252f18"/>
+            <path d="M -12.24 -82 L 0 -76.42 L 0 5.58 L -12.24 0 Z" fill="#7fd813"/>
+            <path d="M 0 -76.42 L 12.24 -82 L 12.24 0 L 0 5.58 Z" fill="#58960d"/>
+            <path d="M 0 -87.58 L 12.24 -82 L 0 -76.42 L -12.24 -82 Z" fill="#abf056"/>
           </g>
         </g>
       
         <g transform="translate(191.2, 190.4)">
           <g class="bldg" style="animation-delay:0.044s">
-            <path d="M -12.24 -37 L 0 -31.42 L 0 5.58 L -12.24 0 Z" fill="#6ca40e"/>
-            <path d="M 0 -31.42 L 12.24 -37 L 12.24 0 L 0 5.58 Z" fill="#4a710a"/>
-            <path d="M 0 -42.58 L 12.24 -37 L 0 -31.42 L -12.24 -37 Z" fill="#9deb19"/>
+            <path d="M -12.24 -73 L 0 -67.42 L 0 5.58 L -12.24 0 Z" fill="#88ce12"/>
+            <path d="M 0 -67.42 L 12.24 -73 L 12.24 0 L 0 5.58 Z" fill="#5d8d0c"/>
+            <path d="M 0 -78.58 L 12.24 -73 L 0 -67.42 L -12.24 -73 Z" fill="#b1ef48"/>
           </g>
         </g>
       
         <g transform="translate(177.6, 196.6)">
           <g class="bldg" style="animation-delay:0.059s">
-            <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#669b0d"/>
-            <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#446709"/>
-            <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#95e114"/>
+            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#1e2513"/>
+            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#161b0e"/>
+            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#272f18"/>
           </g>
         </g>
       
         <g transform="translate(164.0, 202.8)">
           <g class="bldg" style="animation-delay:0.074s">
+            <path d="M -12.24 -33 L 0 -27.42 L 0 5.58 L -12.24 0 Z" fill="#69a00e"/>
+            <path d="M 0 -27.42 L 12.24 -33 L 12.24 0 L 0 5.58 Z" fill="#476c09"/>
+            <path d="M 0 -38.58 L 12.24 -33 L 0 -27.42 L -12.24 -33 Z" fill="#98e614"/>
+          </g>
+        </g>
+      
+        <g transform="translate(150.4, 209.0)">
+          <g class="bldg" style="animation-delay:0.089s">
+            <path d="M -12.24 -43 L 0 -37.42 L 0 5.58 L -12.24 0 Z" fill="#73ae0f"/>
+            <path d="M 0 -37.42 L 12.24 -43 L 12.24 0 L 0 5.58 Z" fill="#4d750a"/>
+            <path d="M 0 -48.58 L 12.24 -43 L 0 -37.42 L -12.24 -43 Z" fill="#a1ec22"/>
+          </g>
+        </g>
+      
+        <g transform="translate(136.8, 215.2)">
+          <g class="bldg" style="animation-delay:0.104s">
             <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#669b0d"/>
             <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#446709"/>
             <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#95e114"/>
           </g>
         </g>
       
-        <g transform="translate(150.4, 209.0)">
-          <g class="bldg" style="animation-delay:0.089s">
-            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#1e2513"/>
-            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#161b0e"/>
-            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#272f18"/>
-          </g>
-        </g>
-      
-        <g transform="translate(136.8, 215.2)">
-          <g class="bldg" style="animation-delay:0.104s">
-            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#1e2513"/>
-            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#161b0e"/>
-            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#272f18"/>
-          </g>
-        </g>
-      
         <g transform="translate(123.2, 221.4)">
           <g class="bldg" style="animation-delay:0.119s">
-            <path d="M -12.24 -65 L 0 -59.42 L 0 5.58 L -12.24 0 Z" fill="#82c511"/>
-            <path d="M 0 -59.42 L 12.24 -65 L 12.24 0 L 0 5.58 Z" fill="#5a880c"/>
-            <path d="M 0 -70.58 L 12.24 -65 L 0 -59.42 L -12.24 -65 Z" fill="#adee3f"/>
+            <path d="M -12.24 -33 L 0 -27.42 L 0 5.58 L -12.24 0 Z" fill="#69a00e"/>
+            <path d="M 0 -27.42 L 12.24 -33 L 12.24 0 L 0 5.58 Z" fill="#476c09"/>
+            <path d="M 0 -38.58 L 12.24 -33 L 0 -27.42 L -12.24 -33 Z" fill="#98e614"/>
           </g>
         </g>
       
         <g transform="translate(109.6, 227.6)">
           <g class="bldg" style="animation-delay:0.134s">
-            <path d="M -12.24 -82 L 0 -76.42 L 0 5.58 L -12.24 0 Z" fill="#8fd813"/>
-            <path d="M 0 -76.42 L 12.24 -82 L 12.24 0 L 0 5.58 Z" fill="#63960d"/>
-            <path d="M 0 -87.58 L 12.24 -82 L 0 -76.42 L -12.24 -82 Z" fill="#b7f056"/>
+            <path d="M -12.24 -40 L 0 -34.42 L 0 5.58 L -12.24 0 Z" fill="#70a90f"/>
+            <path d="M 0 -34.42 L 12.24 -40 L 12.24 0 L 0 5.58 Z" fill="#4d750a"/>
+            <path d="M 0 -45.58 L 12.24 -40 L 0 -34.42 L -12.24 -40 Z" fill="#9feb1e"/>
           </g>
         </g>
       
         <g transform="translate(204.8, 196.6)">
           <g class="bldg" style="animation-delay:0.066s">
-            <path d="M -12.24 -73 L 0 -67.42 L 0 5.58 L -12.24 0 Z" fill="#98ce12"/>
-            <path d="M 0 -67.42 L 12.24 -73 L 12.24 0 L 0 5.58 Z" fill="#678d0c"/>
-            <path d="M 0 -78.58 L 12.24 -73 L 0 -67.42 L -12.24 -73 Z" fill="#beef48"/>
+            <path d="M -12.24 -51 L 0 -45.42 L 0 5.58 L -12.24 0 Z" fill="#86b710"/>
+            <path d="M 0 -45.42 L 12.24 -51 L 12.24 0 L 0 5.58 Z" fill="#5d7f0b"/>
+            <path d="M 0 -56.58 L 12.24 -51 L 0 -45.42 L -12.24 -51 Z" fill="#b5ed2c"/>
           </g>
         </g>
       
@@ -330,89 +330,89 @@
       
         <g transform="translate(177.6, 209.0)">
           <g class="bldg" style="animation-delay:0.096s">
-            <path d="M -12.24 -33 L 0 -27.42 L 0 5.58 L -12.24 0 Z" fill="#75a00e"/>
-            <path d="M 0 -27.42 L 12.24 -33 L 12.24 0 L 0 5.58 Z" fill="#4f6c09"/>
-            <path d="M 0 -38.58 L 12.24 -33 L 0 -27.42 L -12.24 -33 Z" fill="#a9e614"/>
-          </g>
-        </g>
-      
-        <g transform="translate(164.0, 215.2)">
-          <g class="bldg" style="animation-delay:0.111s">
-            <path d="M -12.24 -43 L 0 -37.42 L 0 5.58 L -12.24 0 Z" fill="#7fae0f"/>
-            <path d="M 0 -37.42 L 12.24 -43 L 12.24 0 L 0 5.58 Z" fill="#56750a"/>
-            <path d="M 0 -48.58 L 12.24 -43 L 0 -37.42 L -12.24 -43 Z" fill="#b1ec22"/>
-          </g>
-        </g>
-      
-        <g transform="translate(150.4, 221.4)">
-          <g class="bldg" style="animation-delay:0.126s">
             <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#729b0d"/>
             <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#4c6709"/>
             <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#a5e114"/>
           </g>
         </g>
       
-        <g transform="translate(136.8, 227.6)">
-          <g class="bldg" style="animation-delay:0.141s">
+        <g transform="translate(164.0, 215.2)">
+          <g class="bldg" style="animation-delay:0.111s">
+            <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#729b0d"/>
+            <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#4c6709"/>
+            <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#a5e114"/>
+          </g>
+        </g>
+      
+        <g transform="translate(150.4, 221.4)">
+          <g class="bldg" style="animation-delay:0.126s">
             <path d="M -12.24 -33 L 0 -27.42 L 0 5.58 L -12.24 0 Z" fill="#75a00e"/>
             <path d="M 0 -27.42 L 12.24 -33 L 12.24 0 L 0 5.58 Z" fill="#4f6c09"/>
             <path d="M 0 -38.58 L 12.24 -33 L 0 -27.42 L -12.24 -33 Z" fill="#a9e614"/>
           </g>
         </g>
       
-        <g transform="translate(123.2, 233.8)">
-          <g class="bldg" style="animation-delay:0.156s">
+        <g transform="translate(136.8, 227.6)">
+          <g class="bldg" style="animation-delay:0.141s">
             <path d="M -12.24 -40 L 0 -34.42 L 0 5.58 L -12.24 0 Z" fill="#7ca90f"/>
             <path d="M 0 -34.42 L 12.24 -40 L 12.24 0 L 0 5.58 Z" fill="#56750a"/>
             <path d="M 0 -45.58 L 12.24 -40 L 0 -34.42 L -12.24 -40 Z" fill="#b0eb1e"/>
           </g>
         </g>
       
+        <g transform="translate(123.2, 233.8)">
+          <g class="bldg" style="animation-delay:0.156s">
+            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#202513"/>
+            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#171b0e"/>
+            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#282f18"/>
+          </g>
+        </g>
+      
         <g transform="translate(218.4, 202.8)">
           <g class="bldg" style="animation-delay:0.088s">
-            <path d="M -12.24 -51 L 0 -45.42 L 0 5.58 L -12.24 0 Z" fill="#94b710"/>
-            <path d="M 0 -45.42 L 12.24 -51 L 12.24 0 L 0 5.58 Z" fill="#667f0b"/>
-            <path d="M 0 -56.58 L 12.24 -51 L 0 -45.42 L -12.24 -51 Z" fill="#c4ed2c"/>
+            <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#7d9b0d"/>
+            <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#536709"/>
+            <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#b6e114"/>
           </g>
         </g>
       
         <g transform="translate(204.8, 209.0)">
           <g class="bldg" style="animation-delay:0.103s">
+            <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#7d9b0d"/>
+            <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#536709"/>
+            <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#b6e114"/>
+          </g>
+        </g>
+      
+        <g transform="translate(191.2, 215.2)">
+          <g class="bldg" style="animation-delay:0.118s">
             <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#212513"/>
             <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#181b0e"/>
             <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#2a2f18"/>
           </g>
         </g>
       
-        <g transform="translate(191.2, 215.2)">
-          <g class="bldg" style="animation-delay:0.118s">
-            <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#7d9b0d"/>
-            <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#536709"/>
-            <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#b6e114"/>
-          </g>
-        </g>
-      
         <g transform="translate(177.6, 221.4)">
           <g class="bldg" style="animation-delay:0.133s">
-            <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#7d9b0d"/>
-            <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#536709"/>
-            <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#b6e114"/>
+            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#212513"/>
+            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#181b0e"/>
+            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#2a2f18"/>
           </g>
         </g>
       
         <g transform="translate(164.0, 227.6)">
           <g class="bldg" style="animation-delay:0.148s">
-            <path d="M -12.24 -33 L 0 -27.42 L 0 5.58 L -12.24 0 Z" fill="#81a00e"/>
-            <path d="M 0 -27.42 L 12.24 -33 L 12.24 0 L 0 5.58 Z" fill="#576c09"/>
-            <path d="M 0 -38.58 L 12.24 -33 L 0 -27.42 L -12.24 -33 Z" fill="#bae614"/>
+            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#212513"/>
+            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#181b0e"/>
+            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#2a2f18"/>
           </g>
         </g>
       
         <g transform="translate(150.4, 233.8)">
           <g class="bldg" style="animation-delay:0.163s">
-            <path d="M -12.24 -40 L 0 -34.42 L 0 5.58 L -12.24 0 Z" fill="#88a90f"/>
-            <path d="M 0 -34.42 L 12.24 -40 L 12.24 0 L 0 5.58 Z" fill="#5f750a"/>
-            <path d="M 0 -45.58 L 12.24 -40 L 0 -34.42 L -12.24 -40 Z" fill="#c0eb1e"/>
+            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#212513"/>
+            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#181b0e"/>
+            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#2a2f18"/>
           </g>
         </g>
       
@@ -426,17 +426,17 @@
       
         <g transform="translate(232.0, 209.0)">
           <g class="bldg" style="animation-delay:0.110s">
-            <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#899b0d"/>
-            <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#5b6709"/>
-            <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#c7e114"/>
+            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#232513"/>
+            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#191b0e"/>
+            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#2c2f18"/>
           </g>
         </g>
       
         <g transform="translate(218.4, 215.2)">
           <g class="bldg" style="animation-delay:0.125s">
-            <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#899b0d"/>
-            <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#5b6709"/>
-            <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#c7e114"/>
+            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#232513"/>
+            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#191b0e"/>
+            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#2c2f18"/>
           </g>
         </g>
       
@@ -458,25 +458,25 @@
       
         <g transform="translate(177.6, 233.8)">
           <g class="bldg" style="animation-delay:0.170s">
-            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#232513"/>
-            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#191b0e"/>
-            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#2c2f18"/>
+            <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#899b0d"/>
+            <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#5b6709"/>
+            <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#c7e114"/>
           </g>
         </g>
       
         <g transform="translate(164.0, 240.0)">
           <g class="bldg" style="animation-delay:0.185s">
-            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#232513"/>
-            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#191b0e"/>
-            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#2c2f18"/>
+            <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#899b0d"/>
+            <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#5b6709"/>
+            <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#c7e114"/>
           </g>
         </g>
       
         <g transform="translate(150.4, 246.2)">
           <g class="bldg" style="animation-delay:0.200s">
-            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#232513"/>
-            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#191b0e"/>
-            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#2c2f18"/>
+            <path d="M -12.24 -65 L 0 -59.42 L 0 5.58 L -12.24 0 Z" fill="#aec511"/>
+            <path d="M 0 -59.42 L 12.24 -65 L 12.24 0 L 0 5.58 Z" fill="#78880c"/>
+            <path d="M 0 -70.58 L 12.24 -65 L 0 -59.42 L -12.24 -65 Z" fill="#d8ee3f"/>
           </g>
         </g>
       
@@ -498,17 +498,17 @@
       
         <g transform="translate(218.4, 227.6)">
           <g class="bldg" style="animation-delay:0.162s">
-            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#242513"/>
-            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#1a1b0e"/>
-            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#2e2f18"/>
+            <path d="M -12.24 -43 L 0 -37.42 L 0 5.58 L -12.24 0 Z" fill="#a6ae0f"/>
+            <path d="M 0 -37.42 L 12.24 -43 L 12.24 0 L 0 5.58 Z" fill="#70750a"/>
+            <path d="M 0 -48.58 L 12.24 -43 L 0 -37.42 L -12.24 -43 Z" fill="#e2ec22"/>
           </g>
         </g>
       
         <g transform="translate(204.8, 233.8)">
           <g class="bldg" style="animation-delay:0.177s">
-            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#242513"/>
-            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#1a1b0e"/>
-            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#2e2f18"/>
+            <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#949b0d"/>
+            <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#636709"/>
+            <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#d7e114"/>
           </g>
         </g>
       
@@ -530,17 +530,17 @@
       
         <g transform="translate(164.0, 252.4)">
           <g class="bldg" style="animation-delay:0.222s">
-            <path d="M -12.24 -65 L 0 -59.42 L 0 5.58 L -12.24 0 Z" fill="#bcc511"/>
-            <path d="M 0 -59.42 L 12.24 -65 L 12.24 0 L 0 5.58 Z" fill="#82880c"/>
-            <path d="M 0 -70.58 L 12.24 -65 L 0 -59.42 L -12.24 -65 Z" fill="#e6ee3f"/>
+            <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#949b0d"/>
+            <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#636709"/>
+            <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#d7e114"/>
           </g>
         </g>
       
         <g transform="translate(259.2, 221.4)">
           <g class="bldg" style="animation-delay:0.154s">
-            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#252413"/>
-            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#1b1b0e"/>
-            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#2f2e18"/>
+            <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#9b960d"/>
+            <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#676409"/>
+            <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#e1db14"/>
           </g>
         </g>
       
@@ -554,25 +554,25 @@
       
         <g transform="translate(232.0, 233.8)">
           <g class="bldg" style="animation-delay:0.184s">
-            <path d="M -12.24 -43 L 0 -37.42 L 0 5.58 L -12.24 0 Z" fill="#aea90f"/>
-            <path d="M 0 -37.42 L 12.24 -43 L 12.24 0 L 0 5.58 Z" fill="#75720a"/>
-            <path d="M 0 -48.58 L 12.24 -43 L 0 -37.42 L -12.24 -43 Z" fill="#ece522"/>
+            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#252413"/>
+            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#1b1b0e"/>
+            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#2f2e18"/>
           </g>
         </g>
       
         <g transform="translate(218.4, 240.0)">
           <g class="bldg" style="animation-delay:0.199s">
-            <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#9b960d"/>
-            <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#676409"/>
-            <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#e1db14"/>
+            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#252413"/>
+            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#1b1b0e"/>
+            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#2f2e18"/>
           </g>
         </g>
       
         <g transform="translate(204.8, 246.2)">
           <g class="bldg" style="animation-delay:0.214s">
-            <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#9b960d"/>
-            <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#676409"/>
-            <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#e1db14"/>
+            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#252413"/>
+            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#1b1b0e"/>
+            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#2f2e18"/>
           </g>
         </g>
       
@@ -586,17 +586,17 @@
       
         <g transform="translate(177.6, 258.6)">
           <g class="bldg" style="animation-delay:0.244s">
-            <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#9b960d"/>
-            <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#676409"/>
-            <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#e1db14"/>
+            <path d="M -12.24 -33 L 0 -27.42 L 0 5.58 L -12.24 0 Z" fill="#a09b0e"/>
+            <path d="M 0 -27.42 L 12.24 -33 L 12.24 0 L 0 5.58 Z" fill="#6c6909"/>
+            <path d="M 0 -38.58 L 12.24 -33 L 0 -27.42 L -12.24 -33 Z" fill="#e6df14"/>
           </g>
         </g>
       
         <g transform="translate(272.8, 227.6)">
           <g class="bldg" style="animation-delay:0.176s">
-            <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#9b8b0d"/>
-            <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#675d09"/>
-            <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#e1ca14"/>
+            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#252313"/>
+            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#1b190e"/>
+            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#2f2d18"/>
           </g>
         </g>
       
@@ -626,33 +626,33 @@
       
         <g transform="translate(218.4, 252.4)">
           <g class="bldg" style="animation-delay:0.236s">
-            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#252313"/>
-            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#1b190e"/>
-            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#2f2d18"/>
-          </g>
-        </g>
-      
-        <g transform="translate(204.8, 258.6)">
-          <g class="bldg" style="animation-delay:0.251s">
             <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#9b8b0d"/>
             <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#675d09"/>
             <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#e1ca14"/>
           </g>
         </g>
       
+        <g transform="translate(204.8, 258.6)">
+          <g class="bldg" style="animation-delay:0.251s">
+            <path d="M -12.24 -37 L 0 -31.42 L 0 5.58 L -12.24 0 Z" fill="#a4930e"/>
+            <path d="M 0 -31.42 L 12.24 -37 L 12.24 0 L 0 5.58 Z" fill="#71650a"/>
+            <path d="M 0 -42.58 L 12.24 -37 L 0 -31.42 L -12.24 -37 Z" fill="#ebd319"/>
+          </g>
+        </g>
+      
         <g transform="translate(191.2, 264.8)">
           <g class="bldg" style="animation-delay:0.266s">
-            <path d="M -12.24 -33 L 0 -27.42 L 0 5.58 L -12.24 0 Z" fill="#a08f0e"/>
-            <path d="M 0 -27.42 L 12.24 -33 L 12.24 0 L 0 5.58 Z" fill="#6c6109"/>
-            <path d="M 0 -38.58 L 12.24 -33 L 0 -27.42 L -12.24 -33 Z" fill="#e6ce14"/>
+            <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#9b8b0d"/>
+            <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#675d09"/>
+            <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#e1ca14"/>
           </g>
         </g>
       
         <g transform="translate(286.4, 233.8)">
           <g class="bldg" style="animation-delay:0.198s">
-            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#252213"/>
-            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#1b180e"/>
-            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#2f2b18"/>
+            <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#9b7f0d"/>
+            <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#675509"/>
+            <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#e1b914"/>
           </g>
         </g>
       
@@ -666,9 +666,9 @@
       
         <g transform="translate(259.2, 246.2)">
           <g class="bldg" style="animation-delay:0.228s">
-            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#252213"/>
-            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#1b180e"/>
-            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#2f2b18"/>
+            <path d="M -12.24 -49 L 0 -43.42 L 0 5.58 L -12.24 0 Z" fill="#b29310"/>
+            <path d="M 0 -43.42 L 12.24 -49 L 12.24 0 L 0 5.58 Z" fill="#7a640b"/>
+            <path d="M 0 -54.58 L 12.24 -49 L 0 -43.42 L -12.24 -49 Z" fill="#ecc627"/>
           </g>
         </g>
       
@@ -682,33 +682,33 @@
       
         <g transform="translate(232.0, 258.6)">
           <g class="bldg" style="animation-delay:0.258s">
-            <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#9b7f0d"/>
-            <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#675509"/>
-            <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#e1b914"/>
+            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#252213"/>
+            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#1b180e"/>
+            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#2f2b18"/>
           </g>
         </g>
       
         <g transform="translate(218.4, 264.8)">
           <g class="bldg" style="animation-delay:0.273s">
-            <path d="M -12.24 -37 L 0 -31.42 L 0 5.58 L -12.24 0 Z" fill="#a4870e"/>
-            <path d="M 0 -31.42 L 12.24 -37 L 12.24 0 L 0 5.58 Z" fill="#715d0a"/>
-            <path d="M 0 -42.58 L 12.24 -37 L 0 -31.42 L -12.24 -37 Z" fill="#ebc219"/>
+            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#252213"/>
+            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#1b180e"/>
+            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#2f2b18"/>
           </g>
         </g>
       
         <g transform="translate(204.8, 271.0)">
           <g class="bldg" style="animation-delay:0.288s">
-            <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#9b7f0d"/>
-            <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#675509"/>
-            <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#e1b914"/>
+            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#252213"/>
+            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#1b180e"/>
+            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#2f2b18"/>
           </g>
         </g>
       
         <g transform="translate(300.0, 240.0)">
           <g class="bldg" style="animation-delay:0.220s">
-            <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#9b740d"/>
-            <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#674d09"/>
-            <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#e1a914"/>
+            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#252013"/>
+            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#1b170e"/>
+            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#2f2918"/>
           </g>
         </g>
       
@@ -722,9 +722,9 @@
       
         <g transform="translate(272.8, 252.4)">
           <g class="bldg" style="animation-delay:0.250s">
-            <path d="M -12.24 -49 L 0 -43.42 L 0 5.58 L -12.24 0 Z" fill="#b28610"/>
-            <path d="M 0 -43.42 L 12.24 -49 L 12.24 0 L 0 5.58 Z" fill="#7a5b0b"/>
-            <path d="M 0 -54.58 L 12.24 -49 L 0 -43.42 L -12.24 -49 Z" fill="#ecb627"/>
+            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#252013"/>
+            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#1b170e"/>
+            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#2f2918"/>
           </g>
         </g>
       
@@ -778,9 +778,9 @@
       
         <g transform="translate(286.4, 258.6)">
           <g class="bldg" style="animation-delay:0.272s">
-            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#251f13"/>
-            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#1b160e"/>
-            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#2f2718"/>
+            <path d="M -12.24 -40 L 0 -34.42 L 0 5.58 L -12.24 0 Z" fill="#a9720f"/>
+            <path d="M 0 -34.42 L 12.24 -40 L 12.24 0 L 0 5.58 Z" fill="#754f0a"/>
+            <path d="M 0 -45.58 L 12.24 -40 L 0 -34.42 L -12.24 -40 Z" fill="#eba21e"/>
           </g>
         </g>
       
@@ -818,33 +818,33 @@
       
         <g transform="translate(327.2, 252.4)">
           <g class="bldg" style="animation-delay:0.264s">
-            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#251d13"/>
-            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#1b150e"/>
-            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#2f2518"/>
+            <path d="M -12.24 -43 L 0 -37.42 L 0 5.58 L -12.24 0 Z" fill="#ae690f"/>
+            <path d="M 0 -37.42 L 12.24 -43 L 12.24 0 L 0 5.58 Z" fill="#75470a"/>
+            <path d="M 0 -48.58 L 12.24 -43 L 0 -37.42 L -12.24 -43 Z" fill="#ec9422"/>
           </g>
         </g>
       
         <g transform="translate(313.6, 258.6)">
           <g class="bldg" style="animation-delay:0.279s">
-            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#251d13"/>
-            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#1b150e"/>
-            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#2f2518"/>
-          </g>
-        </g>
-      
-        <g transform="translate(300.0, 264.8)">
-          <g class="bldg" style="animation-delay:0.294s">
             <path d="M -12.24 -40 L 0 -34.42 L 0 5.58 L -12.24 0 Z" fill="#a9660f"/>
             <path d="M 0 -34.42 L 12.24 -40 L 12.24 0 L 0 5.58 Z" fill="#75470a"/>
             <path d="M 0 -45.58 L 12.24 -40 L 0 -34.42 L -12.24 -40 Z" fill="#eb921e"/>
           </g>
         </g>
       
+        <g transform="translate(300.0, 264.8)">
+          <g class="bldg" style="animation-delay:0.294s">
+            <path d="M -12.24 -68 L 0 -62.42 L 0 5.58 L -12.24 0 Z" fill="#ca7912"/>
+            <path d="M 0 -62.42 L 12.24 -68 L 12.24 0 L 0 5.58 Z" fill="#8d550c"/>
+            <path d="M 0 -73.58 L 12.24 -68 L 0 -62.42 L -12.24 -68 Z" fill="#efa443"/>
+          </g>
+        </g>
+      
         <g transform="translate(286.4, 271.0)">
           <g class="bldg" style="animation-delay:0.309s">
-            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#251d13"/>
-            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#1b150e"/>
-            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#2f2518"/>
+            <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#9b5d0d"/>
+            <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#673e09"/>
+            <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#e18814"/>
           </g>
         </g>
       
@@ -858,41 +858,41 @@
       
         <g transform="translate(259.2, 283.4)">
           <g class="bldg" style="animation-delay:0.339s">
-            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#251d13"/>
-            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#1b150e"/>
-            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#2f2518"/>
+            <path d="M -12.24 -33 L 0 -27.42 L 0 5.58 L -12.24 0 Z" fill="#a0600e"/>
+            <path d="M 0 -27.42 L 12.24 -33 L 12.24 0 L 0 5.58 Z" fill="#6c4109"/>
+            <path d="M 0 -38.58 L 12.24 -33 L 0 -27.42 L -12.24 -33 Z" fill="#e68a14"/>
           </g>
         </g>
       
         <g transform="translate(245.6, 289.6)">
           <g class="bldg" style="animation-delay:0.354s">
-            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#251d13"/>
-            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#1b150e"/>
-            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#2f2518"/>
+            <path d="M -12.24 -33 L 0 -27.42 L 0 5.58 L -12.24 0 Z" fill="#a0600e"/>
+            <path d="M 0 -27.42 L 12.24 -33 L 12.24 0 L 0 5.58 Z" fill="#6c4109"/>
+            <path d="M 0 -38.58 L 12.24 -33 L 0 -27.42 L -12.24 -33 Z" fill="#e68a14"/>
           </g>
         </g>
       
         <g transform="translate(340.8, 258.6)">
           <g class="bldg" style="animation-delay:0.286s">
-            <path d="M -12.24 -43 L 0 -37.42 L 0 5.58 L -12.24 0 Z" fill="#ae5c0f"/>
-            <path d="M 0 -37.42 L 12.24 -43 L 12.24 0 L 0 5.58 Z" fill="#753e0a"/>
-            <path d="M 0 -48.58 L 12.24 -43 L 0 -37.42 L -12.24 -43 Z" fill="#ec8422"/>
+            <path d="M -12.24 -37 L 0 -31.42 L 0 5.58 L -12.24 0 Z" fill="#a4570e"/>
+            <path d="M 0 -31.42 L 12.24 -37 L 12.24 0 L 0 5.58 Z" fill="#713b0a"/>
+            <path d="M 0 -42.58 L 12.24 -37 L 0 -31.42 L -12.24 -37 Z" fill="#eb7f19"/>
           </g>
         </g>
       
         <g transform="translate(327.2, 264.8)">
           <g class="bldg" style="animation-delay:0.301s">
-            <path d="M -12.24 -40 L 0 -34.42 L 0 5.58 L -12.24 0 Z" fill="#a9590f"/>
-            <path d="M 0 -34.42 L 12.24 -40 L 12.24 0 L 0 5.58 Z" fill="#753e0a"/>
-            <path d="M 0 -45.58 L 12.24 -40 L 0 -34.42 L -12.24 -40 Z" fill="#eb811e"/>
+            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#251c13"/>
+            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#1b140e"/>
+            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#2f2318"/>
           </g>
         </g>
       
         <g transform="translate(313.6, 271.0)">
           <g class="bldg" style="animation-delay:0.316s">
-            <path d="M -12.24 -68 L 0 -62.42 L 0 5.58 L -12.24 0 Z" fill="#ca6b12"/>
-            <path d="M 0 -62.42 L 12.24 -68 L 12.24 0 L 0 5.58 Z" fill="#8d4a0c"/>
-            <path d="M 0 -73.58 L 12.24 -68 L 0 -62.42 L -12.24 -68 Z" fill="#ef9643"/>
+            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#251c13"/>
+            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#1b140e"/>
+            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#2f2318"/>
           </g>
         </g>
       
@@ -914,25 +914,25 @@
       
         <g transform="translate(272.8, 289.6)">
           <g class="bldg" style="animation-delay:0.361s">
-            <path d="M -12.24 -33 L 0 -27.42 L 0 5.58 L -12.24 0 Z" fill="#a0540e"/>
-            <path d="M 0 -27.42 L 12.24 -33 L 12.24 0 L 0 5.58 Z" fill="#6c3909"/>
-            <path d="M 0 -38.58 L 12.24 -33 L 0 -27.42 L -12.24 -33 Z" fill="#e67914"/>
+            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#251c13"/>
+            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#1b140e"/>
+            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#2f2318"/>
           </g>
         </g>
       
         <g transform="translate(259.2, 295.8)">
           <g class="bldg" style="animation-delay:0.376s">
-            <path d="M -12.24 -33 L 0 -27.42 L 0 5.58 L -12.24 0 Z" fill="#a0540e"/>
-            <path d="M 0 -27.42 L 12.24 -33 L 12.24 0 L 0 5.58 Z" fill="#6c3909"/>
-            <path d="M 0 -38.58 L 12.24 -33 L 0 -27.42 L -12.24 -33 Z" fill="#e67914"/>
+            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#251c13"/>
+            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#1b140e"/>
+            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#2f2318"/>
           </g>
         </g>
       
         <g transform="translate(354.4, 264.8)">
           <g class="bldg" style="animation-delay:0.308s">
-            <path d="M -12.24 -37 L 0 -31.42 L 0 5.58 L -12.24 0 Z" fill="#a44b0e"/>
-            <path d="M 0 -31.42 L 12.24 -37 L 12.24 0 L 0 5.58 Z" fill="#71330a"/>
-            <path d="M 0 -42.58 L 12.24 -37 L 0 -31.42 L -12.24 -37 Z" fill="#eb6e19"/>
+            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#251a13"/>
+            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#1b130e"/>
+            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#2f2118"/>
           </g>
         </g>
       
@@ -954,9 +954,9 @@
       
         <g transform="translate(313.6, 283.4)">
           <g class="bldg" style="animation-delay:0.353s">
-            <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#9b460d"/>
-            <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#672f09"/>
-            <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#e16614"/>
+            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#251a13"/>
+            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#1b130e"/>
+            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#2f2118"/>
           </g>
         </g>
       
@@ -1114,9 +1114,9 @@
       
         <g transform="translate(368.0, 295.8)">
           <g class="bldg" style="animation-delay:0.404s">
-            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#251613"/>
-            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#1b100e"/>
-            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#2f1c18"/>
+            <path d="M -12.24 -40 L 0 -34.42 L 0 5.58 L -12.24 0 Z" fill="#a9270f"/>
+            <path d="M 0 -34.42 L 12.24 -40 L 12.24 0 L 0 5.58 Z" fill="#751b0a"/>
+            <path d="M 0 -45.58 L 12.24 -40 L 0 -34.42 L -12.24 -40 Z" fill="#eb3f1e"/>
           </g>
         </g>
       
@@ -1154,9 +1154,9 @@
       
         <g transform="translate(408.8, 289.6)">
           <g class="bldg" style="animation-delay:0.396s">
-            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#251513"/>
-            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#1b0f0e"/>
-            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#2f1a18"/>
+            <path d="M -12.24 -33 L 0 -27.42 L 0 5.58 L -12.24 0 Z" fill="#a0190e"/>
+            <path d="M 0 -27.42 L 12.24 -33 L 12.24 0 L 0 5.58 Z" fill="#6c1109"/>
+            <path d="M 0 -38.58 L 12.24 -33 L 0 -27.42 L -12.24 -33 Z" fill="#e62514"/>
           </g>
         </g>
       
@@ -1170,9 +1170,9 @@
       
         <g transform="translate(381.6, 302.0)">
           <g class="bldg" style="animation-delay:0.426s">
-            <path d="M -12.24 -40 L 0 -34.42 L 0 5.58 L -12.24 0 Z" fill="#a91b0f"/>
-            <path d="M 0 -34.42 L 12.24 -40 L 12.24 0 L 0 5.58 Z" fill="#75130a"/>
-            <path d="M 0 -45.58 L 12.24 -40 L 0 -34.42 L -12.24 -40 Z" fill="#eb2e1e"/>
+            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#251513"/>
+            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#1b0f0e"/>
+            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#2f1a18"/>
           </g>
         </g>
       
@@ -1210,9 +1210,9 @@
       
         <g transform="translate(422.4, 295.8)">
           <g class="bldg" style="animation-delay:0.418s">
-            <path d="M -12.24 -33 L 0 -27.42 L 0 5.58 L -12.24 0 Z" fill="#a00e0e"/>
-            <path d="M 0 -27.42 L 12.24 -33 L 12.24 0 L 0 5.58 Z" fill="#6c090a"/>
-            <path d="M 0 -38.58 L 12.24 -33 L 0 -27.42 L -12.24 -33 Z" fill="#e61414"/>
+            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#251313"/>
+            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#1b0e0e"/>
+            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#2f1818"/>
           </g>
         </g>
       
@@ -1402,9 +1402,9 @@
       
         <g transform="translate(422.4, 333.0)">
           <g class="bldg" style="animation-delay:0.529s">
-            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#251317"/>
-            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#1b0e11"/>
-            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#2f181e"/>
+            <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#9b0d30"/>
+            <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#670920"/>
+            <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#e11446"/>
           </g>
         </g>
       
@@ -1426,9 +1426,9 @@
       
         <g transform="translate(381.6, 351.6)">
           <g class="bldg" style="animation-delay:0.574s">
-            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#251317"/>
-            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#1b0e11"/>
-            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#2f181e"/>
+            <path d="M -12.24 -40 L 0 -34.42 L 0 5.58 L -12.24 0 Z" fill="#a90f34"/>
+            <path d="M 0 -34.42 L 12.24 -40 L 12.24 0 L 0 5.58 Z" fill="#750a24"/>
+            <path d="M 0 -45.58 L 12.24 -40 L 0 -34.42 L -12.24 -40 Z" fill="#eb1e50"/>
           </g>
         </g>
       
@@ -1458,9 +1458,9 @@
       
         <g transform="translate(436.0, 339.2)">
           <g class="bldg" style="animation-delay:0.551s">
-            <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#9b0d3b"/>
-            <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#670928"/>
-            <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#e11456"/>
+            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#251319"/>
+            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#1b0e12"/>
+            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#2f1820"/>
           </g>
         </g>
       
@@ -1482,9 +1482,9 @@
       
         <g transform="translate(395.2, 357.8)">
           <g class="bldg" style="animation-delay:0.596s">
-            <path d="M -12.24 -40 L 0 -34.42 L 0 5.58 L -12.24 0 Z" fill="#a90f41"/>
-            <path d="M 0 -34.42 L 12.24 -40 L 12.24 0 L 0 5.58 Z" fill="#750a2d"/>
-            <path d="M 0 -45.58 L 12.24 -40 L 0 -34.42 L -12.24 -40 Z" fill="#eb1e60"/>
+            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#251319"/>
+            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#1b0e12"/>
+            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#2f1820"/>
           </g>
         </g>
       
@@ -1514,9 +1514,9 @@
       
         <g transform="translate(449.6, 345.4)">
           <g class="bldg" style="animation-delay:0.573s">
-            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#25131a"/>
-            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#1b0e13"/>
-            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#2f1822"/>
+            <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#9b0d47"/>
+            <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#67092f"/>
+            <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#e11467"/>
           </g>
         </g>
       
@@ -1530,9 +1530,9 @@
       
         <g transform="translate(422.4, 357.8)">
           <g class="bldg" style="animation-delay:0.603s">
-            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#25131a"/>
-            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#1b0e13"/>
-            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#2f1822"/>
+            <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#9b0d47"/>
+            <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#67092f"/>
+            <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#e11467"/>
           </g>
         </g>
       
@@ -1570,9 +1570,9 @@
       
         <g transform="translate(463.2, 351.6)">
           <g class="bldg" style="animation-delay:0.595s">
-            <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#9b0d52"/>
-            <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#670937"/>
-            <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#e11478"/>
+            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#25131c"/>
+            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#1b0e14"/>
+            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#2f1823"/>
           </g>
         </g>
       
@@ -1586,9 +1586,9 @@
       
         <g transform="translate(436.0, 364.0)">
           <g class="bldg" style="animation-delay:0.625s">
-            <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#9b0d52"/>
-            <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#670937"/>
-            <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#e11478"/>
+            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#25131c"/>
+            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#1b0e14"/>
+            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#2f1823"/>
           </g>
         </g>
       
@@ -1642,9 +1642,9 @@
       
         <g transform="translate(449.6, 370.2)">
           <g class="bldg" style="animation-delay:0.647s">
-            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#25131d"/>
-            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#1b0e15"/>
-            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#2f1825"/>
+            <path d="M -12.24 -40 L 0 -34.42 L 0 5.58 L -12.24 0 Z" fill="#a90f66"/>
+            <path d="M 0 -34.42 L 12.24 -40 L 12.24 0 L 0 5.58 Z" fill="#750a47"/>
+            <path d="M 0 -45.58 L 12.24 -40 L 0 -34.42 L -12.24 -40 Z" fill="#eb1e92"/>
           </g>
         </g>
       
@@ -1698,9 +1698,9 @@
       
         <g transform="translate(463.2, 376.4)">
           <g class="bldg" style="animation-delay:0.669s">
-            <path d="M -12.24 -40 L 0 -34.42 L 0 5.58 L -12.24 0 Z" fill="#a90f73"/>
-            <path d="M 0 -34.42 L 12.24 -40 L 12.24 0 L 0 5.58 Z" fill="#750a50"/>
-            <path d="M 0 -45.58 L 12.24 -40 L 0 -34.42 L -12.24 -40 Z" fill="#eb1ea3"/>
+            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#25131f"/>
+            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#1b0e16"/>
+            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#2f1827"/>
           </g>
         </g>
       
@@ -1730,9 +1730,9 @@
       
         <g transform="translate(517.6, 364.0)">
           <g class="bldg" style="animation-delay:0.646s">
-            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#251320"/>
-            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#1b0e17"/>
-            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#2f1829"/>
+            <path d="M -12.24 -43 L 0 -37.42 L 0 5.58 L -12.24 0 Z" fill="#ae0f83"/>
+            <path d="M 0 -37.42 L 12.24 -43 L 12.24 0 L 0 5.58 Z" fill="#750a58"/>
+            <path d="M 0 -48.58 L 12.24 -43 L 0 -37.42 L -12.24 -43 Z" fill="#ec22b5"/>
           </g>
         </g>
       
@@ -1786,9 +1786,9 @@
       
         <g transform="translate(531.2, 370.2)">
           <g class="bldg" style="animation-delay:0.668s">
-            <path d="M -12.24 -43 L 0 -37.42 L 0 5.58 L -12.24 0 Z" fill="#ae0f8f"/>
-            <path d="M 0 -37.42 L 12.24 -43 L 12.24 0 L 0 5.58 Z" fill="#750a61"/>
-            <path d="M 0 -48.58 L 12.24 -43 L 0 -37.42 L -12.24 -43 Z" fill="#ec22c5"/>
+            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#251322"/>
+            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#1b0e18"/>
+            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#2f182b"/>
           </g>
         </g>
       
@@ -1906,9 +1906,9 @@
       
         <g transform="translate(544.8, 388.8)">
           <g class="bldg" style="animation-delay:0.727s">
-            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#251324"/>
-            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#1b0e1b"/>
-            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#2f182e"/>
+            <path d="M -12.24 -49 L 0 -43.42 L 0 5.58 L -12.24 0 Z" fill="#b210ad"/>
+            <path d="M 0 -43.42 L 12.24 -49 L 12.24 0 L 0 5.58 Z" fill="#7a0b77"/>
+            <path d="M 0 -54.58 L 12.24 -49 L 0 -43.42 L -12.24 -49 Z" fill="#ec27e6"/>
           </g>
         </g>
       
@@ -1962,9 +1962,9 @@
       
         <g transform="translate(558.4, 395.0)">
           <g class="bldg" style="animation-delay:0.749s">
-            <path d="M -12.24 -49 L 0 -43.42 L 0 5.58 L -12.24 0 Z" fill="#aa10b2"/>
-            <path d="M 0 -43.42 L 12.24 -49 L 12.24 0 L 0 5.58 Z" fill="#740b7a"/>
-            <path d="M 0 -54.58 L 12.24 -49 L 0 -43.42 L -12.24 -49 Z" fill="#e227ec"/>
+            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#241325"/>
+            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#1a0e1b"/>
+            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#2e182f"/>
           </g>
         </g>
       
@@ -2058,9 +2058,9 @@
       
         <g transform="translate(612.8, 395.0)">
           <g class="bldg" style="animation-delay:0.763s">
-            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#211325"/>
-            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#180e1b"/>
-            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#2a182f"/>
+            <path d="M -12.24 -40 L 0 -34.42 L 0 5.58 L -12.24 0 Z" fill="#880fa9"/>
+            <path d="M 0 -34.42 L 12.24 -40 L 12.24 0 L 0 5.58 Z" fill="#5f0a75"/>
+            <path d="M 0 -45.58 L 12.24 -40 L 0 -34.42 L -12.24 -40 Z" fill="#c01eeb"/>
           </g>
         </g>
       
@@ -2090,9 +2090,9 @@
       
         <g transform="translate(558.4, 419.8)">
           <g class="bldg" style="animation-delay:0.823s">
-            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#211325"/>
-            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#180e1b"/>
-            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#2a182f"/>
+            <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#7d0d9b"/>
+            <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#530967"/>
+            <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#b514e1"/>
           </g>
         </g>
       
@@ -2114,25 +2114,25 @@
       
         <g transform="translate(626.4, 401.2)">
           <g class="bldg" style="animation-delay:0.785s">
-            <path d="M -12.24 -40 L 0 -34.42 L 0 5.58 L -12.24 0 Z" fill="#7c0fa9"/>
-            <path d="M 0 -34.42 L 12.24 -40 L 12.24 0 L 0 5.58 Z" fill="#560a75"/>
-            <path d="M 0 -45.58 L 12.24 -40 L 0 -34.42 L -12.24 -40 Z" fill="#af1eeb"/>
+            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#201325"/>
+            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#170e1b"/>
+            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#28182f"/>
           </g>
         </g>
       
         <g transform="translate(612.8, 407.4)">
           <g class="bldg" style="animation-delay:0.800s">
-            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#201325"/>
-            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#170e1b"/>
-            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#28182f"/>
+            <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#710d9b"/>
+            <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#4c0967"/>
+            <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#a514e1"/>
           </g>
         </g>
       
         <g transform="translate(599.2, 413.6)">
           <g class="bldg" style="animation-delay:0.815s">
-            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#201325"/>
-            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#170e1b"/>
-            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#28182f"/>
+            <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#710d9b"/>
+            <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#4c0967"/>
+            <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#a514e1"/>
           </g>
         </g>
       
@@ -2146,17 +2146,17 @@
       
         <g transform="translate(572.0, 426.0)">
           <g class="bldg" style="animation-delay:0.845s">
-            <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#710d9b"/>
-            <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#4c0967"/>
-            <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#a514e1"/>
+            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#201325"/>
+            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#170e1b"/>
+            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#28182f"/>
           </g>
         </g>
       
         <g transform="translate(558.4, 432.2)">
           <g class="bldg" style="animation-delay:0.860s">
-            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#201325"/>
-            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#170e1b"/>
-            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#28182f"/>
+            <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#710d9b"/>
+            <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#4c0967"/>
+            <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#a514e1"/>
           </g>
         </g>
       
@@ -2186,9 +2186,9 @@
       
         <g transform="translate(612.8, 419.8)">
           <g class="bldg" style="animation-delay:0.837s">
-            <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#660d9b"/>
-            <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#440967"/>
-            <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#9414e1"/>
+            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#1e1325"/>
+            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#160e1b"/>
+            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#27182f"/>
           </g>
         </g>
       
@@ -2210,9 +2210,9 @@
       
         <g transform="translate(572.0, 438.4)">
           <g class="bldg" style="animation-delay:0.882s">
-            <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#660d9b"/>
-            <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#440967"/>
-            <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#9414e1"/>
+            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#1e1325"/>
+            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#160e1b"/>
+            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#27182f"/>
           </g>
         </g>
       
@@ -2234,9 +2234,9 @@
       
         <g transform="translate(640.0, 419.8)">
           <g class="bldg" style="animation-delay:0.844s">
-            <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#5a0d9b"/>
-            <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#3c0967"/>
-            <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#8414e1"/>
+            <path d="M -12.24 -33 L 0 -27.42 L 0 5.58 L -12.24 0 Z" fill="#5d0ea0"/>
+            <path d="M 0 -27.42 L 12.24 -33 L 12.24 0 L 0 5.58 Z" fill="#3f096c"/>
+            <path d="M 0 -38.58 L 12.24 -33 L 0 -27.42 L -12.24 -33 Z" fill="#8614e6"/>
           </g>
         </g>
       
@@ -2258,9 +2258,9 @@
       
         <g transform="translate(599.2, 438.4)">
           <g class="bldg" style="animation-delay:0.889s">
-            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#1d1325"/>
-            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#150e1b"/>
-            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#25182f"/>
+            <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#5a0d9b"/>
+            <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#3c0967"/>
+            <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#8414e1"/>
           </g>
         </g>
       
@@ -2282,17 +2282,17 @@
       
         <g transform="translate(667.2, 419.8)">
           <g class="bldg" style="animation-delay:0.851s">
-            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#1b1325"/>
-            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#140e1b"/>
-            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#23182f"/>
+            <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#4f0d9b"/>
+            <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#350967"/>
+            <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#7314e1"/>
           </g>
         </g>
       
         <g transform="translate(653.6, 426.0)">
           <g class="bldg" style="animation-delay:0.866s">
-            <path d="M -12.24 -33 L 0 -27.42 L 0 5.58 L -12.24 0 Z" fill="#510ea0"/>
-            <path d="M 0 -27.42 L 12.24 -33 L 12.24 0 L 0 5.58 Z" fill="#37096c"/>
-            <path d="M 0 -38.58 L 12.24 -33 L 0 -27.42 L -12.24 -33 Z" fill="#7514e6"/>
+            <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#4f0d9b"/>
+            <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#350967"/>
+            <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#7314e1"/>
           </g>
         </g>
       
@@ -2306,17 +2306,17 @@
       
         <g transform="translate(626.4, 438.4)">
           <g class="bldg" style="animation-delay:0.896s">
-            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#1b1325"/>
-            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#140e1b"/>
-            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#23182f"/>
+            <path d="M -12.24 -33 L 0 -27.42 L 0 5.58 L -12.24 0 Z" fill="#510ea0"/>
+            <path d="M 0 -27.42 L 12.24 -33 L 12.24 0 L 0 5.58 Z" fill="#37096c"/>
+            <path d="M 0 -38.58 L 12.24 -33 L 0 -27.42 L -12.24 -33 Z" fill="#7514e6"/>
           </g>
         </g>
       
         <g transform="translate(612.8, 444.6)">
           <g class="bldg" style="animation-delay:0.911s">
-            <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#4f0d9b"/>
-            <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#350967"/>
-            <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#7314e1"/>
+            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#1b1325"/>
+            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#140e1b"/>
+            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#23182f"/>
           </g>
         </g>
       
@@ -2362,9 +2362,9 @@
       
         <g transform="translate(640.0, 444.6)">
           <g class="bldg" style="animation-delay:0.918s">
-            <path d="M -12.24 -33 L 0 -27.42 L 0 5.58 L -12.24 0 Z" fill="#460ea0"/>
-            <path d="M 0 -27.42 L 12.24 -33 L 12.24 0 L 0 5.58 Z" fill="#2f096c"/>
-            <path d="M 0 -38.58 L 12.24 -33 L 0 -27.42 L -12.24 -33 Z" fill="#6414e6"/>
+            <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#440d9b"/>
+            <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#2d0967"/>
+            <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#6214e1"/>
           </g>
         </g>
       
@@ -2386,41 +2386,41 @@
       
         <g transform="translate(708.0, 426.0)">
           <g class="bldg" style="animation-delay:0.880s">
-            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#191325"/>
-            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#120e1b"/>
-            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#1f182f"/>
+            <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#380d9b"/>
+            <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#250967"/>
+            <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#5214e1"/>
           </g>
         </g>
       
         <g transform="translate(694.4, 432.2)">
           <g class="bldg" style="animation-delay:0.895s">
-            <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#380d9b"/>
-            <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#250967"/>
-            <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#5214e1"/>
-          </g>
-        </g>
-      
-        <g transform="translate(680.8, 438.4)">
-          <g class="bldg" style="animation-delay:0.910s">
-            <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#380d9b"/>
-            <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#250967"/>
-            <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#5214e1"/>
-          </g>
-        </g>
-      
-        <g transform="translate(667.2, 444.6)">
-          <g class="bldg" style="animation-delay:0.925s">
             <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#191325"/>
             <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#120e1b"/>
             <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#1f182f"/>
           </g>
         </g>
       
-        <g transform="translate(653.6, 450.8)">
-          <g class="bldg" style="animation-delay:0.940s">
+        <g transform="translate(680.8, 438.4)">
+          <g class="bldg" style="animation-delay:0.910s">
+            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#191325"/>
+            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#120e1b"/>
+            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#1f182f"/>
+          </g>
+        </g>
+      
+        <g transform="translate(667.2, 444.6)">
+          <g class="bldg" style="animation-delay:0.925s">
             <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#380d9b"/>
             <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#250967"/>
             <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#5214e1"/>
+          </g>
+        </g>
+      
+        <g transform="translate(653.6, 450.8)">
+          <g class="bldg" style="animation-delay:0.940s">
+            <path d="M -12.24 -33 L 0 -27.42 L 0 5.58 L -12.24 0 Z" fill="#3a0ea0"/>
+            <path d="M 0 -27.42 L 12.24 -33 L 12.24 0 L 0 5.58 Z" fill="#27096c"/>
+            <path d="M 0 -38.58 L 12.24 -33 L 0 -27.42 L -12.24 -33 Z" fill="#5414e6"/>
           </g>
         </g>
       
@@ -2442,9 +2442,9 @@
       
         <g transform="translate(721.6, 432.2)">
           <g class="bldg" style="animation-delay:0.902s">
-            <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#2d0d9b"/>
-            <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#1e0967"/>
-            <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#4114e1"/>
+            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#171325"/>
+            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#110e1b"/>
+            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#1d182f"/>
           </g>
         </g>
       
@@ -2466,17 +2466,17 @@
       
         <g transform="translate(680.8, 450.8)">
           <g class="bldg" style="animation-delay:0.947s">
-            <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#2d0d9b"/>
-            <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#1e0967"/>
-            <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#4114e1"/>
+            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#171325"/>
+            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#110e1b"/>
+            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#1d182f"/>
           </g>
         </g>
       
         <g transform="translate(667.2, 457.0)">
           <g class="bldg" style="animation-delay:0.962s">
-            <path d="M -12.24 -33 L 0 -27.42 L 0 5.58 L -12.24 0 Z" fill="#2e0ea0"/>
-            <path d="M 0 -27.42 L 12.24 -33 L 12.24 0 L 0 5.58 Z" fill="#1f096c"/>
-            <path d="M 0 -38.58 L 12.24 -33 L 0 -27.42 L -12.24 -33 Z" fill="#4314e6"/>
+            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#171325"/>
+            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#110e1b"/>
+            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#1d182f"/>
           </g>
         </g>
       
@@ -2834,25 +2834,25 @@
       
         <g transform="translate(816.8, 475.6)">
           <g class="bldg" style="animation-delay:1.056s">
-            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#131925"/>
-            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#0e121b"/>
-            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#18202f"/>
+            <path d="M -12.24 -43 L 0 -37.42 L 0 5.58 L -12.24 0 Z" fill="#0f46ae"/>
+            <path d="M 0 -37.42 L 12.24 -43 L 12.24 0 L 0 5.58 Z" fill="#0a2f75"/>
+            <path d="M 0 -48.58 L 12.24 -43 L 0 -37.42 L -12.24 -43 Z" fill="#2268ec"/>
           </g>
         </g>
       
         <g transform="translate(803.2, 481.8)">
           <g class="bldg" style="animation-delay:1.071s">
-            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#131925"/>
-            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#0e121b"/>
-            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#18202f"/>
+            <path d="M -12.24 -53 L 0 -47.42 L 0 5.58 L -12.24 0 Z" fill="#1049b7"/>
+            <path d="M 0 -47.42 L 12.24 -53 L 12.24 0 L 0 5.58 Z" fill="#0b337f"/>
+            <path d="M 0 -58.58 L 12.24 -53 L 0 -47.42 L -12.24 -53 Z" fill="#3171ed"/>
           </g>
         </g>
       
         <g transform="translate(789.6, 488.0)">
           <g class="bldg" style="animation-delay:1.086s">
-            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#131925"/>
-            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#0e121b"/>
-            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#18202f"/>
+            <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#0d3e9b"/>
+            <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#092967"/>
+            <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#145ae1"/>
           </g>
         </g>
       
@@ -2890,25 +2890,25 @@
       
         <g transform="translate(830.4, 481.8)">
           <g class="bldg" style="animation-delay:1.078s">
-            <path d="M -12.24 -43 L 0 -37.42 L 0 5.58 L -12.24 0 Z" fill="#0f52ae"/>
-            <path d="M 0 -37.42 L 12.24 -43 L 12.24 0 L 0 5.58 Z" fill="#0a3875"/>
-            <path d="M 0 -48.58 L 12.24 -43 L 0 -37.42 L -12.24 -43 Z" fill="#2278ec"/>
+            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#131b25"/>
+            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#0e131b"/>
+            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#18222f"/>
           </g>
         </g>
       
         <g transform="translate(816.8, 488.0)">
           <g class="bldg" style="animation-delay:1.093s">
-            <path d="M -12.24 -53 L 0 -47.42 L 0 5.58 L -12.24 0 Z" fill="#1057b7"/>
-            <path d="M 0 -47.42 L 12.24 -53 L 12.24 0 L 0 5.58 Z" fill="#0b3c7f"/>
-            <path d="M 0 -58.58 L 12.24 -53 L 0 -47.42 L -12.24 -53 Z" fill="#3181ed"/>
+            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#131b25"/>
+            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#0e131b"/>
+            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#18222f"/>
           </g>
         </g>
       
         <g transform="translate(803.2, 494.2)">
           <g class="bldg" style="animation-delay:1.108s">
-            <path d="M -12.24 -27 L 0 -21.42 L 0 5.58 L -12.24 0 Z" fill="#0d499b"/>
-            <path d="M 0 -21.42 L 12.24 -27 L 12.24 0 L 0 5.58 Z" fill="#093167"/>
-            <path d="M 0 -32.58 L 12.24 -27 L 0 -21.42 L -12.24 -27 Z" fill="#146be1"/>
+            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#131b25"/>
+            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#0e131b"/>
+            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#18222f"/>
           </g>
         </g>
       
@@ -3042,9 +3042,9 @@
       
         <g transform="translate(789.6, 525.2)">
           <g class="bldg" style="animation-delay:1.197s">
-            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#131e25"/>
-            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#0e161b"/>
-            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#18262f"/>
+            <path d="M -12.24 -53 L 0 -47.42 L 0 5.58 L -12.24 0 Z" fill="#1072b7"/>
+            <path d="M 0 -47.42 L 12.24 -53 L 12.24 0 L 0 5.58 Z" fill="#0b4f7f"/>
+            <path d="M 0 -58.58 L 12.24 -53 L 0 -47.42 L -12.24 -53 Z" fill="#319fed"/>
           </g>
         </g>
       
@@ -3058,54 +3058,6 @@
       
         <g transform="translate(871.2, 500.4)">
           <g class="bldg" style="animation-delay:1.144s">
-            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#131f25"/>
-            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#0e171b"/>
-            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#18282f"/>
-          </g>
-        </g>
-      
-        <g transform="translate(857.6, 506.6)">
-          <g class="bldg" style="animation-delay:1.159s">
-            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#131f25"/>
-            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#0e171b"/>
-            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#18282f"/>
-          </g>
-        </g>
-      
-        <g transform="translate(844.0, 512.8)">
-          <g class="bldg" style="animation-delay:1.174s">
-            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#131f25"/>
-            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#0e171b"/>
-            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#18282f"/>
-          </g>
-        </g>
-      
-        <g transform="translate(830.4, 519.0)">
-          <g class="bldg" style="animation-delay:1.189s">
-            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#131f25"/>
-            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#0e171b"/>
-            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#18282f"/>
-          </g>
-        </g>
-      
-        <g transform="translate(816.8, 525.2)">
-          <g class="bldg" style="animation-delay:1.204s">
-            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#131f25"/>
-            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#0e171b"/>
-            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#18282f"/>
-          </g>
-        </g>
-      
-        <g transform="translate(803.2, 531.4)">
-          <g class="bldg" style="animation-delay:1.219s">
-            <path d="M -12.24 -53 L 0 -47.42 L 0 5.58 L -12.24 0 Z" fill="#107fb7"/>
-            <path d="M 0 -47.42 L 12.24 -53 L 12.24 0 L 0 5.58 Z" fill="#0b587f"/>
-            <path d="M 0 -58.58 L 12.24 -53 L 0 -47.42 L -12.24 -53 Z" fill="#31aeed"/>
-          </g>
-        </g>
-      
-        <g transform="translate(789.6, 537.6)">
-          <g class="bldg" style="animation-delay:1.234s">
             <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#131f25"/>
             <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#0e171b"/>
             <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#18282f"/>
