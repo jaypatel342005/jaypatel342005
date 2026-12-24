@@ -3088,6 +3088,14 @@
           </g>
         </g>
       
+        <g transform="translate(816.8, 525.2)">
+          <g class="bldg" style="animation-delay:1.204s">
+            <path d="M -12.24 -3 L 0 2.58 L 0 5.58 L -12.24 0 Z" fill="#131f25"/>
+            <path d="M 0 2.58 L 12.24 -3 L 12.24 0 L 0 5.58 Z" fill="#0e171b"/>
+            <path d="M 0 -8.58 L 12.24 -3 L 0 2.58 L -12.24 -3 Z" fill="#18282f"/>
+          </g>
+        </g>
+      
     
         <g class="hud-in" style="animation-delay:0.20s" transform="translate(944, 126)">
           <rect width="290" height="44" rx="10" fill="#0F172A" fill-opacity="0.74" stroke="#94A3B8" stroke-opacity="0.16"/>
