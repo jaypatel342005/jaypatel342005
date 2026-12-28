@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="profile/cards/hero.svg" width="100%" alt="Jay Patel — AI/ML Engineer / Full-Stack Developer / GenAI & Computer Vision. Animated black hole accretion disk drawn from the last 12 months of daily GitHub contributions.">
+  <img src="profile/cards/hero.svg" width="100%" alt="Jay Patel — AI/ML Engineer / Full-Stack Developer / GenAI & CV. Animated black hole accretion disk drawn from the last 12 months of daily GitHub contributions.">
 </p>
 
 <p align="center">
-  <img src="profile/cards/about.svg" width="100%" alt="Aspiring AI/ML Engineer and Full-Stack Developer with hands-on experience across Machine Learning, Deep Learning, Computer Vision, and Generative AI. Proficient in Python, MERN Stack, Next.js, and RESTful APIs — building scalable AI-powered apps from model training to cloud deployment. B.Tech CSE at Darshan University, Rajkot (8.8 CPI) — passionate about solving real-world problems through clean code.">
+  <img src="profile/cards/about.svg" width="100%" alt="Aspiring AI/ML Engineer and Full-Stack Developer with hands-on experience in Machine Learning, Deep Learning, Computer Vision, and Generative AI. Proficient in Python, MERN Stack, Next.js, and RESTful APIs — shipping scalable AI-powered apps from model training to cloud deployment.">
 </p>
 
 <p align="center">
@@ -18,10 +18,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/jaypatel342005/Brain-Tumors-CNN"><img src="profile/cards/project-1.svg" width="49%" alt="Brain-Tumors-CNN: NeuralScan.AI — Deep learning MRI classifier across 7,000+ scans with ~98% accuracy using EfficientNet-V2-S."></a>
-  <a href="https://github.com/jaypatel342005/Cardiovascular-Disease-Predictor"><img src="profile/cards/project-2.svg" width="49%" alt="Cardiovascular-Disease-Predictor: CardioAI — End-to-end ML pipeline predicting heart disease risk across 68.6k records with Flask + Next.js."></a>
-  <a href="https://github.com/jaypatel342005/Expense-Manager"><img src="profile/cards/project-3.svg" width="49%" alt="Expense-Manager: ExpenXO — Full-stack TypeScript React & Node.js expense tracker with categorization and finance analytics."></a>
-  <a href="https://github.com/jaypatel342005/Hospital-Management-System"><img src="profile/cards/project-4.svg" width="49%" alt="Hospital-Management-System: MediSoft — ASP.NET MVC healthcare portal with patient/doctor scheduling, billing, and Azure deployment."></a>
+  <a href="https://github.com/jaypatel342005/Brain-Tumors-CNN"><img src="profile/cards/project-1.svg" width="49%" alt="Brain-Tumors-CNN: NeuralScan.AI — Deep learning MRI classifier across 7,000+ scans using EfficientNet-V2-S."></a>
+  <a href="https://github.com/jaypatel342005/Cardiovascular-Disease-Predictor"><img src="profile/cards/project-2.svg" width="49%" alt="Cardiovascular-Disease-Predictor: CardioAI — End-to-end ML risk predictor trained on 68.6k records with Flask + Next.js UI."></a>
+  <a href="https://github.com/jaypatel342005/Expense-Manager"><img src="profile/cards/project-3.svg" width="49%" alt="Expense-Manager: ExpenXO — Full-stack TypeScript React & Node.js expense tracker with finance analytics."></a>
+  <a href="https://github.com/jaypatel342005/Hospital-Management-System"><img src="profile/cards/project-4.svg" width="49%" alt="Hospital-Management-System: MediSoft — ASP.NET MVC healthcare portal with scheduling, billing & Azure deployment."></a>
 </p>
 
 <p align="center">

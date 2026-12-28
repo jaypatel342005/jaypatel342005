@@ -247,50 +247,64 @@ function buildBlackHoleMarkup({ cx, cy, calendar, isSample, tracker }) {
     <g>
       ${stars}
       <!-- Soft multi-color accretion corona -->
-      <circle cx="${cx}" cy="${cy}" r="168" fill="url(#bh-halo)"/>
+      <circle cx="${cx}" cy="${cy}" r="176" fill="url(#bh-halo)"/>
+
+      <!-- Subtle polar relativistic micro-jets -->
+      <g transform="translate(${cx}, ${cy}) rotate(-13)">
+        <polygon points="-14,-54 14,-54 3,-156 -3,-156" fill="url(#bh-lens-top)" opacity="0.16"/>
+        <polygon points="-12,54 12,54 2.5,142 -2.5,142" fill="url(#bh-lens-bot)" opacity="0.12"/>
+      </g>
 
       <!-- Gravitational lensing arcs (back side bent over top and under bottom of event horizon) -->
       <g transform="translate(${cx}, ${cy}) rotate(-13)">
-        <path d="M -92 6 A 92 78 0 0 1 92 6" stroke="url(#bh-lens-top)" stroke-width="11" stroke-linecap="round" opacity="0.22"/>
-        <path d="M -86 4 A 86 72 0 0 1 86 4" stroke="url(#bh-lens-top)" stroke-width="4.5" stroke-linecap="round" opacity="0.82"/>
-        <path d="M -80 2 A 80 66 0 0 1 80 2" stroke="#FEF9C3" stroke-width="1.4" stroke-linecap="round" opacity="0.88"/>
+        <path d="M -94 6 A 94 80 0 0 1 94 6" stroke="url(#bh-lens-top)" stroke-width="12" stroke-linecap="round" opacity="0.24"/>
+        <path d="M -86 4 A 86 72 0 0 1 86 4" stroke="url(#bh-lens-top)" stroke-width="4.5" stroke-linecap="round" opacity="0.86"/>
+        <path d="M -80 2 A 80 66 0 0 1 80 2" stroke="#FEF9C3" stroke-width="1.5" stroke-linecap="round" opacity="0.92"/>
 
-        <path d="M -86 -4 A 86 64 0 0 0 86 -4" stroke="url(#bh-lens-bot)" stroke-width="8" stroke-linecap="round" opacity="0.2"/>
-        <path d="M -82 -2 A 82 60 0 0 0 82 -2" stroke="url(#bh-lens-bot)" stroke-width="3.2" stroke-linecap="round" opacity="0.72"/>
+        <path d="M -88 -4 A 88 66 0 0 0 88 -4" stroke="url(#bh-lens-bot)" stroke-width="9" stroke-linecap="round" opacity="0.22"/>
+        <path d="M -82 -2 A 82 60 0 0 0 82 -2" stroke="url(#bh-lens-bot)" stroke-width="3.2" stroke-linecap="round" opacity="0.78"/>
       </g>
 
       <!-- Back half of tilted Keplerian accretion disk (passes behind event horizon) -->
       <g transform="translate(${cx}, ${cy}) rotate(-13) scale(1, 0.30)">
         <g clip-path="url(#bh-back-clip)">
-          <ellipse cx="0" cy="0" rx="188" ry="188" stroke="#6366F1" stroke-opacity="0.16" stroke-width="1.5"/>
-          <ellipse cx="0" cy="0" rx="140" ry="140" stroke="#EC4899" stroke-opacity="0.22" stroke-width="2.5"/>
-          <ellipse cx="0" cy="0" rx="104" ry="104" stroke="#F97316" stroke-opacity="0.34" stroke-width="5"/>
+          <ellipse cx="0" cy="0" rx="188" ry="188" stroke="#6366F1" stroke-opacity="0.18" stroke-width="1.5"/>
+          <ellipse cx="0" cy="0" rx="140" ry="140" stroke="#EC4899" stroke-opacity="0.24" stroke-width="2.5"/>
+          <ellipse cx="0" cy="0" rx="104" ry="104" stroke="#F97316" stroke-opacity="0.38" stroke-width="5"/>
           ${renderRings("back")}
         </g>
       </g>
 
-      <!-- Event horizon shadow + crisp multi-color photon ring -->
+      <!-- Event horizon shadow + crisp double multi-color photon ring -->
       <circle cx="${cx}" cy="${cy}" r="58" fill="url(#bh-void)"/>
-      <circle class="bh-photon" cx="${cx}" cy="${cy}" r="58.5" stroke="url(#bh-photon)" stroke-width="2.2" fill="none" opacity="0.92"/>
-      <circle cx="${cx}" cy="${cy}" r="61.5" stroke="#FEF08A" stroke-width="0.9" fill="none" opacity="0.45"/>
+      <circle class="bh-photon" cx="${cx}" cy="${cy}" r="58.5" stroke="url(#bh-photon)" stroke-width="2.4" fill="none" opacity="0.95"/>
+      <circle cx="${cx}" cy="${cy}" r="62" stroke="#FEF08A" stroke-width="0.9" fill="none" opacity="0.5"/>
 
       <!-- Front half of tilted Keplerian accretion disk (passes in front of event horizon) -->
       <g transform="translate(${cx}, ${cy}) rotate(-13) scale(1, 0.30)">
         <g clip-path="url(#bh-front-clip)">
-          <ellipse cx="0" cy="0" rx="166" ry="166" stroke="url(#bh-disk-front)" stroke-width="3" opacity="0.4"/>
-          <ellipse cx="0" cy="0" rx="116" ry="116" stroke="url(#bh-disk-front)" stroke-width="8" opacity="0.45"/>
-          <ellipse cx="0" cy="0" rx="88" ry="88" stroke="url(#bh-disk-front)" stroke-width="12" opacity="0.65"/>
+          <ellipse cx="0" cy="0" rx="166" ry="166" stroke="url(#bh-disk-front)" stroke-width="3" opacity="0.42"/>
+          <ellipse cx="0" cy="0" rx="116" ry="116" stroke="url(#bh-disk-front)" stroke-width="8" opacity="0.48"/>
+          <ellipse cx="0" cy="0" rx="88" ry="88" stroke="url(#bh-disk-front)" stroke-width="12" opacity="0.68"/>
           ${renderRings("front")}
         </g>
       </g>
 
-      <!-- Crisp horizontal relativistic Doppler beam streak -->
+      <!-- Asymmetric relativistic Doppler beam (approaching left limb brighter/hotter) -->
       <g transform="translate(${cx}, ${cy}) rotate(-13)">
-        <ellipse cx="0" cy="18" rx="148" ry="5" fill="url(#bh-disk-front)" opacity="0.48"/>
-        <ellipse cx="-24" cy="16" rx="74" ry="2.2" fill="#FFFBEB" opacity="0.72"/>
+        <ellipse cx="-6" cy="18" rx="152" ry="5.4" fill="url(#bh-disk-front)" opacity="0.52"/>
+        <ellipse cx="-32" cy="16" rx="76" ry="2.4" fill="#FFFBEB" opacity="0.82"/>
       </g>
 
-      <text x="${cx}" y="${heightHint(cy)}" text-anchor="middle" class="mono" font-size="11" font-weight="400" fill="#94A3B8" opacity="0.88">${escXml(captionTxt)}</text>
+      <text x="${cx}" y="${heightHint(cy)}" text-anchor="middle" class="mono" font-size="11" font-weight="400" fill="#94A3B8" opacity="0.9">${escXml(captionTxt)}</text>
+      <g transform="translate(${cx - 88}, ${heightHint(cy) + 12})">
+        <circle cx="4" cy="4" r="2.8" fill="#FEF08A"/>
+        <text x="12" y="7" class="mono" font-size="9.5" fill="#94A3B8">${escXml(tracker.track("peak", 400))}</text>
+        <circle cx="62" cy="4" r="2.8" fill="#EC4899"/>
+        <text x="70" y="7" class="mono" font-size="9.5" fill="#94A3B8">${escXml(tracker.track("active", 400))}</text>
+        <circle cx="130" cy="4" r="2.8" fill="#6366F1"/>
+        <text x="138" y="7" class="mono" font-size="9.5" fill="#94A3B8">${escXml(tracker.track("quiet", 400))}</text>
+      </g>
     </g>
   `;
 
@@ -306,7 +320,7 @@ function heightHint(cy) {
  */
 export async function renderHeroCard({ config, data, fontSubsetter }) {
   const width = 1280;
-  const height = 400;
+  const height = 420;
   const tracker = createCharTracker();
 
   const fullName = config.name || "Jay Patel";
@@ -316,11 +330,14 @@ export async function renderHeroCard({ config, data, fontSubsetter }) {
   const lastRest = tracker.trackSpace(parts[1]?.slice(1) || "");
   tracker.trackSpace(" ");
 
-  const promptPrefix = tracker.track("~ $", 700);
+  const promptPrefix = tracker.track("~ $ jaypatel --profile", 700);
   const roles = config.roles || [config.role || "Developer"];
   const handle = tracker.track(`@${config.username}`, 700);
   const statusTxt = tracker.trackInter(config.status || "open to AI/ML & Full-Stack roles");
-  const locTxt = tracker.trackInter(config.location || "Morbi, Gujarat, India");
+  const metaLine = tracker.track(
+    `${config.location || "Morbi, Gujarat, India"}  ·  ${config.university || "Darshan University"}`,
+    400
+  );
 
   roles.forEach((r) => tracker.trackInter(r));
   tracker.trackInter(" / ");
@@ -333,9 +350,8 @@ export async function renderHeroCard({ config, data, fontSubsetter }) {
     }
   });
 
-  const handleW = Math.max(154, handle.length * 9.5 + 34);
-  const statusW = Math.max(180, statusTxt.length * 8.1 + 48);
-  const locW = Math.max(146, locTxt.length * 7.8 + 34);
+  const handleW = Math.max(158, handle.length * 9.5 + 34);
+  const statusW = Math.max(200, statusTxt.length * 8.1 + 48);
 
   const blackHole = buildBlackHoleMarkup({
     cx: 1005,
@@ -391,28 +407,28 @@ export async function renderHeroCard({ config, data, fontSubsetter }) {
 
     ${blackHole.markup}
 
-    <text x="58" y="72" class="mono" font-size="20" font-weight="700" fill="${ACCENT}">${escXml(promptPrefix)}</text>
-    <rect class="cursor" x="108" y="53" width="12" height="24" rx="2" fill="${ACCENT}"/>
+    <g transform="translate(58, 52)">
+      <rect width="234" height="32" rx="16" fill="#0F172A" fill-opacity="0.72" stroke="#94A3B8" stroke-opacity="0.2" stroke-width="1"/>
+      <text x="16" y="21" class="mono" font-size="13" font-weight="700" fill="${ACCENT}">${escXml(promptPrefix)}</text>
+      <rect class="cursor" x="206" y="9" width="9" height="15" rx="1.5" fill="${ACCENT}"/>
+    </g>
 
     <g>
-      <text x="58" y="168" class="sp" font-size="74" font-weight="700" letter-spacing="-1.5" xml:space="preserve"><tspan fill="#F8FAFC">${escXml(firstName)} </tspan><tspan fill="url(#hero-lime-cyan)">${escXml(lastInitial)}</tspan><tspan fill="#F8FAFC">${escXml(lastRest)}</tspan></text>
-      <text x="58" y="220" class="ui" font-size="20.5" font-weight="400">${roleSegments.join("")}</text>
+      <text x="58" y="176" class="sp" font-size="76" font-weight="700" letter-spacing="-1.5" xml:space="preserve"><tspan fill="#F8FAFC">${escXml(firstName)} </tspan><tspan fill="url(#hero-lime-cyan)">${escXml(lastInitial)}</tspan><tspan fill="#F8FAFC">${escXml(lastRest)}</tspan></text>
+      <text x="58" y="226" class="ui" font-size="21" font-weight="400">${roleSegments.join("")}</text>
 
-      <g transform="translate(58, 272)">
-        <rect width="${handleW}" height="40" rx="20" fill="${ACCENT}"/>
-        <text x="${handleW / 2}" y="25" text-anchor="middle" class="mono" font-size="13.5" font-weight="700" fill="#080C1A">${escXml(handle)}</text>
+      <g transform="translate(58, 268)">
+        <rect width="${handleW}" height="42" rx="21" fill="${ACCENT}"/>
+        <text x="${handleW / 2}" y="26" text-anchor="middle" class="mono" font-size="13.5" font-weight="700" fill="#080C1A">${escXml(handle)}</text>
       </g>
 
-      <g transform="translate(${58 + handleW + 12}, 272)">
-        <rect width="${statusW}" height="40" rx="20" fill="#0F172A" fill-opacity="0.72" stroke="#94A3B8" stroke-opacity="0.28" stroke-width="1.1"/>
-        <circle class="status-dot" cx="18" cy="20" r="4.5" fill="#22C55E"/>
-        <text x="32" y="25" class="ui" font-size="13.5" font-weight="400" fill="#E2E8F0">${escXml(statusTxt)}</text>
+      <g transform="translate(${58 + handleW + 12}, 268)">
+        <rect width="${statusW}" height="42" rx="21" fill="#0F172A" fill-opacity="0.72" stroke="#94A3B8" stroke-opacity="0.28" stroke-width="1.1"/>
+        <circle class="status-dot" cx="18" cy="21" r="4.5" fill="#22C55E"/>
+        <text x="32" y="26" class="ui" font-size="13.5" font-weight="400" fill="#E2E8F0">${escXml(statusTxt)}</text>
       </g>
 
-      <g transform="translate(${58 + handleW + 12 + statusW + 12}, 272)">
-        <rect width="${locW}" height="40" rx="20" fill="#0F172A" fill-opacity="0.45" stroke="#94A3B8" stroke-opacity="0.18" stroke-width="1.05"/>
-        <text x="${locW / 2}" y="25" text-anchor="middle" class="ui" font-size="13" font-weight="400" fill="#94A3B8">${escXml(locTxt)}</text>
-      </g>
+      <text x="60" y="346" class="mono" font-size="12.5" font-weight="400" fill="#94A3B8">${escXml(metaLine)}</text>
     </g>
   `;
 
@@ -433,12 +449,11 @@ export async function renderHeroCard({ config, data, fontSubsetter }) {
  */
 export async function renderAboutCard({ config, fontSubsetter }) {
   const width = 1280;
-  const height = 296;
+  const height = 308;
   const tracker = createCharTracker();
 
   const headerTag = tracker.track("~/about", 700);
-  const uniTag = tracker.track(config.university || "", 400);
-  const rawLines = (config.aboutSummary || []).flatMap((p) => wrapText(p, 96, 2));
+  const rawLines = (config.aboutSummary || []).flatMap((p) => wrapText(p, 74, 2));
   const lines = rawLines.slice(0, 4).map((l) => tracker.trackInter(l));
   const rightNowPrefix = tracker.trackInter("Right now:", 700);
   const rightNowBody = config.rightNow || "";
@@ -453,8 +468,25 @@ export async function renderAboutCard({ config, fontSubsetter }) {
 
   const linesSvg = lines
     .map((line, i) => {
-      const y = 114 + i * 29;
-      return `<text class="ui" x="48" y="${y}" font-size="18" font-weight="400" fill="#CBD5E1">${escXml(line)}</text>`;
+      const y = 116 + i * 28;
+      return `<text class="ui" x="48" y="${y}" font-size="17" font-weight="400" fill="#CBD5E1">${escXml(line)}</text>`;
+    })
+    .join("\n");
+
+  const quickStats = (config.quickStats || []).slice(0, 3);
+  const statsSvg = quickStats
+    .map((qs, idx) => {
+      const sy = 56 + idx * 72;
+      const valTxt = tracker.trackSpace(qs.value);
+      const lblTxt = tracker.track(qs.label, 400);
+      return `
+        <g transform="translate(894, ${sy})">
+          <rect width="338" height="60" rx="12" fill="#0F172A" fill-opacity="0.72" stroke="#94A3B8" stroke-opacity="0.16" stroke-width="1"/>
+          <rect x="0" y="14" width="3.5" height="32" rx="1.75" fill="${qs.color || ACCENT}"/>
+          <text x="18" y="31" class="sp" font-size="22" font-weight="700" fill="#F8FAFC">${escXml(valTxt)}</text>
+          <text x="18" y="49" class="mono" font-size="11" font-weight="400" fill="#94A3B8">${escXml(lblTxt)}</text>
+        </g>
+      `;
     })
     .join("\n");
 
@@ -472,15 +504,21 @@ export async function renderAboutCard({ config, fontSubsetter }) {
   `;
 
   const body = `
-    <text x="48" y="44" class="mono" font-size="15.5" font-weight="700" fill="${ACCENT}">${escXml(headerTag)}</text>
-    ${uniTag ? `<text x="${width - 48}" y="44" text-anchor="end" class="mono" font-size="13" font-weight="400" fill="#94A3B8">${escXml(uniTag)}</text>` : ""}
-    <rect class="accent-rule" x="48" y="70" width="60" height="4" rx="2" fill="${ACCENT}"/>
+    <defs>
+      <linearGradient id="about-rule" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="${ACCENT}"/>
+        <stop offset="100%" stop-color="#38BDF8"/>
+      </linearGradient>
+    </defs>
+    <text x="48" y="46" class="mono" font-size="15.5" font-weight="700" fill="${ACCENT}">${escXml(headerTag)}</text>
+    <rect class="accent-rule" x="48" y="70" width="76" height="4" rx="2" fill="url(#about-rule)"/>
     ${linesSvg}
-    <line x1="48" y1="230" x2="${width - 48}" y2="230" stroke="#94A3B8" stroke-opacity="0.14" stroke-width="1"/>
+    <line x1="48" y1="236" x2="854" y2="236" stroke="#94A3B8" stroke-opacity="0.14" stroke-width="1"/>
     <g>
-      <circle class="live-dot" cx="55" cy="259" r="5" fill="#22C55E"/>
-      <text x="72" y="265" class="ui" font-size="18"><tspan font-weight="700" fill="#F8FAFC">${escXml(rightNowPrefix)}</tspan><tspan dx="7" fill="#CBD5E1">${rightNowMarkup}</tspan></text>
+      <circle class="live-dot" cx="55" cy="264" r="5" fill="#22C55E"/>
+      <text x="72" y="270" class="ui" font-size="16.5"><tspan font-weight="700" fill="#F8FAFC">${escXml(rightNowPrefix)}</tspan><tspan dx="7" fill="#CBD5E1">${rightNowMarkup}</tspan></text>
     </g>
+    ${statsSvg}
   `;
 
   return wrapAuroraCard({
@@ -523,6 +561,7 @@ export async function renderLinkCard({ link, index, fontSubsetter }) {
   `;
 
   const body = `
+    <rect x="28" y="0" width="64" height="2.5" rx="1.25" fill="${accent}" opacity="0.85"/>
     <g>
       <circle cx="44" cy="54" r="22" fill="${accent}" fill-opacity="0.14"/>
       <circle cx="44" cy="54" r="22" stroke="${accent}" stroke-opacity="0.24" stroke-width="1"/>
@@ -598,19 +637,42 @@ const LANG_COLORS = {
  */
 export async function renderProjectCard({ project, index, fontSubsetter }) {
   const width = 630;
-  const height = 212;
+  const height = 238;
   const tracker = createCharTracker();
 
   const name = tracker.trackSpace(project.name);
-  const titleFontSize = project.name.length > 26 ? 23 : 27;
+  const titleFontSize = project.name.length > 26 ? 21 : 25.5;
   const descLines = wrapText(project.description, 56, 2).map((l) => tracker.trackInter(l));
   const lang = tracker.trackInter(project.language || "Code");
   const cta = tracker.track("open repo ->", 700);
+  const badge = project.badge ? tracker.track(project.badge, 700) : "";
+  const tags = (project.tags || []).slice(0, 3).map((t) => tracker.track(t, 400));
   const langColor = LANG_COLORS[project.language] || ACCENT;
   const cornerGlowColor = ["#22C55E", "#38BDF8", "#A78BFA", "#F59E0B"][index % 4];
 
+  const badgeW = badge ? Math.max(88, badge.length * 6.9 + 22) : 0;
+  const badgeSvg = badge
+    ? `<g transform="translate(${width - 34 - badgeW}, 31)">
+         <rect width="${badgeW}" height="24" rx="12" fill="${cornerGlowColor}" fill-opacity="0.14" stroke="${cornerGlowColor}" stroke-opacity="0.38" stroke-width="1"/>
+         <text x="${badgeW / 2}" y="16" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="${cornerGlowColor}">${escXml(badge)}</text>
+       </g>`
+    : "";
+
+  let tagX = 34;
+  const tagsSvg = tags
+    .map((t) => {
+      const tw = Math.max(54, t.length * 6.8 + 18);
+      const x = tagX;
+      tagX += tw + 8;
+      return `<g transform="translate(${x}, 140)">
+        <rect width="${tw}" height="22" rx="6" fill="#0F172A" fill-opacity="0.72" stroke="#94A3B8" stroke-opacity="0.18" stroke-width="0.9"/>
+        <text x="${tw / 2}" y="14.5" text-anchor="middle" class="mono" font-size="10" font-weight="400" fill="#CBD5E1">${escXml(t)}</text>
+      </g>`;
+    })
+    .join("\n");
+
   const descSvg = descLines
-    .map((line, lIdx) => `<text x="34" y="${96 + lIdx * 25}" class="ui" font-size="16" font-weight="400" fill="#94A3B8">${escXml(line)}</text>`)
+    .map((line, lIdx) => `<text x="34" y="${92 + lIdx * 24}" class="ui" font-size="15.5" font-weight="400" fill="#94A3B8">${escXml(line)}</text>`)
     .join("\n");
 
   const extraCss = `
@@ -625,8 +687,10 @@ export async function renderProjectCard({ project, index, fontSubsetter }) {
     <circle cx="${width - 28}" cy="12" r="118" fill="${cornerGlowColor}" fill-opacity="0.09"/>
     <rect x="28" y="0" width="96" height="3" rx="1.5" fill="${cornerGlowColor}" opacity="0.9"/>
     <g>
-      <text x="34" y="54" class="sp" font-size="${titleFontSize}" font-weight="700" fill="#F8FAFC">${escXml(name)}</text>
+      <text x="34" y="51" class="sp" font-size="${titleFontSize}" font-weight="700" fill="#F8FAFC">${escXml(name)}</text>
+      ${badgeSvg}
       ${descSvg}
+      ${tagsSvg}
       <line x1="34" y1="${height - 54}" x2="${width - 34}" y2="${height - 54}" stroke="#94A3B8" stroke-opacity="0.12" stroke-width="1"/>
       <circle cx="42" cy="${height - 29}" r="6" fill="${langColor}"/>
       <text x="58" y="${height - 24}" class="ui" font-size="15" font-weight="400" fill="#CBD5E1">${escXml(lang)}</text>
@@ -740,9 +804,30 @@ export async function renderToolsCard({ config, fontSubsetter }) {
 
   const extraCss = ``;
 
+  const domainPills = [
+    { label: "ML", color: "#D7FF3C", w: 42 },
+    { label: "Deep Learning", color: "#38BDF8", w: 112 },
+    { label: "Computer Vision", color: "#A78BFA", w: 126 },
+    { label: "GenAI", color: "#FB7185", w: 62 },
+    { label: "Full-Stack", color: "#22C55E", w: 92 }
+  ];
+  let dpX = width - 44;
+  const domainSvg = domainPills
+    .slice()
+    .reverse()
+    .map((dp) => {
+      dpX -= dp.w + 8;
+      const txt = tracker.track(dp.label, 700);
+      return `<g transform="translate(${dpX + 8}, 29)">
+        <rect width="${dp.w}" height="24" rx="12" fill="${dp.color}" fill-opacity="0.12" stroke="${dp.color}" stroke-opacity="0.32" stroke-width="0.9"/>
+        <text x="${dp.w / 2}" y="15.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="${dp.color}">${escXml(txt)}</text>
+      </g>`;
+    })
+    .join("");
+
   const body = `
     <text x="48" y="46" class="mono" font-size="15.5" font-weight="700" fill="${ACCENT}">${escXml(title)}</text>
-    <text x="${width - 44}" y="46" text-anchor="end" class="ui" font-size="14.5" font-weight="400" fill="#94A3B8">${escXml(sub)}</text>
+    ${domainSvg}
     ${catSvg}
   `;
 
@@ -858,11 +943,17 @@ export async function renderCity3DCard({ data, fontSubsetter }) {
       const leftPath = `M ${-wx} ${-h} L 0 ${-h + wy} L 0 ${wy} L ${-wx} 0 Z`;
       const rightPath = `M 0 ${-h + wy} L ${wx} ${-h} L ${wx} 0 L 0 ${wy} Z`;
 
+      const beacon =
+        intensity >= 0.78
+          ? `<rect x="-2" y="${-h - 2}" width="4" height="4" rx="1" fill="#FFFBEB" opacity="0.92"/>`
+          : "";
+
       buildings.push(`
         <g transform="translate(${bx}, ${by})">
           <path d="${leftPath}" fill="${leftCol}"/>
           <path d="${rightPath}" fill="${rightCol}"/>
           <path d="${topPath}" fill="${topCol}"/>
+          ${beacon}
         </g>
       `);
     }
@@ -934,6 +1025,12 @@ export async function renderCity3DCard({ data, fontSubsetter }) {
       ${langRows}
     </g>
     <text x="48" y="${height - 26}" class="mono" font-size="12" font-weight="400" fill="#64748B">${escXml(footerTxt)}</text>
+    <g transform="translate(944, ${height - 30})">
+      <text x="0" y="4" class="mono" font-size="10.5" font-weight="400" fill="#64748B">${escXml(tracker.track("12 mo ago", 400))}</text>
+      <line x1="72" y1="0" x2="232" y2="0" stroke="#64748B" stroke-opacity="0.55" stroke-width="1.2"/>
+      <path d="M 228 -3.5 L 234 0 L 228 3.5" stroke="#64748B" stroke-opacity="0.7" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="246" y="4" class="mono" font-size="10.5" font-weight="400" fill="#94A3B8">${escXml(tracker.track("today", 400))}</text>
+    </g>
   `;
 
   return wrapAuroraCard({

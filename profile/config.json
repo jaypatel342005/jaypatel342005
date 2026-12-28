@@ -2,17 +2,21 @@
   "username": "jaypatel342005",
   "name": "Jay Patel",
   "shortName": "JAYPATEL",
-  "roles": ["AI/ML Engineer", "Full-Stack Developer", "GenAI & Computer Vision"],
-  "role": "AI/ML Engineer / Full-Stack Developer / GenAI & Computer Vision",
+  "roles": ["AI/ML Engineer", "Full-Stack Developer", "GenAI & CV"],
+  "role": "AI/ML Engineer / Full-Stack Developer / GenAI & CV",
   "location": "Morbi, Gujarat, India",
   "university": "Darshan University · B.Tech CSE (8.8 CPI)",
   "status": "open to AI/ML & Full-Stack roles",
   "accent": "#D7FF3C",
   "photo": "profile/avatar.png",
+  "quickStats": [
+    { "value": "8.8 / 10", "label": "B.Tech CSE CPI · Darshan Univ", "color": "#D7FF3C" },
+    { "value": "~98%", "label": "NeuralScan.AI MRI Accuracy", "color": "#38BDF8" },
+    { "value": "68.6k", "label": "CardioAI Patient Records", "color": "#A78BFA" }
+  ],
   "aboutSummary": [
-    "Aspiring AI/ML Engineer and Full-Stack Developer with hands-on experience across Machine Learning, Deep Learning, Computer Vision, and Generative AI.",
-    "Proficient in Python, MERN Stack, Next.js, and RESTful APIs — building scalable AI-powered apps from model training to cloud deployment.",
-    "B.Tech CSE at Darshan University, Rajkot (8.8 CPI) — passionate about solving real-world problems through clean code."
+    "Aspiring AI/ML Engineer and Full-Stack Developer with hands-on experience in Machine Learning, Deep Learning, Computer Vision, and Generative AI.",
+    "Proficient in Python, MERN Stack, Next.js, and RESTful APIs — shipping scalable AI-powered apps from model training to cloud deployment."
   ],
   "rightNow": "building agentic RAG systems & Brain-Tumors-CNN (~98% MRI accuracy).",
   "rightNowHighlights": ["agentic RAG", "Brain-Tumors-CNN"],
@@ -48,26 +52,34 @@
     {
       "name": "Brain-Tumors-CNN",
       "url": "https://github.com/jaypatel342005/Brain-Tumors-CNN",
-      "description": "NeuralScan.AI — Deep learning MRI classifier across 7,000+ scans with ~98% accuracy using EfficientNet-V2-S.",
-      "language": "Python"
+      "description": "NeuralScan.AI — Deep learning MRI classifier across 7,000+ scans using EfficientNet-V2-S.",
+      "language": "Python",
+      "badge": "98% Accuracy",
+      "tags": ["PyTorch", "ResNet18", "Computer Vision"]
     },
     {
       "name": "Cardiovascular-Disease-Predictor",
       "url": "https://github.com/jaypatel342005/Cardiovascular-Disease-Predictor",
-      "description": "CardioAI — End-to-end ML pipeline predicting heart disease risk across 68.6k records with Flask + Next.js.",
-      "language": "Python"
+      "description": "CardioAI — End-to-end ML risk predictor trained on 68.6k records with Flask + Next.js UI.",
+      "language": "Python",
+      "badge": "68.6k Records",
+      "tags": ["Scikit-learn", "Flask", "Next.js"]
     },
     {
       "name": "Expense-Manager",
       "url": "https://github.com/jaypatel342005/Expense-Manager",
-      "description": "ExpenXO — Full-stack TypeScript React & Node.js expense tracker with categorization and finance analytics.",
-      "language": "TypeScript"
+      "description": "ExpenXO — Full-stack TypeScript React & Node.js expense tracker with finance analytics.",
+      "language": "TypeScript",
+      "badge": "Full-Stack",
+      "tags": ["TypeScript", "React", "MongoDB"]
     },
     {
       "name": "Hospital-Management-System",
       "url": "https://github.com/jaypatel342005/Hospital-Management-System",
-      "description": "MediSoft — ASP.NET MVC healthcare portal with patient/doctor scheduling, billing, and Azure deployment.",
-      "language": "C#"
+      "description": "MediSoft — ASP.NET MVC healthcare portal with scheduling, billing & Azure deployment.",
+      "language": "C#",
+      "badge": "Azure Deployed",
+      "tags": ["ASP.NET MVC", "C#", "SQL Server"]
     }
   ],
   "links": [

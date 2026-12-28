@@ -49,6 +49,7 @@
   <rect width="300" height="108" rx="18" fill="url(#link-1-dots)"/>
   <rect x="0.75" y="0.75" width="298.5" height="106.5" rx="18" stroke="url(#link-1-border)" stroke-width="1.25"/>
   
+    <rect x="28" y="0" width="64" height="2.5" rx="1.25" fill="#D7FF3C" opacity="0.85"/>
     <g>
       <circle cx="44" cy="54" r="22" fill="#D7FF3C" fill-opacity="0.14"/>
       <circle cx="44" cy="54" r="22" stroke="#D7FF3C" stroke-opacity="0.24" stroke-width="1"/>
