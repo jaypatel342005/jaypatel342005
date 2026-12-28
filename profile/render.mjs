@@ -53,7 +53,7 @@ function buildReadme(config) {
     .join("\n");
 
   return `<p align="center">
-  ${imgTag("hero.svg", "100%", `${config.name} — ${config.role}`)}
+  ${imgTag("hero.svg", "100%", `${config.name} — ${config.role}. Animated black hole accretion disk drawn from the last 12 months of daily GitHub contributions.`)}
 </p>
 
 <p align="center">
@@ -99,7 +99,7 @@ async function main() {
     generated.add(name);
   };
 
-  await writeCard("hero.svg", await renderHeroCard({ config, fontSubsetter }));
+  await writeCard("hero.svg", await renderHeroCard({ config, data, fontSubsetter }));
   await writeCard("about.svg", await renderAboutCard({ config, fontSubsetter }));
 
   const links = (config.links || []).slice(0, 4);

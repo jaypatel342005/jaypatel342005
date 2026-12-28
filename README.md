@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="profile/cards/hero.svg" width="100%" alt="Jay Patel — AI/ML Engineer / Full-Stack Developer / GenAI & Computer Vision">
+  <img src="profile/cards/hero.svg" width="100%" alt="Jay Patel — AI/ML Engineer / Full-Stack Developer / GenAI & Computer Vision. Animated black hole accretion disk drawn from the last 12 months of daily GitHub contributions.">
 </p>
 
 <p align="center">

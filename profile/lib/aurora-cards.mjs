@@ -97,9 +97,220 @@ function renderSamplePill(x, y, tracker) {
 }
 
 /**
- * 1. Hero Card (1280 x 400) — midnight aurora, static Space Grotesk name, roles, status pills & orbital radar
+ * Deterministic pseudo-random in [0, 1) from integer seed.
  */
-export async function renderHeroCard({ config, fontSubsetter }) {
+function seededRand(seed) {
+  const x = Math.sin(seed * 12.9898 + 78.233) * 43758.5453;
+  return x - Math.floor(x);
+}
+
+/**
+ * Build animated SVG black hole markup where each day of the last year is one accretion-disk particle.
+ * Busier days orbit closer to the event horizon and glow brighter/hotter; inner rings spin faster.
+ */
+function buildBlackHoleMarkup({ cx, cy, calendar, isSample, tracker }) {
+  const days = (calendar?.weeks ?? [])
+    .flatMap((w) => w.contributionDays ?? [])
+    .slice(-365);
+
+  const totalContribs =
+    calendar?.totalContributions ?? days.reduce((sum, d) => sum + (d.contributionCount || 0), 0);
+
+  let maxCount = 1;
+  for (const d of days) {
+    if ((d.contributionCount || 0) > maxCount) maxCount = d.contributionCount;
+  }
+
+  // 4 Keplerian rings: inner = busiest/hottest/fastest, outer = quietest/coolest/slowest
+  const rings = [
+    { name: "inner", rMin: 74, rMax: 94, speed: "8s", items: [] },
+    { name: "mid1", rMin: 96, rMax: 124, speed: "13s", items: [] },
+    { name: "mid2", rMin: 126, rMax: 158, speed: "20s", items: [] },
+    { name: "outer", rMin: 160, rMax: 196, speed: "30s", items: [] }
+  ];
+
+  const hotColors = ["#FFFBEB", "#FEF08A", "#D7FF3C", "#FBBF24"];
+  const warmColors = ["#FB923C", "#F97316", "#F43F5E", "#FBBF24"];
+  const coolColors = ["#EC4899", "#A855F7", "#38BDF8", "#818CF8"];
+  const dustColors = ["#4F46E5", "#38BDF8", "#6366F1", "#64748B"];
+
+  days.forEach((day, idx) => {
+    const count = day.contributionCount || 0;
+    const norm = count <= 0 ? 0 : Math.min(1, Math.sqrt(count / maxCount));
+    const u1 = seededRand(idx * 3 + 1);
+    const u2 = seededRand(idx * 3 + 2);
+    const u3 = seededRand(idx * 3 + 3);
+
+    let ringIdx = 3;
+    let color = dustColors[Math.floor(u3 * dustColors.length)];
+    let radius = 1.15 + u2 * 0.45;
+    let opacity = 0.36 + u1 * 0.24;
+
+    if (norm >= 0.72) {
+      ringIdx = 0;
+      color = hotColors[Math.floor(u3 * hotColors.length)];
+      radius = 2.3 + u2 * 1.1;
+      opacity = 0.92 + u1 * 0.08;
+    } else if (norm >= 0.42) {
+      ringIdx = 1;
+      color = warmColors[Math.floor(u3 * warmColors.length)];
+      radius = 1.9 + u2 * 0.85;
+      opacity = 0.82 + u1 * 0.16;
+    } else if (count > 0) {
+      ringIdx = 2;
+      color = coolColors[Math.floor(u3 * coolColors.length)];
+      radius = 1.5 + u2 * 0.7;
+      opacity = 0.66 + u1 * 0.24;
+    }
+
+    const ring = rings[ringIdx];
+    const r = ring.rMin + u1 * (ring.rMax - ring.rMin);
+    const angle = u2 * Math.PI * 2;
+    const px = (Math.cos(angle) * r).toFixed(1);
+    const py = (Math.sin(angle) * r).toFixed(1);
+
+    // Pre-compensate vertical squash (scaleY = 0.30) slightly with rx/ry ellipses so particles look crisp
+    rings[ringIdx].items.push(
+      `<ellipse cx="${px}" cy="${py}" rx="${radius.toFixed(2)}" ry="${(radius * 2.1).toFixed(2)}" fill="${color}" fill-opacity="${opacity.toFixed(2)}"/>`
+    );
+  });
+
+  // Render subtle background field stars around the black hole (keep bottom caption strip clear)
+  const stars = Array.from({ length: 28 }, (_, i) => {
+    const sx = (720 + seededRand(i * 7 + 11) * 530).toFixed(1);
+    const sy = (20 + seededRand(i * 7 + 19) * 315).toFixed(1);
+    const sr = (0.7 + seededRand(i * 7 + 23) * 1.1).toFixed(2);
+    const op = (0.25 + seededRand(i * 7 + 29) * 0.55).toFixed(2);
+    return `<circle cx="${sx}" cy="${sy}" r="${sr}" fill="#E2E8F0" opacity="${op}"/>`;
+  }).join("");
+
+  const renderRings = (layerPrefix) =>
+    rings
+      .map(
+        (ring, idx) => `
+          <g class="bh-spin-${idx}" style="animation-duration:${ring.speed}">
+            ${ring.items.join("")}
+          </g>`
+      )
+      .join("");
+
+  const captionTxt = tracker.track(
+    `${formatNum(totalContribs)} contribs · ${days.length} day particles${isSample ? " (sample)" : ""}`,
+    400
+  );
+
+  const defs = `
+    <radialGradient id="bh-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.55"/>
+      <stop offset="28%" stop-color="#F97316" stop-opacity="0.34"/>
+      <stop offset="56%" stop-color="#EC4899" stop-opacity="0.18"/>
+      <stop offset="78%" stop-color="#6366F1" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#060916" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bh-lens-top" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.25"/>
+      <stop offset="24%" stop-color="#EC4899" stop-opacity="0.88"/>
+      <stop offset="48%" stop-color="#FEF08A" stop-opacity="1"/>
+      <stop offset="74%" stop-color="#F97316" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0.25"/>
+    </linearGradient>
+    <linearGradient id="bh-lens-bot" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.2"/>
+      <stop offset="30%" stop-color="#A855F7" stop-opacity="0.68"/>
+      <stop offset="52%" stop-color="#FB923C" stop-opacity="0.85"/>
+      <stop offset="78%" stop-color="#EC4899" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.2"/>
+    </linearGradient>
+    <linearGradient id="bh-disk-front" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
+      <stop offset="18%" stop-color="#EC4899" stop-opacity="0.72"/>
+      <stop offset="38%" stop-color="#FEF08A" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="65%" stop-color="#F97316" stop-opacity="0.92"/>
+      <stop offset="84%" stop-color="#A855F7" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="bh-photon" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="40%" stop-color="#F97316"/>
+      <stop offset="72%" stop-color="#EC4899"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <radialGradient id="bh-void" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#010205"/>
+      <stop offset="84%" stop-color="#02030A"/>
+      <stop offset="100%" stop-color="#0B0514"/>
+    </radialGradient>
+    <clipPath id="bh-front-clip">
+      <rect x="-240" y="0" width="480" height="240"/>
+    </clipPath>
+    <clipPath id="bh-back-clip">
+      <rect x="-240" y="-240" width="480" height="240"/>
+    </clipPath>
+  `;
+
+  const markup = `
+    <g>
+      ${stars}
+      <!-- Soft multi-color accretion corona -->
+      <circle cx="${cx}" cy="${cy}" r="168" fill="url(#bh-halo)"/>
+
+      <!-- Gravitational lensing arcs (back side bent over top and under bottom of event horizon) -->
+      <g transform="translate(${cx}, ${cy}) rotate(-13)">
+        <path d="M -92 6 A 92 78 0 0 1 92 6" stroke="url(#bh-lens-top)" stroke-width="11" stroke-linecap="round" opacity="0.22"/>
+        <path d="M -86 4 A 86 72 0 0 1 86 4" stroke="url(#bh-lens-top)" stroke-width="4.5" stroke-linecap="round" opacity="0.82"/>
+        <path d="M -80 2 A 80 66 0 0 1 80 2" stroke="#FEF9C3" stroke-width="1.4" stroke-linecap="round" opacity="0.88"/>
+
+        <path d="M -86 -4 A 86 64 0 0 0 86 -4" stroke="url(#bh-lens-bot)" stroke-width="8" stroke-linecap="round" opacity="0.2"/>
+        <path d="M -82 -2 A 82 60 0 0 0 82 -2" stroke="url(#bh-lens-bot)" stroke-width="3.2" stroke-linecap="round" opacity="0.72"/>
+      </g>
+
+      <!-- Back half of tilted Keplerian accretion disk (passes behind event horizon) -->
+      <g transform="translate(${cx}, ${cy}) rotate(-13) scale(1, 0.30)">
+        <g clip-path="url(#bh-back-clip)">
+          <ellipse cx="0" cy="0" rx="188" ry="188" stroke="#6366F1" stroke-opacity="0.16" stroke-width="1.5"/>
+          <ellipse cx="0" cy="0" rx="140" ry="140" stroke="#EC4899" stroke-opacity="0.22" stroke-width="2.5"/>
+          <ellipse cx="0" cy="0" rx="104" ry="104" stroke="#F97316" stroke-opacity="0.34" stroke-width="5"/>
+          ${renderRings("back")}
+        </g>
+      </g>
+
+      <!-- Event horizon shadow + crisp multi-color photon ring -->
+      <circle cx="${cx}" cy="${cy}" r="58" fill="url(#bh-void)"/>
+      <circle class="bh-photon" cx="${cx}" cy="${cy}" r="58.5" stroke="url(#bh-photon)" stroke-width="2.2" fill="none" opacity="0.92"/>
+      <circle cx="${cx}" cy="${cy}" r="61.5" stroke="#FEF08A" stroke-width="0.9" fill="none" opacity="0.45"/>
+
+      <!-- Front half of tilted Keplerian accretion disk (passes in front of event horizon) -->
+      <g transform="translate(${cx}, ${cy}) rotate(-13) scale(1, 0.30)">
+        <g clip-path="url(#bh-front-clip)">
+          <ellipse cx="0" cy="0" rx="166" ry="166" stroke="url(#bh-disk-front)" stroke-width="3" opacity="0.4"/>
+          <ellipse cx="0" cy="0" rx="116" ry="116" stroke="url(#bh-disk-front)" stroke-width="8" opacity="0.45"/>
+          <ellipse cx="0" cy="0" rx="88" ry="88" stroke="url(#bh-disk-front)" stroke-width="12" opacity="0.65"/>
+          ${renderRings("front")}
+        </g>
+      </g>
+
+      <!-- Crisp horizontal relativistic Doppler beam streak -->
+      <g transform="translate(${cx}, ${cy}) rotate(-13)">
+        <ellipse cx="0" cy="18" rx="148" ry="5" fill="url(#bh-disk-front)" opacity="0.48"/>
+        <ellipse cx="-24" cy="16" rx="74" ry="2.2" fill="#FFFBEB" opacity="0.72"/>
+      </g>
+
+      <text x="${cx}" y="${heightHint(cy)}" text-anchor="middle" class="mono" font-size="11" font-weight="400" fill="#94A3B8" opacity="0.88">${escXml(captionTxt)}</text>
+    </g>
+  `;
+
+  return { defs, markup };
+}
+
+function heightHint(cy) {
+  return cy + 166;
+}
+
+/**
+ * 1. Hero Card (1280 x 400) — midnight aurora, static Space Grotesk name, roles, status pills & colorful black hole
+ */
+export async function renderHeroCard({ config, data, fontSubsetter }) {
   const width = 1280;
   const height = 400;
   const tracker = createCharTracker();
@@ -132,8 +343,13 @@ export async function renderHeroCard({ config, fontSubsetter }) {
   const statusW = Math.max(190, statusTxt.length * 9.2 + 56);
   const locW = Math.max(156, locTxt.length * 8.8 + 42);
 
-  const cx = 1040;
-  const cy = 202;
+  const blackHole = buildBlackHoleMarkup({
+    cx: 1005,
+    cy: 196,
+    calendar: data?.contributionCalendar,
+    isSample: Boolean(data?.isSample),
+    tracker
+  });
 
   const extraCss = `
     @keyframes blink {
@@ -141,17 +357,21 @@ export async function renderHeroCard({ config, fontSubsetter }) {
       50%, 100% { opacity: 0.15; }
     }
     .cursor { animation: blink 1.1s infinite; }
-    @keyframes pulseRing {
-      0%, 100% { opacity: 0.28; transform: scale(1); }
-      50% { opacity: 0.55; transform: scale(1.03); }
+    @keyframes bhSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
-    .radar-ring { transform-box: fill-box; transform-origin: center; animation: pulseRing 5s infinite ease-in-out; }
-    @keyframes orbitDot {
-      0% { transform: translateX(0px) scale(1); opacity: 0.9; }
-      50% { transform: translateX(8px) scale(1.2); opacity: 1; }
-      100% { transform: translateX(0px) scale(1); opacity: 0.9; }
+    .bh-spin-0, .bh-spin-1, .bh-spin-2, .bh-spin-3 {
+      transform-origin: 0px 0px;
+      animation-name: bhSpin;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
     }
-    .orb-dot { transform-box: fill-box; transform-origin: center; animation: orbitDot 3.6s infinite ease-in-out; }
+    @keyframes photonPulse {
+      0%, 100% { opacity: 0.85; stroke-width: 2.2px; }
+      50% { opacity: 1; stroke-width: 3px; }
+    }
+    .bh-photon { animation: photonPulse 4s infinite ease-in-out; }
     @keyframes pulseStatus {
       0%, 100% { opacity: 1; transform: scale(1); }
       50% { opacity: 0.45; transform: scale(0.8); }
@@ -162,11 +382,10 @@ export async function renderHeroCard({ config, fontSubsetter }) {
 
   const glowConfig = [
     { cx: "16%", cy: "22%", r: "42%", color: "#4F46E5", opacity: 0.34 },
-    { cx: "52%", cy: "88%", r: "34%", color: "#84CC16", opacity: 0.14 },
-    { cx: "82%", cy: "60%", r: "40%", color: "#0891B2", opacity: 0.28 }
+    { cx: "48%", cy: "90%", r: "34%", color: "#84CC16", opacity: 0.12 },
+    { cx: "78%", cy: "50%", r: "42%", color: "#F97316", opacity: 0.18 },
+    { cx: "88%", cy: "40%", r: "36%", color: "#EC4899", opacity: 0.16 }
   ];
-
-  const codeIconTxt = tracker.track("</>", 700);
 
   const body = `
     <defs>
@@ -174,20 +393,10 @@ export async function renderHeroCard({ config, fontSubsetter }) {
         <stop offset="0%" stop-color="#D7FF3C"/>
         <stop offset="100%" stop-color="#38BDF8"/>
       </linearGradient>
+      ${blackHole.defs}
     </defs>
 
-    <g>
-      <circle class="radar-ring" cx="${cx}" cy="${cy}" r="168" stroke="#94A3B8" stroke-opacity="0.16" stroke-dasharray="4 6" stroke-width="1.2"/>
-      <circle class="radar-ring" style="animation-delay:0.6s" cx="${cx}" cy="${cy}" r="128" stroke="#94A3B8" stroke-opacity="0.2" stroke-width="1.2"/>
-      <circle class="radar-ring" style="animation-delay:1.2s" cx="${cx}" cy="${cy}" r="90" stroke="#94A3B8" stroke-opacity="0.18" stroke-dasharray="3 5" stroke-width="1.2"/>
-      <circle cx="${cx}" cy="${cy}" r="54" stroke="#38BDF8" stroke-opacity="0.32" stroke-width="1.2"/>
-      <circle cx="${cx}" cy="${cy}" r="28" fill="${ACCENT}"/>
-      <text x="${cx}" y="${cy + 6}" text-anchor="middle" class="mono" font-size="16" font-weight="700" fill="#080C1A">${escXml(codeIconTxt)}</text>
-      <circle class="orb-dot" cx="${cx + 54}" cy="${cy}" r="6.5" fill="#D7FF3C"/>
-      <circle class="orb-dot" style="animation-delay:0.5s" cx="${cx + 94}" cy="${cy}" r="5.5" fill="#38BDF8"/>
-      <circle class="orb-dot" style="animation-delay:1.0s" cx="${cx + 128}" cy="${cy}" r="4.5" fill="#818CF8"/>
-      <circle class="orb-dot" style="animation-delay:1.5s" cx="${cx + 168}" cy="${cy}" r="4" fill="#FB7185"/>
-    </g>
+    ${blackHole.markup}
 
     <text x="58" y="72" class="mono" font-size="20" font-weight="700" fill="${ACCENT}">${escXml(promptPrefix)}</text>
     <rect class="cursor" x="108" y="53" width="12" height="24" rx="2" fill="${ACCENT}"/>
