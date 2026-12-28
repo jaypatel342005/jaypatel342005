@@ -895,6 +895,8 @@
     <circle class="sq p-eat-23" cx="1177.5" cy="218.8" r="2.7" fill="#7DD3FC" opacity="0"/>
     <rect x="1191.3" y="82.0" width="15.5" height="15.5" rx="3.4" fill="#0F172A" fill-opacity="0.7" stroke="#334155" stroke-opacity="0.28" stroke-width="0.8"/>
     <circle class="sq p-eat-3" cx="1199.0" cy="89.8" r="2.7" fill="#7DD3FC" opacity="0"/>
+    <rect x="1191.3" y="103.5" width="15.5" height="15.5" rx="3.4" fill="#0F172A" fill-opacity="0.7" stroke="#334155" stroke-opacity="0.28" stroke-width="0.8"/>
+    <circle class="sq p-eat-3" cx="1199.0" cy="111.3" r="2.7" fill="#7DD3FC" opacity="0"/>
 
     <g class="fish-mover">
       <path d="M -15 -6 L -7 0 L -15 6 Z" fill="#38BDF8"/>
@@ -905,7 +907,7 @@
     <circle class="sq bubble" style="animation-delay:0.4s" cx="1220.8" cy="202.8" r="2.6" fill="#7DD3FC"/>
     <circle class="sq bubble" style="animation-delay:1.8s" cx="1229.8" cy="194.8" r="2" fill="#38BDF8"/>
 
-    <text x="48" y="278" class="mono" font-size="12.5" font-weight="400" fill="#94A3B8">73 active days  ·  257 contributions  ·  292 empty days of fish food</text>
+    <text x="48" y="278" class="mono" font-size="12.5" font-weight="400" fill="#94A3B8">73 active days  ·  257 contributions  ·  293 empty days of fish food</text>
     <text x="1232" y="278" text-anchor="end" class="mono" font-size="12.5" font-weight="400" fill="#64748B">refilled daily</text>
   
 </svg>
