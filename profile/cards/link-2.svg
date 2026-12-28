@@ -9,6 +9,11 @@
     <pattern id="link-2-dots" width="24" height="24" patternUnits="userSpaceOnUse">
       <circle cx="12" cy="12" r="1" fill="#94A3B8" fill-opacity="0.13"/>
     </pattern>
+    <linearGradient id="link-2-border" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E2E8F0" stop-opacity="0.24"/>
+      <stop offset="45%" stop-color="#94A3B8" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#94A3B8" stop-opacity="0.08"/>
+    </linearGradient>
     
       <radialGradient id="link-2-glow-0" cx="16%" cy="50%" r="45%">
         <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.16"/>
@@ -23,18 +28,13 @@
     .ui { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; }
     .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
     .sq { transform-box: fill-box; transform-origin: center; }
-    @keyframes fadeSlide {
-      0% { opacity: 0; transform: translateY(6px); }
-      6%, 84% { opacity: 1; transform: translateY(0); }
-      91%, 100% { opacity: 0; transform: translateY(4px); }
+    
+    @keyframes arrowBreath {
+      0%, 100% { opacity: 0.72; }
+      50% { opacity: 1; }
     }
-    @keyframes popIn {
-      0% { opacity: 0; transform: scale(0.5); }
-      6% { opacity: 1; transform: scale(1.06); }
-      9%, 84% { opacity: 1; transform: scale(1); }
-      91%, 100% { opacity: 0; transform: scale(0.5); }
-    }
-    .lnk-in { animation: fadeSlide 12s infinite both; }
+    .lnk-arrow { animation: arrowBreath 3.2s 0.4s infinite ease-in-out; }
+  
     
     @media (prefers-reduced-motion: reduce) {
       * {
@@ -47,19 +47,20 @@
   <rect width="300" height="108" rx="18" fill="url(#link-2-bg)"/>
   <rect width="300" height="108" rx="18" fill="url(#link-2-glow-0)"/>
   <rect width="300" height="108" rx="18" fill="url(#link-2-dots)"/>
-  <rect x="0.75" y="0.75" width="298.5" height="106.5" rx="18" stroke="#94A3B8" stroke-opacity="0.18" stroke-width="1.5"/>
+  <rect x="0.75" y="0.75" width="298.5" height="106.5" rx="18" stroke="url(#link-2-border)" stroke-width="1.25"/>
   
-    <g class="lnk-in" style="animation-delay:0.12s">
+    <g>
       <circle cx="44" cy="54" r="22" fill="#38BDF8" fill-opacity="0.14"/>
+      <circle cx="44" cy="54" r="22" stroke="#38BDF8" stroke-opacity="0.24" stroke-width="1"/>
       <g transform="translate(31, 41) scale(1.0833333333333333)" style="color:#38BDF8">
       <rect x="3" y="3" width="18" height="18" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
       <circle cx="8" cy="8.2" r="1.1" fill="currentColor"/>
       <line x1="8" y1="11" x2="8" y2="16.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
       <path d="M12 16.5V11M12 13.2c0-1.4 1.1-2.2 2.3-2.2 1.3 0 2.2.9 2.2 2.4v3.1" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
-      <text x="78" y="42" class="ui" font-size="13" font-weight="400" fill="#94A3B8">LinkedIn</text>
+      <text x="78" y="43" class="ui" font-size="13" font-weight="400" fill="#94A3B8">LinkedIn</text>
       <text x="78" y="67" class="sp" font-size="17.5" font-weight="700" fill="#F8FAFC">in/jaypatel345</text>
-      <text x="280" y="58" text-anchor="end" class="mono" font-size="14.5" font-weight="700" fill="#38BDF8">-&gt;</text>
+      <text class="mono lnk-arrow" x="280" y="58" text-anchor="end" font-size="14.5" font-weight="700" fill="#38BDF8">-&gt;</text>
     </g>
   
 </svg>

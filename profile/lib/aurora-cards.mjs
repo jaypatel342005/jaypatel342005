@@ -54,6 +54,11 @@ async function wrapAuroraCard({
     <pattern id="${idPrefix}-dots" width="24" height="24" patternUnits="userSpaceOnUse">
       <circle cx="12" cy="12" r="1" fill="#94A3B8" fill-opacity="0.13"/>
     </pattern>
+    <linearGradient id="${idPrefix}-border" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E2E8F0" stop-opacity="0.24"/>
+      <stop offset="45%" stop-color="#94A3B8" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#94A3B8" stop-opacity="0.08"/>
+    </linearGradient>
     ${glowDefs}
   </defs>
   <style>
@@ -62,24 +67,13 @@ async function wrapAuroraCard({
     .ui { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; }
     .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
     .sq { transform-box: fill-box; transform-origin: center; }
-    @keyframes fadeSlide {
-      0% { opacity: 0; transform: translateY(6px); }
-      6%, 84% { opacity: 1; transform: translateY(0); }
-      91%, 100% { opacity: 0; transform: translateY(4px); }
-    }
-    @keyframes popIn {
-      0% { opacity: 0; transform: scale(0.5); }
-      6% { opacity: 1; transform: scale(1.06); }
-      9%, 84% { opacity: 1; transform: scale(1); }
-      91%, 100% { opacity: 0; transform: scale(0.5); }
-    }
     ${extraCss}
     ${REDUCED_MOTION_CSS}
   </style>
   <rect width="${width}" height="${height}" rx="18" fill="url(#${idPrefix}-bg)"/>
   ${glowRects}
   <rect width="${width}" height="${height}" rx="18" fill="url(#${idPrefix}-dots)"/>
-  <rect x="0.75" y="0.75" width="${width - 1.5}" height="${height - 1.5}" rx="18" stroke="#94A3B8" stroke-opacity="0.18" stroke-width="1.5"/>
+  <rect x="0.75" y="0.75" width="${width - 1.5}" height="${height - 1.5}" rx="18" stroke="url(#${idPrefix}-border)" stroke-width="1.25"/>
   ${body}
 </svg>
 `;
@@ -339,9 +333,9 @@ export async function renderHeroCard({ config, data, fontSubsetter }) {
     }
   });
 
-  const handleW = Math.max(156, handle.length * 10 + 40);
-  const statusW = Math.max(190, statusTxt.length * 9.2 + 56);
-  const locW = Math.max(156, locTxt.length * 8.8 + 42);
+  const handleW = Math.max(154, handle.length * 9.5 + 34);
+  const statusW = Math.max(180, statusTxt.length * 8.1 + 48);
+  const locW = Math.max(146, locTxt.length * 7.8 + 34);
 
   const blackHole = buildBlackHoleMarkup({
     cx: 1005,
@@ -374,10 +368,9 @@ export async function renderHeroCard({ config, data, fontSubsetter }) {
     .bh-photon { animation: photonPulse 4s infinite ease-in-out; }
     @keyframes pulseStatus {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.8); }
+      50% { opacity: 0.45; transform: scale(0.82); }
     }
-    .status-dot { transform-box: fill-box; transform-origin: center; animation: pulseStatus 2.2s infinite ease-in-out; }
-    .hero-in { animation: fadeSlide ${CYCLE} infinite both; }
+    .status-dot { transform-box: fill-box; transform-origin: center; animation: pulseStatus 2.6s infinite ease-in-out; }
   `;
 
   const glowConfig = [
@@ -401,24 +394,24 @@ export async function renderHeroCard({ config, data, fontSubsetter }) {
     <text x="58" y="72" class="mono" font-size="20" font-weight="700" fill="${ACCENT}">${escXml(promptPrefix)}</text>
     <rect class="cursor" x="108" y="53" width="12" height="24" rx="2" fill="${ACCENT}"/>
 
-    <g class="hero-in">
+    <g>
       <text x="58" y="168" class="sp" font-size="74" font-weight="700" letter-spacing="-1.5" xml:space="preserve"><tspan fill="#F8FAFC">${escXml(firstName)} </tspan><tspan fill="url(#hero-lime-cyan)">${escXml(lastInitial)}</tspan><tspan fill="#F8FAFC">${escXml(lastRest)}</tspan></text>
       <text x="58" y="220" class="ui" font-size="20.5" font-weight="400">${roleSegments.join("")}</text>
 
       <g transform="translate(58, 272)">
-        <rect width="${handleW}" height="42" rx="21" fill="${ACCENT}"/>
-        <text x="${handleW / 2}" y="26" text-anchor="middle" class="mono" font-size="14" font-weight="700" fill="#080C1A">${escXml(handle)}</text>
+        <rect width="${handleW}" height="40" rx="20" fill="${ACCENT}"/>
+        <text x="${handleW / 2}" y="25" text-anchor="middle" class="mono" font-size="13.5" font-weight="700" fill="#080C1A">${escXml(handle)}</text>
       </g>
 
-      <g transform="translate(${58 + handleW + 14}, 272)">
-        <rect width="${statusW}" height="42" rx="21" fill="#0F172A" fill-opacity="0.72" stroke="#94A3B8" stroke-opacity="0.28" stroke-width="1.2"/>
-        <circle class="status-dot" cx="20" cy="21" r="4.8" fill="#22C55E"/>
-        <text x="35" y="26" class="ui" font-size="14" font-weight="400" fill="#E2E8F0">${escXml(statusTxt)}</text>
+      <g transform="translate(${58 + handleW + 12}, 272)">
+        <rect width="${statusW}" height="40" rx="20" fill="#0F172A" fill-opacity="0.72" stroke="#94A3B8" stroke-opacity="0.28" stroke-width="1.1"/>
+        <circle class="status-dot" cx="18" cy="20" r="4.5" fill="#22C55E"/>
+        <text x="32" y="25" class="ui" font-size="13.5" font-weight="400" fill="#E2E8F0">${escXml(statusTxt)}</text>
       </g>
 
-      <g transform="translate(${58 + handleW + 14 + statusW + 14}, 272)">
-        <rect width="${locW}" height="42" rx="21" fill="#0F172A" fill-opacity="0.45" stroke="#94A3B8" stroke-opacity="0.18" stroke-width="1.1"/>
-        <text x="${locW / 2}" y="26" text-anchor="middle" class="ui" font-size="13.5" font-weight="400" fill="#94A3B8">${escXml(locTxt)}</text>
+      <g transform="translate(${58 + handleW + 12 + statusW + 12}, 272)">
+        <rect width="${locW}" height="40" rx="20" fill="#0F172A" fill-opacity="0.45" stroke="#94A3B8" stroke-opacity="0.18" stroke-width="1.05"/>
+        <text x="${locW / 2}" y="25" text-anchor="middle" class="ui" font-size="13" font-weight="400" fill="#94A3B8">${escXml(locTxt)}</text>
       </g>
     </g>
   `;
@@ -440,7 +433,7 @@ export async function renderHeroCard({ config, data, fontSubsetter }) {
  */
 export async function renderAboutCard({ config, fontSubsetter }) {
   const width = 1280;
-  const height = 332;
+  const height = 296;
   const tracker = createCharTracker();
 
   const headerTag = tracker.track("~/about", 700);
@@ -460,22 +453,33 @@ export async function renderAboutCard({ config, fontSubsetter }) {
 
   const linesSvg = lines
     .map((line, i) => {
-      const y = 148 + i * 30;
-      const delay = (0.08 + i * 0.08).toFixed(2);
-      return `<text class="ui ab-line" style="animation-delay:${delay}s" x="48" y="${y}" font-size="18.5" font-weight="400" fill="#CBD5E1">${escXml(line)}</text>`;
+      const y = 114 + i * 29;
+      return `<text class="ui" x="48" y="${y}" font-size="18" font-weight="400" fill="#CBD5E1">${escXml(line)}</text>`;
     })
     .join("\n");
 
-  const extraCss = `.ab-line { animation: fadeSlide ${CYCLE} infinite both; }`;
+  const extraCss = `
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.84); }
+    }
+    .live-dot { transform-box: fill-box; transform-origin: center; animation: livePulse 2.6s infinite ease-in-out; }
+    @keyframes accentGlow {
+      0%, 100% { opacity: 0.85; }
+      50% { opacity: 1; }
+    }
+    .accent-rule { animation: accentGlow 4s infinite ease-in-out; }
+  `;
 
   const body = `
-    <text x="48" y="46" class="mono" font-size="15.5" font-weight="700" fill="${ACCENT}">${escXml(headerTag)}</text>
-    ${uniTag ? `<text x="${width - 48}" y="46" text-anchor="end" class="mono" font-size="13" font-weight="400" fill="#94A3B8">${escXml(uniTag)}</text>` : ""}
-    <rect x="48" y="102" width="64" height="4" rx="2" fill="${ACCENT}"/>
+    <text x="48" y="44" class="mono" font-size="15.5" font-weight="700" fill="${ACCENT}">${escXml(headerTag)}</text>
+    ${uniTag ? `<text x="${width - 48}" y="44" text-anchor="end" class="mono" font-size="13" font-weight="400" fill="#94A3B8">${escXml(uniTag)}</text>` : ""}
+    <rect class="accent-rule" x="48" y="70" width="60" height="4" rx="2" fill="${ACCENT}"/>
     ${linesSvg}
-    <g class="ab-line" style="animation-delay:0.42s">
-      <circle cx="55" cy="284" r="5" fill="#22C55E"/>
-      <text x="72" y="290" class="ui" font-size="18.5"><tspan font-weight="700" fill="#F8FAFC">${escXml(rightNowPrefix)}</tspan><tspan dx="7" fill="#CBD5E1">${rightNowMarkup}</tspan></text>
+    <line x1="48" y1="230" x2="${width - 48}" y2="230" stroke="#94A3B8" stroke-opacity="0.14" stroke-width="1"/>
+    <g>
+      <circle class="live-dot" cx="55" cy="259" r="5" fill="#22C55E"/>
+      <text x="72" y="265" class="ui" font-size="18"><tspan font-weight="700" fill="#F8FAFC">${escXml(rightNowPrefix)}</tspan><tspan dx="7" fill="#CBD5E1">${rightNowMarkup}</tspan></text>
     </g>
   `;
 
@@ -510,15 +514,22 @@ export async function renderLinkCard({ link, index, fontSubsetter }) {
   const arrow = tracker.track("->", 700);
   const delay = (index * 0.12).toFixed(2);
 
-  const extraCss = `.lnk-in { animation: fadeSlide ${CYCLE} infinite both; }`;
+  const extraCss = `
+    @keyframes arrowBreath {
+      0%, 100% { opacity: 0.72; }
+      50% { opacity: 1; }
+    }
+    .lnk-arrow { animation: arrowBreath 3.2s ${(index * 0.4).toFixed(1)}s infinite ease-in-out; }
+  `;
 
   const body = `
-    <g class="lnk-in" style="animation-delay:${delay}s">
+    <g>
       <circle cx="44" cy="54" r="22" fill="${accent}" fill-opacity="0.14"/>
+      <circle cx="44" cy="54" r="22" stroke="${accent}" stroke-opacity="0.24" stroke-width="1"/>
       ${renderIconSvg(link.icon || link.label, { x: 31, y: 41, size: 26, color: accent })}
-      <text x="78" y="42" class="ui" font-size="13" font-weight="400" fill="#94A3B8">${escXml(label)}</text>
+      <text x="78" y="43" class="ui" font-size="13" font-weight="400" fill="#94A3B8">${escXml(label)}</text>
       <text x="78" y="67" class="sp" font-size="${handleFontSize}" font-weight="700" fill="#F8FAFC">${escXml(handle)}</text>
-      <text x="${width - 20}" y="58" text-anchor="end" class="mono" font-size="14.5" font-weight="700" fill="${accent}">${escXml(arrow)}</text>
+      <text class="mono lnk-arrow" x="${width - 20}" y="58" text-anchor="end" font-size="14.5" font-weight="700" fill="${accent}">${escXml(arrow)}</text>
     </g>
   `;
 
@@ -539,25 +550,26 @@ export async function renderLinkCard({ link, index, fontSubsetter }) {
  */
 export async function renderWorkHeadingCard({ fontSubsetter }) {
   const width = 1280;
-  const height = 80;
+  const height = 72;
   const tracker = createCharTracker();
 
   const title = tracker.track("~/featured-work", 700);
   const sub = tracker.trackInter("things I built and ship");
 
-  const extraCss = `
-    @keyframes barGrow {
-      0% { transform: scaleX(0.12); opacity: 0.4; }
-      14%, 84% { transform: scaleX(1); opacity: 1; }
-      92%, 100% { transform: scaleX(0.12); opacity: 0.4; }
-    }
-    .hdr-bar { transform-box: fill-box; transform-origin: left center; animation: barGrow ${CYCLE} infinite ease-out; }
-  `;
+  const extraCss = ``;
 
   const body = `
-    <text x="48" y="47" class="mono" font-size="16.5" font-weight="700" fill="${ACCENT}">${escXml(title)}</text>
-    <text x="${width - 44}" y="47" text-anchor="end" class="ui" font-size="16" font-weight="400" fill="#94A3B8">${escXml(sub)}</text>
-    <rect class="hdr-bar" x="14" y="${height - 4}" width="460" height="4" rx="2" fill="${ACCENT}"/>
+    <defs>
+      <linearGradient id="hdr-rule" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="${ACCENT}" stop-opacity="0.95"/>
+        <stop offset="55%" stop-color="#38BDF8" stop-opacity="0.45"/>
+        <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <text x="48" y="43" class="mono" font-size="16" font-weight="700" fill="${ACCENT}">${escXml(title)}</text>
+    <text x="${width - 44}" y="43" text-anchor="end" class="ui" font-size="15.5" font-weight="400" fill="#94A3B8">${escXml(sub)}</text>
+    <line x1="20" y1="${height - 1.5}" x2="${width - 20}" y2="${height - 1.5}" stroke="#94A3B8" stroke-opacity="0.12" stroke-width="1"/>
+    <rect x="20" y="${height - 3.5}" width="420" height="3" rx="1.5" fill="url(#hdr-rule)"/>
   `;
 
   return wrapAuroraCard({
@@ -586,7 +598,7 @@ const LANG_COLORS = {
  */
 export async function renderProjectCard({ project, index, fontSubsetter }) {
   const width = 630;
-  const height = 220;
+  const height = 212;
   const tracker = createCharTracker();
 
   const name = tracker.trackSpace(project.name);
@@ -596,23 +608,29 @@ export async function renderProjectCard({ project, index, fontSubsetter }) {
   const cta = tracker.track("open repo ->", 700);
   const langColor = LANG_COLORS[project.language] || ACCENT;
   const cornerGlowColor = ["#22C55E", "#38BDF8", "#A78BFA", "#F59E0B"][index % 4];
-  const delay = (index * 0.12).toFixed(2);
 
   const descSvg = descLines
-    .map((line, lIdx) => `<text x="34" y="${104 + lIdx * 26}" class="ui" font-size="16.5" font-weight="400" fill="#94A3B8">${escXml(line)}</text>`)
+    .map((line, lIdx) => `<text x="34" y="${96 + lIdx * 25}" class="ui" font-size="16" font-weight="400" fill="#94A3B8">${escXml(line)}</text>`)
     .join("\n");
 
-  const extraCss = `.proj-in { animation: fadeSlide ${CYCLE} infinite both; }`;
+  const extraCss = `
+    @keyframes ctaGlow {
+      0%, 100% { opacity: 0.78; }
+      50% { opacity: 1; }
+    }
+    .proj-cta { animation: ctaGlow 3.6s ${(index * 0.45).toFixed(1)}s infinite ease-in-out; }
+  `;
 
   const body = `
     <circle cx="${width - 28}" cy="12" r="118" fill="${cornerGlowColor}" fill-opacity="0.09"/>
-    <rect x="24" y="0" width="120" height="3" rx="1.5" fill="${ACCENT}" opacity="0.85"/>
-    <g class="proj-in" style="animation-delay:${delay}s">
-      <text x="34" y="56" class="sp" font-size="${titleFontSize}" font-weight="700" fill="#F8FAFC">${escXml(name)}</text>
+    <rect x="28" y="0" width="96" height="3" rx="1.5" fill="${cornerGlowColor}" opacity="0.9"/>
+    <g>
+      <text x="34" y="54" class="sp" font-size="${titleFontSize}" font-weight="700" fill="#F8FAFC">${escXml(name)}</text>
       ${descSvg}
-      <circle cx="42" cy="${height - 34}" r="6.5" fill="${langColor}"/>
-      <text x="58" y="${height - 28}" class="ui" font-size="15.5" font-weight="400" fill="#94A3B8">${escXml(lang)}</text>
-      <text x="${width - 34}" y="${height - 28}" text-anchor="end" class="mono" font-size="15" font-weight="700" fill="${ACCENT}">${escXml(cta)}</text>
+      <line x1="34" y1="${height - 54}" x2="${width - 34}" y2="${height - 54}" stroke="#94A3B8" stroke-opacity="0.12" stroke-width="1"/>
+      <circle cx="42" cy="${height - 29}" r="6" fill="${langColor}"/>
+      <text x="58" y="${height - 24}" class="ui" font-size="15" font-weight="400" fill="#CBD5E1">${escXml(lang)}</text>
+      <text class="mono proj-cta" x="${width - 34}" y="${height - 24}" text-anchor="end" font-size="14.5" font-weight="700" fill="${ACCENT}">${escXml(cta)}</text>
     </g>
   `;
 
@@ -694,8 +712,8 @@ export async function renderToolsCard({ config, fontSubsetter }) {
 
           return `
             <g transform="translate(${tx.toFixed(1)}, ${ty})">
-              <g class="sq tool-pop" style="animation-delay:${delay}s">
-                <rect width="${tileSize}" height="${tileSize}" rx="12" fill="${bg}" stroke="#94A3B8" stroke-opacity="0.18" stroke-width="1"/>
+              <g>
+                <rect width="${tileSize}" height="${tileSize}" rx="12" fill="${bg}" stroke="#94A3B8" stroke-opacity="0.2" stroke-width="1"/>
                 ${renderIconSvg(tool, {
                   x: (tileSize - iconSz) / 2,
                   y: (tileSize - iconSz) / 2,
@@ -720,7 +738,7 @@ export async function renderToolsCard({ config, fontSubsetter }) {
     })
     .join("\n");
 
-  const extraCss = `.tool-pop { animation: popIn ${CYCLE} infinite both; }`;
+  const extraCss = ``;
 
   const body = `
     <text x="48" y="46" class="mono" font-size="15.5" font-weight="700" fill="${ACCENT}">${escXml(title)}</text>
@@ -842,11 +860,9 @@ export async function renderCity3DCard({ data, fontSubsetter }) {
 
       buildings.push(`
         <g transform="translate(${bx}, ${by})">
-          <g class="bldg" style="animation-delay:${delay}s">
-            <path d="${leftPath}" fill="${leftCol}"/>
-            <path d="${rightPath}" fill="${rightCol}"/>
-            <path d="${topPath}" fill="${topCol}"/>
-          </g>
+          <path d="${leftPath}" fill="${leftCol}"/>
+          <path d="${rightPath}" fill="${rightCol}"/>
+          <path d="${topPath}" fill="${topCol}"/>
         </g>
       `);
     }
@@ -867,7 +883,7 @@ export async function renderCity3DCard({ data, fontSubsetter }) {
       const lbl = tracker.track(sp.label, 400);
       const val = tracker.trackSpace(sp.val);
       return `
-        <g class="hud-in" style="animation-delay:${(0.2 + i * 0.08).toFixed(2)}s" transform="translate(944, ${sy})">
+        <g transform="translate(944, ${sy})">
           <rect width="290" height="44" rx="10" fill="#0F172A" fill-opacity="0.74" stroke="#94A3B8" stroke-opacity="0.16"/>
           <circle cx="18" cy="22" r="4.5" fill="${sp.color}"/>
           <text x="32" y="26" class="mono" font-size="11.5" font-weight="400" fill="#94A3B8">${escXml(lbl)}</text>
@@ -900,19 +916,11 @@ export async function renderCity3DCard({ data, fontSubsetter }) {
   );
 
   const extraCss = `
-    .bldg { transform-box: fill-box; transform-origin: 50% 100%; animation: riseBldg ${CYCLE} infinite both; }
-    @keyframes riseBldg {
-      0% { opacity: 0; transform: scaleY(0.06); }
-      5% { opacity: 1; transform: scaleY(1.06); }
-      8%, 83% { opacity: 1; transform: scaleY(1); }
-      90%, 100% { opacity: 0; transform: scaleY(0.06); }
-    }
     @keyframes twinkle {
       0%, 100% { opacity: 0.45; }
       50% { opacity: 1; }
     }
     .star { animation: twinkle 4.2s infinite ease-in-out; }
-    .hud-in { animation: fadeSlide ${CYCLE} infinite both; }
   `;
 
   const body = `
@@ -921,7 +929,7 @@ export async function renderCity3DCard({ data, fontSubsetter }) {
     ${starsSvg}
     ${buildings.join("")}
     ${statsHud}
-    <g class="hud-in" style="animation-delay:0.65s" transform="translate(944, 392)">
+    <g transform="translate(944, 392)">
       <rect width="290" height="88" rx="10" fill="#0F172A" fill-opacity="0.74" stroke="#94A3B8" stroke-opacity="0.16"/>
       ${langRows}
     </g>
@@ -1046,14 +1054,14 @@ export async function renderFishCard({ data, fontSubsetter }) {
 
   const pelletKeyframes = Array.from({ length: 24 }, (_, b) => {
     const eatAt = (1.2 + (b / 23) * 19.6).toFixed(1);
-    const goneAt = (Number(eatAt) + 0.8).toFixed(1);
+    const goneAt = (Number(eatAt) + 1.4).toFixed(1);
     return `
     @keyframes pEat${b} {
-      0%, ${eatAt}% { opacity: 1; transform: scale(1); }
-      ${goneAt}%, 85% { opacity: 0; transform: scale(0.2); }
-      91%, 100% { opacity: 1; transform: scale(1); }
+      0%, ${eatAt}% { opacity: 0.92; transform: scale(1); }
+      ${goneAt}%, 88% { opacity: 0.12; transform: scale(0.45); }
+      95%, 100% { opacity: 0.92; transform: scale(1); }
     }
-    .p-eat-${b} { animation: pEat${b} ${CYCLE} infinite both; }`;
+    .p-eat-${b} { animation: pEat${b} ${CYCLE} infinite ease-in-out; }`;
   }).join("");
 
   const extraCss = `

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="332" viewBox="0 0 1280 332" fill="none" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="296" viewBox="0 0 1280 296" fill="none" role="img">
   <defs>
     <linearGradient id="about-bg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#0B1128"/>
@@ -9,6 +9,11 @@
     <pattern id="about-dots" width="24" height="24" patternUnits="userSpaceOnUse">
       <circle cx="12" cy="12" r="1" fill="#94A3B8" fill-opacity="0.13"/>
     </pattern>
+    <linearGradient id="about-border" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E2E8F0" stop-opacity="0.24"/>
+      <stop offset="45%" stop-color="#94A3B8" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#94A3B8" stop-opacity="0.08"/>
+    </linearGradient>
     
       <radialGradient id="about-glow-0" cx="88%" cy="28%" r="38%">
         <stop offset="0%" stop-color="#4F46E5" stop-opacity="0.28"/>
@@ -28,18 +33,18 @@
     .ui { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; }
     .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
     .sq { transform-box: fill-box; transform-origin: center; }
-    @keyframes fadeSlide {
-      0% { opacity: 0; transform: translateY(6px); }
-      6%, 84% { opacity: 1; transform: translateY(0); }
-      91%, 100% { opacity: 0; transform: translateY(4px); }
+    
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.84); }
     }
-    @keyframes popIn {
-      0% { opacity: 0; transform: scale(0.5); }
-      6% { opacity: 1; transform: scale(1.06); }
-      9%, 84% { opacity: 1; transform: scale(1); }
-      91%, 100% { opacity: 0; transform: scale(0.5); }
+    .live-dot { transform-box: fill-box; transform-origin: center; animation: livePulse 2.6s infinite ease-in-out; }
+    @keyframes accentGlow {
+      0%, 100% { opacity: 0.85; }
+      50% { opacity: 1; }
     }
-    .ab-line { animation: fadeSlide 12s infinite both; }
+    .accent-rule { animation: accentGlow 4s infinite ease-in-out; }
+  
     
     @media (prefers-reduced-motion: reduce) {
       * {
@@ -49,22 +54,23 @@
     }
 
   </style>
-  <rect width="1280" height="332" rx="18" fill="url(#about-bg)"/>
-  <rect width="1280" height="332" rx="18" fill="url(#about-glow-0)"/>
-  <rect width="1280" height="332" rx="18" fill="url(#about-glow-1)"/>
-  <rect width="1280" height="332" rx="18" fill="url(#about-dots)"/>
-  <rect x="0.75" y="0.75" width="1278.5" height="330.5" rx="18" stroke="#94A3B8" stroke-opacity="0.18" stroke-width="1.5"/>
+  <rect width="1280" height="296" rx="18" fill="url(#about-bg)"/>
+  <rect width="1280" height="296" rx="18" fill="url(#about-glow-0)"/>
+  <rect width="1280" height="296" rx="18" fill="url(#about-glow-1)"/>
+  <rect width="1280" height="296" rx="18" fill="url(#about-dots)"/>
+  <rect x="0.75" y="0.75" width="1278.5" height="294.5" rx="18" stroke="url(#about-border)" stroke-width="1.25"/>
   
-    <text x="48" y="46" class="mono" font-size="15.5" font-weight="700" fill="#D7FF3C">~/about</text>
-    <text x="1232" y="46" text-anchor="end" class="mono" font-size="13" font-weight="400" fill="#94A3B8">Darshan University · B.Tech CSE (8.8 CPI)</text>
-    <rect x="48" y="102" width="64" height="4" rx="2" fill="#D7FF3C"/>
-    <text class="ui ab-line" style="animation-delay:0.08s" x="48" y="148" font-size="18.5" font-weight="400" fill="#CBD5E1">Aspiring AI/ML Engineer and Full-Stack Developer with hands-on experience across Machine</text>
-<text class="ui ab-line" style="animation-delay:0.16s" x="48" y="178" font-size="18.5" font-weight="400" fill="#CBD5E1">Learning, Deep Learning, Computer Vision, and Generative AI.</text>
-<text class="ui ab-line" style="animation-delay:0.24s" x="48" y="208" font-size="18.5" font-weight="400" fill="#CBD5E1">Proficient in Python, MERN Stack, Next.js, and RESTful APIs — building scalable AI-powered apps</text>
-<text class="ui ab-line" style="animation-delay:0.32s" x="48" y="238" font-size="18.5" font-weight="400" fill="#CBD5E1">from model training to cloud deployment.</text>
-    <g class="ab-line" style="animation-delay:0.42s">
-      <circle cx="55" cy="284" r="5" fill="#22C55E"/>
-      <text x="72" y="290" class="ui" font-size="18.5"><tspan font-weight="700" fill="#F8FAFC">Right now:</tspan><tspan dx="7" fill="#CBD5E1">building <tspan fill="#D7FF3C">agentic RAG</tspan> systems &amp; <tspan fill="#D7FF3C">Brain-Tumors-CNN</tspan> (~98% MRI accuracy).</tspan></text>
+    <text x="48" y="44" class="mono" font-size="15.5" font-weight="700" fill="#D7FF3C">~/about</text>
+    <text x="1232" y="44" text-anchor="end" class="mono" font-size="13" font-weight="400" fill="#94A3B8">Darshan University · B.Tech CSE (8.8 CPI)</text>
+    <rect class="accent-rule" x="48" y="70" width="60" height="4" rx="2" fill="#D7FF3C"/>
+    <text class="ui" x="48" y="114" font-size="18" font-weight="400" fill="#CBD5E1">Aspiring AI/ML Engineer and Full-Stack Developer with hands-on experience across Machine</text>
+<text class="ui" x="48" y="143" font-size="18" font-weight="400" fill="#CBD5E1">Learning, Deep Learning, Computer Vision, and Generative AI.</text>
+<text class="ui" x="48" y="172" font-size="18" font-weight="400" fill="#CBD5E1">Proficient in Python, MERN Stack, Next.js, and RESTful APIs — building scalable AI-powered apps</text>
+<text class="ui" x="48" y="201" font-size="18" font-weight="400" fill="#CBD5E1">from model training to cloud deployment.</text>
+    <line x1="48" y1="230" x2="1232" y2="230" stroke="#94A3B8" stroke-opacity="0.14" stroke-width="1"/>
+    <g>
+      <circle class="live-dot" cx="55" cy="259" r="5" fill="#22C55E"/>
+      <text x="72" y="265" class="ui" font-size="18"><tspan font-weight="700" fill="#F8FAFC">Right now:</tspan><tspan dx="7" fill="#CBD5E1">building <tspan fill="#D7FF3C">agentic RAG</tspan> systems &amp; <tspan fill="#D7FF3C">Brain-Tumors-CNN</tspan> (~98% MRI accuracy).</tspan></text>
     </g>
   
 </svg>
